@@ -138,7 +138,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .tp img{display:block;pointer-events:none}
 .tp img.fb,.df img.fb{width:100%;height:100%;object-fit:cover;object-position:50% 12%;left:auto;top:auto;position:static}
 .tp img.zm{position:absolute;max-width:none}
-.tc .te{position:absolute;right:2px;top:20px;z-index:2;width:28px;height:28px;font-style:normal}.te img,.dh small i img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 1px 2px #000a)}
+.tc .te{position:absolute;right:2px;top:20px;z-index:2;width:18px;height:18px;font-style:normal}.te img,.dh small i img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 1px 2px #000a)}
 .tc .rz{position:absolute;left:3px;bottom:0;z-index:2;font:italic 900 24px system-ui,sans-serif;color:#ff6a3c;-webkit-text-stroke:1px #4a1208;text-shadow:0 2px 3px #000}
 .tc.rSP .rz{color:#7fdcff}.tc.rSSS .rz{color:#ffd35a}.tc.rS .rz{color:#e6a8ff}.tc.rA .rz{color:#ff8a4a}
 .tc s{position:absolute;right:3px;bottom:2px;z-index:2;text-decoration:none;font-size:10px;color:#ffd34a;text-shadow:0 0 3px #000}
@@ -243,7 +243,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="zr"><div id="zst">
 <div id="zgm"><span id="zrg"></span></div><button id="zpl" aria-label="Nạp"></button><button id="zrx" aria-label="Đóng">✕</button>
 <div id="zrr"></div>
-<div id="zro"><div class="zem">Chiêu mộ để nhận tướng ngẫu nhiên.<br>Tướng trùng sẽ được cộng dồn thành bản sao.</div></div>
+<div id="zro"><div class="zem">Chiêu mộ để nhận tướng ngẫu nhiên.</div></div>
 <div id="zrs"></div>
 <button class="zhit" id="zq1" aria-label="Chiêu mộ x1"></button><button class="zhit" id="zq10" aria-label="Chiêu mộ x10"></button>
 </div></div>
@@ -718,7 +718,8 @@ const TBI={'':'all',nn:'nn',bb:'bb',cx:'cx',sk:'sk',tm:'tm',mm:'mm'};
 function trSide(){$('trt').innerHTML=[''].concat(Object.keys(EL)).map(e=>'<button class="tf'+(trF==e?' on':'')+'" data-e="'+e+'"><img src="'+A+'images/btn-'+TBI[e]+'.png" alt="'+(e?EL[e].n:'Tất cả')+'"></button>').join('')}
 function trGrid(){$('trgd').innerHTML=SI.coin+fmt(SAVE.gold);
   const L=HERO(trF);
-  let h=L.map(k=>{const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
+  const L2=[];L.forEach(k=>{L2.push(k);if(OWN.includes(k))for(let i=0;i<cp(k);i++)L2.push(k)});   // tướng dư hiện thành thẻ riêng trong tu luyện
+  let h=L2.map(k=>{const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
    return '<div class="tc r'+c.rar+'" data-k="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i>'+(upn(k)?'<em>+'+upn(k)+'</em>':'')+'<i class="rz">'+c.rar+'</i><s>'+'★'.repeat(c.star)+'</s></div>'}).join('');
   if(!trF)for(let i=0;i<4;i++)h+='<div class="tc lk"><div class="tn">???</div><div class="tp">🔒</div></div>';
   else if(!L.length)h='<div class="tem">Chưa có tướng hệ '+EL[trF].n+'.</div>';
@@ -772,7 +773,7 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   syncOwn();svv();curUp();hudUp();zHead();
   $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><s>'+'★'.repeat(c.star)+'</s><em class="'+(o.nw?'':'dp')+'">'+(o.nw?'MỚI':'+1 bản')+'</em></div>'}).join('');
   const nn=R.filter(o=>o.nw).length,dd=R.length-nn;
-  $('zrs').textContent=(nn?'🎉 '+nn+' tướng mới':'')+(nn&&dd?' · ':'')+(dd?'ⓘ '+dd+' bản sao cộng dồn':'')}
+  $('zrs').textContent=''}
 function zTab(){zHead();zRates()}
 $('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
 $('zrx').addEventListener('click',()=>{$('zr').style.display='none'});
