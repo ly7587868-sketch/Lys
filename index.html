@@ -210,19 +210,22 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #zgm{margin-left:auto;display:flex;align-items:center;gap:6px;padding:3px 3px 3px 12px;border-radius:20px;background:#1a2a4acc;border:1px solid #ffffff44;font:800 16px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
 #zpl{width:30px;height:30px;border-radius:8px;border:2px solid #ffe08a;background:linear-gradient(#ffc040,#d98a1a);color:#4a2a00;font:900 20px/1 system-ui,sans-serif;padding:0}
 #zrx{width:40px;height:40px;border-radius:50%;border:3px solid #f2b83a;background:radial-gradient(#6a3d1a,#3a200c);color:#ffd35a;font:900 20px/1 system-ui,sans-serif;padding:0;box-shadow:0 2px 6px #0008}
-.zt{display:flex;gap:min(5vw,40px);justify-content:center;margin:2px auto 6px;width:min(720px,80vw);flex:none}
-.zt button{flex:1;height:38px;border-radius:12px;border:2px solid #6a4a22;background:linear-gradient(#5a3a22,#33200f);color:#e8c98a;font:900 16px system-ui,sans-serif;text-shadow:0 1px 2px #000;box-shadow:0 3px 6px #0006}
+.zt{display:flex;justify-content:center;margin:0 auto -16px;width:min(420px,60vw);flex:none;position:relative;z-index:2}
+.zt button{flex:1;height:34px;border-radius:12px;border:2px solid #6a4a22;background:linear-gradient(#5a3a22,#33200f);color:#e8c98a;font:900 16px system-ui,sans-serif;text-shadow:0 1px 2px #000;box-shadow:0 3px 6px #0006}
 .zt button.on{background:linear-gradient(#ffe070,#f0a828);color:#3d2300;border-color:#ffe9a8;text-shadow:0 1px 0 #fff8;box-shadow:0 0 14px #ffc83acc}
-#zfr{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 4px;padding:10px 12px 6px;border-radius:12px;border:3px solid #d9a64a;background:linear-gradient(#2c3070,#171a44);box-shadow:0 0 0 2px #6a4a1a,0 4px 16px #000a,inset 0 0 24px #0008}
+#zfr{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 4px;padding:22px 12px 4px;border-radius:12px;border:3px solid #d9a64a;background:linear-gradient(#2c3070,#171a44);box-shadow:0 0 0 2px #6a4a1a,0 4px 16px #000a,inset 0 0 24px #0008}
 #zrv{flex:1;min-height:0;display:flex;flex-direction:column}
-#zro{--zh:clamp(70px,calc((100vh - 235px)/2),165px);flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;width:calc(5*var(--zh)*.74 + 4*8px + 2px);max-width:100%;margin:0 auto;overflow:auto}
-#zro .tc{width:calc(var(--zh)*.74);height:var(--zh);border-color:#e0b868;border-radius:5px}
+#zro{container-type:size;flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px 8px;width:100%;margin:0 auto;overflow:hidden}
+#zro .tc{--w:min(calc((100cqh - 6px)/2*.74),calc((100cqw - 40px)/6),130px);width:var(--w);height:auto;aspect-ratio:37/50;border-color:#e0b868;border-radius:5px}
+#zro .tc .tn{height:calc(var(--w)*.2);line-height:calc(var(--w)*.2);font-size:clamp(8px,calc(var(--w)*.14),14px)}
+#zro .tc .tp{top:calc(var(--w)*.2)}
+#zro .tc .rz{font-size:clamp(14px,calc(var(--w)*.3),34px)}
 #zro .tc em.dp{background:linear-gradient(#3f8cff,#1f5fd8);border:1px solid #bcd8ff}
-#zro .tc em{top:21px;font-size:10px;border-radius:10px}
+#zro .tc em{top:calc(var(--w)*.2 + 3px);font-size:clamp(8px,calc(var(--w)*.13),13px);line-height:1.5;border-radius:10px}
 #zro .zem{align-self:center;color:#cfd6f0;opacity:.8;font-size:13px;text-align:center;padding:10px;line-height:1.5;width:100%}
 .zp{animation:zpop .45s both ease-out}
 @keyframes zpop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
-#zrs{flex:none;text-align:center;font-size:12px;min-height:20px;line-height:20px;color:#fff;border-radius:10px;background:#0003;margin-top:4px;padding:0 10px}
+#zrs{flex:none;align-self:center;text-align:center;font-size:12px;min-height:20px;line-height:20px;color:#fff;border-radius:10px;background:#0004;margin-top:3px;padding:0 14px}
 #zrs:empty{background:none}
 #zrr{flex:none;text-align:center;font-size:10px;opacity:.8;margin-top:3px}
 #zrr b{padding:0 5px}
@@ -240,13 +243,14 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .zmr .zb.no{filter:grayscale(.85) brightness(.8)}
 #zma{flex:none;padding:9px;border-radius:10px;border:2px solid #fff6;background:linear-gradient(#ffb43a,#e0701a);color:#fff;font:900 13px system-ui,sans-serif;text-shadow:0 1px 2px #6a2d00}
 #zma.no{filter:grayscale(.85) brightness(.8)}
-.zbt{display:flex;gap:min(5vw,40px);justify-content:center;flex:none;margin:8px auto 0;width:min(820px,94%)}
-.zbn{flex:1;height:clamp(50px,13vh,68px);border-radius:14px;color:#fff;font:900 clamp(16px,3.4vh,22px)/1.1 system-ui,sans-serif;text-shadow:0 2px 3px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 8px;box-shadow:0 4px 10px #0008}
+.zbt{display:flex;gap:min(5vw,40px);justify-content:center;flex:none;margin:6px auto 0;width:min(820px,94%)}
+.zbn{flex:1;flex-direction:row!important;gap:10px!important;height:clamp(44px,13vh,68px);border-radius:14px;color:#fff;font:900 clamp(16px,3.4vh,22px)/1.1 system-ui,sans-serif;text-shadow:0 2px 3px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 8px;box-shadow:0 4px 10px #0008}
 .zbn:active{transform:scale(.97)}
 .zbn small{font-size:12px;font-weight:800;background:#0006;border-radius:10px;padding:1px 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .zbn.o{background:linear-gradient(#ffc040,#e8801a 60%,#c4561a);border:3px solid #ffe08a}
 .zbn.v{background:linear-gradient(#8b7bff,#5a3fe0 60%,#3a2aa8);border:3px solid #c9bcff}
 .zbn.no{filter:grayscale(.8) brightness(.8)}
+.zbn .zc{font-size:clamp(20px,5vh,32px);filter:drop-shadow(0 1px 2px #0008)}.zbn .zt2{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 </style></head><body>
 <canvas id="g"></canvas>
 <div id="hud"><div id="hb"><div id="hr1"><span id="nmw"><b id="nm">LongOi</b><span id="adm">Admin</span></span><i id="vip">VIP7</i></div><div id="hr2"><span id="pw">⚔ <b id="pwv">0</b></span><span id="info"></span></div>
@@ -264,10 +268,9 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="tr"><div id="trw"><div id="trs"><button id="trx" aria-label="Đóng"><img src="images/btn-back.png" alt=""></button><div id="trt"></div></div>
 <div id="trc"><div id="trh"><b>Tu luyện tướng</b><span id="trgd"></span></div><div id="trg"></div></div></div><div id="trd"></div></div>
 <div id="zr"><div id="zhd"><div id="zti"><i>🏴‍☠️</i><b>Chiêu mộ</b></div><div id="zgm"><span id="zrg"></span><button id="zpl">+</button></div><button id="zrx">✕</button></div>
-<div class="zt"><button class="on" data-t="r">Chiêu mộ</button><button data-t="m">Gộp tướng</button></div>
-<div id="zfr"><div id="zrv"><div id="zro"><div class="zem">Chiêu mộ để nhận tướng ngẫu nhiên.<br>Tướng trùng sẽ được cộng dồn thành bản sao.</div></div><div id="zrs"></div><div id="zrr"></div></div>
-<div id="zrm"><div class="zhint">Có từ 2 bản trở lên của cùng một tướng thì có thể gộp để mạnh hơn: mỗi cấp gộp tăng chỉ số tướng. Gộp lên +1 cần 1 bản sao, +2 cần 2 bản, +3 cần 3 bản… (tối đa +5).</div><div id="zrl"></div><button id="zma">Gộp tất cả có thể</button></div></div>
-<div class="zbt"><button class="zbn o" id="zq1">Chiêu mộ x1<small>💎 270</small></button><button class="zbn v" id="zq10">Chiêu mộ x10<small>💎 2.700 · chắc chắn có tướng A trở lên</small></button></div></div>
+<div class="zt"><button class="on">Chiêu mộ</button></div>
+<div id="zfr"><div id="zrv"><div id="zro"><div class="zem">Chiêu mộ để nhận tướng ngẫu nhiên.<br>Tướng trùng sẽ được cộng dồn thành bản sao.</div></div><div id="zrs"></div><div id="zrr"></div></div></div>
+<div class="zbt"><button class="zbn o" id="zq1"><span class="zc">🧭</span><span class="zt2">Chiêu mộ x1<small>💎 270</small></span></button><button class="zbn v" id="zq10"><span class="zc">🧭</span><span class="zt2">Chiêu mộ x10<small>💎 2.700 · chắc chắn có tướng A trở lên</small></span></button></div></div>
 <div id="toast"></div>
 <div id="fm"><canvas id="fmc"></canvas><button id="fx">✕</button><div id="fhint">Chạm ô rồi chạm nhân vật để xếp · chạm nhân vật đã có ✓ để bỏ</div>
 <div id="fpan"><div id="ftab"><button class="tb on" data-r="-1">Tất cả</button><button class="tb" data-r="2">Hàng trước</button><button class="tb" data-r="0">Hàng sau</button><span id="fpw">⚔ <b id="fpv">0</b></span><button id="fgo">⚔ Chiến đấu<small id="fmn"></small></button></div><div id="fgrid"></div></div></div>
@@ -748,7 +751,7 @@ function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn
   const row=(ic,nm,v0,v1)=>'<div class="sr">'+SI[ic]+'<div><small>'+nm+'</small><b>'+fmt(v0)+(mx?'':'<u>▲ '+fmt(v1)+'</u>')+'</b></div></div>',p0=pw(a),p1=pw(b);
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+'★'.repeat(c.star)+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
   +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
-  +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+(own?' · Gộp +'+mg(k):'')+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
+  +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+''+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
   +'<div class="pw">'+SI.pw+'<span>Lực chiến</span><b>'+fmt(p0)+(mx?'':'<u>▲ '+fmt(p1)+'</u>')+'</b></div>'
   +'<div class="sg">'+row('hp','Máu',a.hp,b.hp)+row('df','Thủ',a.df,b.df)+row('atk','Công',a.atk,b.atk)+row('sp','Tốc độ',a.sp,b.sp)+'</div>'
   +'<div class="dsk">'+c.sk.map(t=>{t=t.replace(/^[^\p{L}\p{N}]+/u,'');return '<div>'+skI(t)+'<span>'+t+'</span></div>'}).join('')+'</div>'
@@ -793,26 +796,12 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   syncOwn();svv();curUp();hudUp();zHead();
   $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><s>'+'★'.repeat(c.star)+'</s><em class="'+(o.nw?'':'dp')+'">'+(o.nw?'MỚI':'+1 bản')+'</em></div>'}).join('');
   const nn=R.filter(o=>o.nw).length,dd=R.length-nn;
-  $('zrs').textContent=(nn?'🎉 '+nn+' tướng mới':'')+(nn&&dd?' · ':'')+(dd?'ⓘ '+dd+' bản sao cộng dồn (vào tab Gộp tướng để mạnh hơn)':'')}
-function zMerge(k){if(!OWN.includes(k)||mg(k)>=MGMAX)return 0;const n=mgNeed(k);if(cp(k)<n)return 0;SAVE.cp[k]=cp(k)-n;SAVE.mg[k]=mg(k)+1;return 1}
-function zList(){zHead();const L=OWN.slice().sort((a,b)=>((cp(b)>=mgNeed(b)&&mg(b)<MGMAX)-(cp(a)>=mgNeed(a)&&mg(a)<MGMAX))||cp(b)-cp(a)||mg(b)-mg(a));
-  let any=0;
-  $('zrl').innerHTML=L.map(k=>{const c=CH[k],g=mg(k),mx=g>=MGMAX,nd=mgNeed(k),have=cp(k),ok=!mx&&have>=nd;if(ok)any=1;
-   return '<div class="zmr r'+c.rar+'"><img class="zav" src="'+c.av+'" alt=""><div class="zi"><b>'+c.sn+'<u>'+c.rar+'</u></b><small>Gộp +'+g+'/'+MGMAX+' · Chỉ số +'+Math.round(g*MGB*100)+'%'+(mx?'':' → +'+Math.round((g+1)*MGB*100)+'%')+'</small><div class="bar"><i style="width:'+(mx?100:Math.min(100,have/nd*100))+'%;background:#ffb43a"></i></div><small>'+(mx?'Đã gộp tối đa':'Bản sao '+have+'/'+nd)+'</small></div><button class="zb'+(ok?'':' no')+'" data-m="'+k+'">'+(mx?'Tối đa':'Gộp')+'</button></div>'}).join('');
-  $('zma').classList.toggle('no',!any)}
-function zTab(t){document.querySelectorAll('.zt button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
-  $('zrv').style.display=t=='r'?'flex':'none';$('zrm').style.display=t=='m'?'flex':'none';document.querySelector('.zbt').style.display=t=='r'?'flex':'none';if(t=='m')zList();else{zHead();zRates()}}
-$('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab('r')});
+  $('zrs').textContent=(nn?'🎉 '+nn+' tướng mới':'')+(nn&&dd?' · ':'')+(dd?'ⓘ '+dd+' bản sao cộng dồn':'')}
+function zTab(){zHead();zRates()}
+$('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
 $('zrx').addEventListener('click',()=>{$('zr').style.display='none'});
 $('zpl').addEventListener('click',()=>toast('Nạp kim cương · Sắp ra mắt'));
-document.querySelector('.zt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zTab(b.dataset.t)});
 $('zq1').addEventListener('click',()=>zRecruit(1));$('zq10').addEventListener('click',()=>zRecruit(10));
-$('zrl').addEventListener('click',e=>{const b=e.target.closest('.zb');if(!b)return;const k=b.dataset.m;
-  if(mg(k)>=MGMAX){toast('Đã gộp tối đa');return}
-  if(!zMerge(k)){toast('Chưa đủ bản sao: cần '+mgNeed(k)+' (đang có '+cp(k)+')');return}
-  svv();hudUp();zList();toast('✨ '+CH[k].sn+' gộp lên +'+mg(k)+'!')});
-$('zma').addEventListener('click',()=>{let n=0,c=1;while(c){c=0;OWN.forEach(k=>{if(zMerge(k)){n++;c=1}})}
-  if(!n){toast('Chưa có tướng nào đủ bản sao để gộp');return}svv();hudUp();zList();toast('✨ Đã gộp '+n+' lần')});
 
 // ===== Sảnh =====
 $('pick').addEventListener('click',()=>{renderMaps();$('maps').style.display='flex'});
