@@ -104,12 +104,13 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #tr{position:fixed;inset:0;z-index:30;display:none;color:#fff}
 #trw,#trd{position:absolute;inset:0;padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
 #trw{display:flex;gap:8px}
-#trs{width:108px;flex:none;display:flex;flex-direction:column;gap:5px;overflow:auto}
-#trx{width:46px;height:36px;flex:none;border-radius:8px;border:2px solid #f2b83a;background:#3a2412;color:#ffb43a;font-size:20px;font-weight:900;line-height:1}
-#trt{display:flex;flex-direction:column;gap:5px}
-.tf{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:5px 14px 14px 5px;border:1px solid #6b4a2a;background:linear-gradient(#8a5a2b,#5b3a1a);color:#ffe9c0;font:700 11px system-ui,sans-serif;text-align:left}
-.tf i{font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;border:2px solid #f6e3b0}
-.tf.on{background:linear-gradient(#ffcf4a,#e0951a);color:#3d2300;box-shadow:0 0 0 2px #fff8 inset}
+#trs{width:110px;flex:none;display:flex;flex-direction:column;gap:2px;overflow:auto}
+#trx{width:48px;flex:none;padding:0;border:0;background:none;align-self:flex-start}#trx img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 2px 3px #000a)}#trx:active{transform:scale(.94)}
+#trt{display:flex;flex-direction:column;gap:1px}
+.tf{display:block;width:100%;flex:none;padding:0;border:0;background:none;margin:0}
+.tf img{width:100%;display:block;pointer-events:none;filter:brightness(.6) saturate(.75);transition:filter .15s,transform .15s}
+.tf:active img{transform:scale(.96)}
+.tf.on img{filter:brightness(1.12) saturate(1.1) drop-shadow(0 0 5px #ffe9a8cc)}
 #trc{flex:1;min-width:0;display:flex;flex-direction:column;border:2px solid #7a5a2a;border-radius:8px;background:#0006;overflow:hidden}
 #trh{display:flex;justify-content:space-between;align-items:center;flex:none;padding:6px 10px;background:linear-gradient(#3b2a14,#241808);border-bottom:2px solid #f2b83a55;font-weight:900;font-size:14px;color:#ffe9a8}
 #trh span{font-size:12px;background:#0007;border:1px solid #fff4;border-radius:12px;padding:2px 10px}
@@ -122,7 +123,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .tp img{display:block;pointer-events:none}
 .tp img.fb,.df img.fb{width:100%;height:100%;object-fit:cover;object-position:50% 12%;left:auto;top:auto;position:static}
 .tp img.zm{position:absolute;max-width:none}
-.tc .te{position:absolute;right:3px;top:22px;z-index:2;width:21px;height:21px;border-radius:50%;border:2px solid #f6e3b0;font-style:normal;font-size:11px;line-height:17px;text-align:center}
+.tc .te{position:absolute;right:2px;top:20px;z-index:2;width:28px;height:28px;font-style:normal}.te img,.dh small i img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 1px 2px #000a)}
 .tc .rz{position:absolute;left:3px;bottom:0;z-index:2;font:italic 900 24px system-ui,sans-serif;color:#ff6a3c;-webkit-text-stroke:1px #4a1208;text-shadow:0 2px 3px #000}
 .tc.rSP .rz{color:#7fdcff}.tc.rSSS .rz{color:#ffd35a}.tc.rS .rz{color:#e6a8ff}.tc.rA .rz{color:#ff8a4a}
 .tc s{position:absolute;right:3px;bottom:2px;z-index:2;text-decoration:none;font-size:10px;color:#ffd34a;text-shadow:0 0 3px #000}
@@ -144,9 +145,9 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .dh{display:flex;align-items:center;gap:8px}
 #tdc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dtag{gap:6px}.dtag .nmr{flex:1;text-align:center;padding:3px 6px;border-radius:12px;background:linear-gradient(#ff9a3a,#d8481a);border:2px solid #ffe0a0;font:900 13px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #5a1800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tdb{width:40px;height:34px;flex:none;border-radius:8px;border:2px solid #f2b83a;background:#3a2412;color:#ffb43a;font-size:18px;font-weight:900;line-height:1}
+#tdb{width:46px;flex:none;padding:0;border:0;background:none}#tdb img{width:100%;display:block;pointer-events:none}#tdb:active{transform:scale(.94)}
 .dh b{display:block;font-size:16px;color:#ffe9a8;line-height:1.2}.dh small{display:flex;align-items:center;gap:4px;font-size:11px;opacity:.9}
-.dh small i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;border:1px solid #f6e3b0}
+.dh small i{font-style:normal;width:20px;height:20px;display:inline-block;flex:none}
 .dlv{display:flex;align-items:baseline;gap:6px;font-size:13px}.dlv b{font-size:24px;color:#ffd35a;font-style:italic}.dlv span{margin-left:auto;font-size:11px;opacity:.8}
 .sr{display:flex;justify-content:space-between;background:#fff1;border-radius:8px;padding:5px 9px;font-size:12px}
 .sr b{font-size:13px}.sr u{text-decoration:none;color:#7dff8a;font-size:11px;margin-left:4px}
@@ -195,7 +196,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="maps"><div class="pn"><h3>Vượt ải · Chọn màn <button id="mx">✕</button></h3><div id="ml"></div></div></div>
 <div id="bag"><div class="pn"><h3>Túi đồ <button id="bagx">✕</button></h3><div id="bg"></div><div style="opacity:.7;font-size:11px;margin-top:8px">Hạ quái khi vượt ải để nhặt vật phẩm. Màn càng cao, đồ hiếm càng dễ rơi.</div></div></div>
 <div id="res"><div class="pn"><h3 id="rt">Kết quả vượt ải</h3><div id="rm" style="opacity:.8"></div><div id="rs"></div><div id="rl"></div><div class="rb"><button id="rg">Về sảnh</button><button id="rc">Đánh lại</button><button id="rn">Đánh tiếp ▶</button></div></div></div>
-<div id="tr"><div id="trw"><div id="trs"><button id="trx" aria-label="Đóng">↩</button><div id="trt"></div></div>
+<div id="tr"><div id="trw"><div id="trs"><button id="trx" aria-label="Đóng"><img src="images/btn-back.png" alt=""></button><div id="trt"></div></div>
 <div id="trc"><div id="trh"><b>Tu luyện tướng</b><span id="trgd"></span></div><div id="trg"></div></div></div><div id="trd"></div></div>
 <div id="toast"></div>
 <div id="fm"><canvas id="fmc"></canvas><button id="fx">✕</button><div id="fhint">Chạm ô rồi chạm nhân vật để xếp · chạm nhân vật đã có ✓ để bỏ</div>
@@ -366,7 +367,7 @@ const MAP={i:Math.min(MAPS.length-1,SAVE.mi|0)};
 let RUN={gold:0,gems:0,xp:0,vx:0,it:{}};
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tT);tT=setTimeout(()=>t.style.display='none',2000)}
 function curUp(){$('cg').textContent=SAVE.gold.toLocaleString('vi-VN');$('cd').textContent=SAVE.gems.toLocaleString('vi-VN');$('qt').textContent='Hạ 10 quái ('+SAVE.q+'/10)';
-  const n=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);$('bn').style.display=n?'block':'none';$('bn').textContent=n>99?'99+':n}
+  const n=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);if(SAVE.bagSeen==null||SAVE.bagSeen>n){SAVE.bagSeen=n;svv()}const nw=n-SAVE.bagSeen;$('bn').style.display=nw>0?'block':'none';$('bn').textContent=nw>99?'99+':nw}
 // phần thưởng khi hạ 1 quái (cộng thẳng vào túi, không còn nhặt đồ rơi)
 function award(e){const t=MAP.i||0,bs=1+.6*t;
   const g=Math.round((15+e.lv*8)*(.7+Math.random()*.6));RUN.gold+=g;
@@ -642,24 +643,26 @@ $('rg').addEventListener('click',()=>{$('res').style.display='none'});
 $('rn').addEventListener('click',()=>{if(MAP.i<MAPS.length-1&&P.lv>=MAPS[MAP.i+1].need){MAP.i++;SAVE.mi=MAP.i;svv();$('res').style.display='none';startStage()}});
 
 // ===== TU LUYỆN (Đào tạo): danh sách tướng -> bấm vào xem + nâng cấp =====
+const eli=k=>'<img src="'+A+'images/el-'+k+'.png" alt="">';
 const EL={nn:{n:'Nhanh nhẹn',c:'#3b8be0',i:'💨'},bb:{n:'Bền bỉ',c:'#e0782c',i:'✊'},cx:{n:'Chính xác',c:'#3fae4a',i:'👁️'},sk:{n:'Sinh khí',c:'#d8384f',i:'❤️'},tm:{n:'Thông minh',c:'#9a52d8',i:'🧠'},mm:{n:'Minh mẫn',c:'#d9a920',i:'🧘'}};
 const UPN=100,upCost=(k,j)=>150+(upn(k)+(j|0))*90,fmt=n=>Math.round(n).toLocaleString('vi-VN');
 const sumCost=(k,n)=>{let s=0;for(let j=0,m=Math.min(n,UPN-upn(k));j<m;j++)s+=upCost(k,j);return s};
 const FBK=k=>'onerror="this.onerror=null;this.removeAttribute(\'style\');this.className=\'fb\';this.src=\''+CH[k].av+'\'"';   // thiếu ảnh lớn -> dùng avatar
 const ptc=k=>{const c=CH[k];return '<img class="'+(c.z?'zm':'fb')+'" src="'+c.art+'"'+(c.z?' style="'+c.z+'"':'')+' alt="" '+FBK(k)+'>'};
 let trF='',trK='',trDOn=0;
-function trSide(){$('trt').innerHTML=[['','Tất cả','⭐','#c9a15a']].concat(Object.keys(EL).map(e=>[e,EL[e].n,EL[e].i,EL[e].c])).map(a=>'<button class="tf'+(trF==a[0]?' on':'')+'" data-e="'+a[0]+'"><i style="background:'+a[3]+'">'+a[2]+'</i>'+a[1]+'</button>').join('')}
+const TBI={'':'all',nn:'nn',bb:'bb',cx:'cx',sk:'sk',tm:'tm',mm:'mm'};
+function trSide(){$('trt').innerHTML=[''].concat(Object.keys(EL)).map(e=>'<button class="tf'+(trF==e?' on':'')+'" data-e="'+e+'"><img src="'+A+'images/btn-'+TBI[e]+'.png" alt="'+(e?EL[e].n:'Tất cả')+'"></button>').join('')}
 function trGrid(){$('trgd').textContent='🪙 '+fmt(SAVE.gold);
   const L=HERO(trF);
   let h=L.map(k=>{const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
-   return '<div class="tc r'+c.rar+'" data-k="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te" style="background:'+e.c+'">'+e.i+'</i>'+(upn(k)?'<em>+'+upn(k)+'</em>':'')+'<i class="rz">'+c.rar+'</i><s>'+'★'.repeat(c.star)+'</s></div>'}).join('');
+   return '<div class="tc r'+c.rar+'" data-k="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i>'+(upn(k)?'<em>+'+upn(k)+'</em>':'')+'<i class="rz">'+c.rar+'</i><s>'+'★'.repeat(c.star)+'</s></div>'}).join('');
   if(!trF)for(let i=0;i<4;i++)h+='<div class="tc lk"><div class="tn">???</div><div class="tp">🔒</div></div>';
   else if(!L.length)h='<div class="tem">Chưa có tướng hệ '+EL[trF].n+'.</div>';
   $('trg').innerHTML=h}
 function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn(k),a=stt(k,u),b=stt(k,u+1),mx=u>=UPN||!own,c1=upCost(k),n10=Math.min(10,UPN-u),c10=sumCost(k,10),no=SAVE.gold<c1?' no':'',rcc=c.cost||1000;
   const row=(ic,nm,v0,v1)=>'<div class="sr"><span>'+ic+' '+nm+'</span><b>'+fmt(v0)+(mx?'':'<u>▲ '+fmt(v1)+'</u>')+'</b></div>';
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+'★'.repeat(c.star)+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
-  +'<div class="dr"><div class="dh"><button id="tdb">↩</button><div><b>'+c.n+'</b><small><i style="background:'+e.c+'">'+e.i+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
+  +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
   +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
   +row('❤️','Sinh lực',a.hp,b.hp)+row('⚔️','Công kích',a.atk,b.atk)+row('🔥','Lực chiến',a.atk*10+a.hp/2,b.atk*10+b.hp/2)
   +'<div class="dsk">'+c.sk.map(t=>'<div>'+t+'</div>').join('')+'</div>'
@@ -691,7 +694,7 @@ $('trd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 $('pick').addEventListener('click',()=>{renderMaps();$('maps').style.display='flex'});
 $('mx').addEventListener('click',()=>{$('maps').style.display='none'});
 $('maps').addEventListener('click',e=>{if(e.target.id=='maps')$('maps').style.display='none'});
-$('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex'});
+$('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex';SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);svv();curUp()});
 $('bagx').addEventListener('click',()=>$('bag').style.display='none');$('bag').addEventListener('click',e=>{if(e.target.id=='bag')$('bag').style.display='none'});
 document.querySelectorAll('#lobby [data-s]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.s+' · Sắp ra mắt')));
 cv.addEventListener('pointerdown',e=>{if(!bOn&&!fmOn&&e.clientY>H*.5)openFm()});
