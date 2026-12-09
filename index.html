@@ -31,7 +31,12 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #cfg input{width:100%;margin:4px 0 10px}#cfg button{padding:6px 10px;border-radius:8px;border:0;margin-right:6px}
 #knob{position:fixed;width:90px;height:90px;border-radius:50%;border:2px solid #fff8;background:#ffffff26;display:none;pointer-events:none}
 #knob b{position:absolute;left:30px;top:30px;width:30px;height:30px;border-radius:50%;background:#fffd;box-shadow:0 2px 6px #0006}
-#home{left:calc(54px + env(safe-area-inset-left,0px))}
+#home{position:fixed;z-index:6;left:calc(56px + env(safe-area-inset-left,0px));top:calc(100px + env(safe-area-inset-top,0px));width:46px;height:46px;padding:0;border-radius:50%;border:0;background:url(images/skill-thoat.png) center/cover no-repeat}
+#res .pn{text-align:center}#rl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+#rl .bi,#rs span{background:#fff1;border-radius:8px;padding:5px 4px;font-size:11px}#rl .bi span{display:block;font-size:20px}
+#rs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 4px}#rs span{font-size:13px;font-weight:700;padding:5px 10px}
+#res .rb{display:flex;gap:8px;margin-top:10px}#res .rb button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:800;font-size:13px;font-family:inherit}
+#rc{background:#fff2;color:#fff}#rg{background:#e0a030;color:#201000}
 #lobby{position:fixed;inset:0;pointer-events:none;z-index:4}
 #lobby button{pointer-events:auto;font-family:inherit}
 #cur{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
@@ -50,8 +55,8 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #bg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .bi{background:#fff1;border:2px solid;border-radius:10px;text-align:center;padding:6px 2px;font-size:10px;position:relative}
 .bi span{display:block;font-size:26px}.bi b{position:absolute;right:4px;top:2px;font-size:11px}
-#maps,#prof,#bag{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20}
-#maps *,#prof *,#bag *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
+#maps,#prof,#bag,#res{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20}
+#maps *,#prof *,#bag *,#res *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
 .pn{background:#0d1b2ef2;border:2px solid #fff6;border-radius:14px;padding:12px 14px;width:min(420px,92vw);max-height:92vh;overflow:auto;font-size:13px}
 .pn h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .pn h3 button{width:30px;height:30px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:15px}
@@ -80,7 +85,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="av"><img src="images/avatar.png" alt=""><span id="lvb">1</span></div><span class="hi">ⓘ</span></div>
 <div id="tgt"><span id="tn"></span><div class="bar"><i id="th" style="background:var(--hp)"></i></div></div>
 <canvas id="mm" width="168" height="168"></canvas>
-<div id="joy"></div><button id="gear" style="display:none">⚙</button><button id="home" class="hb" style="display:none">🏠</button><div id="cfg"><b>Tùy chỉnh điều khiển</b><div style="margin-top:8px">Cỡ nút kỹ năng: <span id="cv">100</span>%</div><input id="cs" type="range" min="70" max="170" step="5"><div>Cỡ joystick: <span id="jv">100</span>%</div><input id="js" type="range" min="70" max="200" step="5"><button id="cr">Mặc định</button><button id="cx">Đóng</button></div><div id="knob"><b></b></div>
+<div id="joy"></div><button id="gear" style="display:none">⚙</button><button id="home" style="display:none" aria-label="Thoát"></button><div id="cfg"><b>Tùy chỉnh điều khiển</b><div style="margin-top:8px">Cỡ nút kỹ năng: <span id="cv">100</span>%</div><input id="cs" type="range" min="70" max="170" step="5"><div>Cỡ joystick: <span id="jv">100</span>%</div><input id="js" type="range" min="70" max="200" step="5"><button id="cr">Mặc định</button><button id="cx">Đóng</button></div><div id="knob"><b></b></div>
 <div id="lobby">
 <div id="cur"><span>🪙 <b id="cg">0</b></span><span>💎 <b id="cd">0</b></span></div>
 <div id="ev"><button class="ib" data-s="Quà đăng nhập"><img src="images/qua.png" alt=""></button><button class="ib" data-s="Sự kiện"><img src="images/su-kien.png" alt=""></button><button class="ib" data-s="Vòng quay"><img src="images/vong-quay.png" alt=""></button><button class="ib" data-s="Xếp hạng"><img src="images/xep-hang.png" alt=""></button></div>
@@ -89,9 +94,10 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <button id="pick"><img src="images/vuot-ai.png" alt="Vượt ải"></button></div>
 <div id="maps"><div class="pn"><h3>Vượt ải · Chọn map <button id="mx">✕</button></h3><div id="ml"></div></div></div>
 <div id="bag"><div class="pn"><h3>Túi đồ <button id="bx">✕</button></h3><div id="bg"></div><div style="opacity:.7;font-size:11px;margin-top:8px">Đánh quái khi vượt ải để nhặt vật phẩm. Map càng cao, đồ hiếm càng dễ rơi.</div></div></div>
+<div id="res"><div class="pn"><h3>Kết quả vượt ải</h3><div id="rm" style="opacity:.8"></div><div id="rs"></div><div id="rl"></div><div class="rb"><button id="rc">Tiếp tục</button><button id="rg">Về sảnh</button></div></div></div>
 <div id="toast"></div>
 <div id="prof"><div class="pn"><h3>Thông tin nhân vật <button id="px">✕</button></h3>
-<div class="st"><div>Cấp<b id="s1"></b></div><div>Công kích<b id="s2"></b></div><div>HP<b id="s3"></b></div><div>MP<b id="s4"></b></div><div style="grid-column:1/3">EXP<b id="s5"></b></div></div>
+<div class="st"><div>Cấp<b id="s1"></b></div><div>Công kích<b id="s2"></b></div><div>HP<b id="s3"></b></div><div>MP<b id="s4"></b></div><div style="grid-column:1/3">EXP<b id="s5"></b></div><div style="grid-column:1/3">VIP<b id="s6"></b><div class="bar" style="margin-top:6px"><i id="s7" style="background:#ffd35a;width:0"></i></div></div></div>
 <div><b>Đổi tên nhân vật</b></div><input id="pn" maxlength="14" autocomplete="off"><button id="pb"></button><div id="pm"></div></div></div>
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại 📱↔️</div>
 <script>
@@ -130,6 +136,10 @@ const E=[],FX=[],D=[];
 const SAVE={gold:0,gems:0,bag:{},q:0};try{Object.assign(SAVE,JSON.parse(localStorage.getItem('sv')||'{}'))}catch(e){}
 const svv=()=>{try{localStorage.setItem('sv',JSON.stringify(SAVE))}catch(e){}};
 P.lv=Math.max(1,SAVE.lv|0||1);P.xp=SAVE.xp||0;P.hp=mhp();P.mp=mmp();
+const VT=[0,5,15,35,70,120,190,300];// VIP EXP tích lũy để đạt VIP 0..7 (1 💎 = 1 VIP EXP)
+const vipLv=()=>{let l=0;for(let i=0;i<VT.length;i++)if((SAVE.vx||0)>=VT[i])l=i;return l};
+function addVip(n){const o=vipLv();SAVE.vx=(SAVE.vx||0)+n;const l=vipLv();if(l>o)toast('🎉 Lên VIP '+l+'!')}
+let RUN={gold:0,gems:0,xp:0,vx:0,it:{}};
 const RC=['#d8dde6','#5fd35f','#4aa8ff','#c06bff','#ffb020'],RN=['Thường','Tốt','Hiếm','Sử thi','Huyền thoại'];
 const IT={herb:{n:'Thảo dược',i:'🌿',r:0},hide:{n:'Da quái',i:'🦎',r:0},fang:{n:'Nanh độc',i:'🦷',r:1},orb:{n:'Ngọc hồn',i:'🔮',r:2},rune:{n:'Phù văn cổ',i:'📜',r:3},blade:{n:'Kiếm Huyền Thiết',i:'🗡️',r:4}};
 const MAPS=[{n:'Rừng Sơ Khai',e:'🌲',mlv:1,v:1,need:1,d:'Quái cấp 1',tint:''},{n:'Hang Hắc Ám',e:'🕳️',mlv:5,v:3,need:5,d:'Quái cấp 5–7',tint:'rgba(50,0,80,.28)'},{n:'Đỉnh Tuyết Sơn',e:'🏔️',mlv:10,v:3,need:10,d:'Quái cấp 10–12',tint:'rgba(170,215,255,.24)'}];
@@ -138,10 +148,10 @@ function mkDrop(x,y,id,q){D.push({x:x+(Math.random()-.5)*20,y:y+(Math.random()-.
 function dropLoot(e){const t=MAP.i||0,bs=1+.6*t;mkDrop(e.x,e.y,'gold',Math.round((15+e.lv*8)*(.7+Math.random()*.6)));
  if(Math.random()<.1+.03*t)mkDrop(e.x,e.y,'gem',1+(Math.random()<.3?1:0));
  DR.forEach(([id,p],k)=>{if(Math.random()<p*(k>=2?bs:1))mkDrop(e.x,e.y,id,1)});
- SAVE.q++;if(SAVE.q>=10){SAVE.q=0;SAVE.gold+=300;SAVE.gems+=5;toast('Hoàn thành nhiệm vụ! +300 🪙 +5 💎')}svv()}
+ SAVE.q++;if(SAVE.q>=10){SAVE.q=0;SAVE.gold+=300;SAVE.gems+=5;RUN.gold+=300;RUN.gems+=5;RUN.vx+=5;addVip(5);toast('Hoàn thành nhiệm vụ! +300 🪙 +5 💎')}svv()}
 function getItem(d){const q=d.q;let s,c;
- if(d.id=='gold'){SAVE.gold+=q;s='+'+q+' Vàng';c='#ffd34a'}else if(d.id=='gem'){SAVE.gems+=q;s='+'+q+' Kim cương';c='#7fe3ff'}
- else{const it=IT[d.id];SAVE.bag[d.id]=(SAVE.bag[d.id]||0)+q;s='+'+it.n;c=RC[it.r];if(it.r>=3)toast('Nhặt được '+it.i+' '+it.n+' ('+RN[it.r]+')!')}
+ if(d.id=='gold'){SAVE.gold+=q;RUN.gold+=q;s='+'+q+' Vàng';c='#ffd34a'}else if(d.id=='gem'){SAVE.gems+=q;RUN.gems+=q;RUN.vx+=q;addVip(q);s='+'+q+' Kim cương';c='#7fe3ff'}
+ else{const it=IT[d.id];SAVE.bag[d.id]=(SAVE.bag[d.id]||0)+q;RUN.it[d.id]=(RUN.it[d.id]||0)+q;s='+'+it.n;c=RC[it.r];if(it.r>=3)toast('Nhặt được '+it.i+' '+it.n+' ('+RN[it.r]+')!')}
  txt(P.x,P.y-60,s,c);svv()}
 function pickTick(dt){for(let i=D.length-1;i>=0;i--){const d=D[i];d.t+=dt;d.vz-=500*dt;d.z+=d.vz*dt;if(d.z<0){d.z=0;d.vz=d.vz<-80?-d.vz*.4:0}
  d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.94;d.vy*=.94;const dx=P.x-d.x,dy=P.y-d.y,dist=Math.hypot(dx,dy)||1;
@@ -214,7 +224,7 @@ function mv(e){let dx=e.clientX-jc.x,dy=e.clientY-jc.y;const d=Math.hypot(dx,dy)
 // buttons
 const btn=[];
 const pos=[[0,0,86],[1,0,0],[2,0,0],[3,0,0],[4,0,0]];
-SK.forEach((s,i)=>{const b=document.createElement('div');b.className='sk';b.innerHTML='<u></u><span>'+s.n.replace('\n','<br>')+'</span><em></em>';
+SK.forEach((s,i)=>{const b=document.createElement('div');b.className='sk';b.innerHTML='<u></u><span></span><em></em>';b.style.border='0';b.style.background='url(images/skill-'+['chem','phitram','tuquang','hoano','luot','nhay'][i]+'.png) center/cover no-repeat';
  let pid=null,bx=0,by=0;
  b.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;b.setPointerCapture(pid);b.classList.add('p');const r=b.getBoundingClientRect();bx=r.left+r.width/2;by=r.top+r.height/2;AIM.on=false;AIM.i=i;AIM.a=0;AIM.r=0;if(i==5)cast(i)});
  b.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const dx=e.clientX-bx,dy=e.clientY-by,d=Math.hypot(dx,dy);AIM.a=Math.atan2(dy,dx);AIM.r=Math.min(1,d/80);AIM.on=d>16&&i!=5});
@@ -234,7 +244,7 @@ function hurt(e,d,a){d=Math.round(d*(.9+Math.random()*.2));e.hp-=d;e.flash=.1;tx
  tgt=e;tgtT=4;
  if(e.hp<=0&&!e.dead){e.dead=1;gain(e.xp);dropLoot(e);txt(e.x,e.y-30,'+'+e.xp+' EXP','#ffd34a');if(e.boss)bossT=25}}
 let tgt=null,tgtT=0;
-function gain(x){P.xp+=x;while(P.xp>=need()){P.xp-=need();P.lv++;P.hp=mhp();P.mp=mmp();txt(P.x,P.y-50,'LÊN CẤP '+P.lv+'!','#6fe');FX.push({k:'r',x:P.x,y:P.y,r:10,m:120,t:.6,c:'#6fe'})}SAVE.lv=P.lv;SAVE.xp=P.xp;svv()}
+function gain(x){RUN.xp+=x;P.xp+=x;while(P.xp>=need()){P.xp-=need();P.lv++;P.hp=mhp();P.mp=mmp();txt(P.x,P.y-50,'LÊN CẤP '+P.lv+'!','#6fe');FX.push({k:'r',x:P.x,y:P.y,r:10,m:120,t:.6,c:'#6fe'})}SAVE.lv=P.lv;SAVE.xp=P.xp;svv()}
 function area(cx,cy,r,d,a,arc,sk){E.forEach(e=>{if(sk&&sk.has(e))return;const pts=e.boss?e.segs.filter((_,i)=>i%3==0):[e];
  for(const p of pts){const dx=p.x-cx,dy=p.y-cy,dist=Math.hypot(dx,dy);if(dist>r+e.r)continue;
   if(arc<6){let da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%(Math.PI*2))-Math.PI);if(da>arc/2&&dist>e.r)continue}
@@ -458,7 +468,7 @@ function setScene(x){scene=x;const m=x=='map',d=(id,v)=>$(id).style.display=v?'b
  $('lobby').style.display=m?'none':'block';if(!m){$('cfg').style.display='none';$('tgt').style.display='none';$('msg').style.display='none'}}
 function resetP(){P.cb=null;P.ds=null;P.lock=false;P.dash=0;P.sw=0;P.z=0;P.vz=0;P.moving=false;P.inv=0;P.hit=0;jx=jy=0;jid=null;AIM.on=false;kn.firstChild.style.transform='translate(0,0)'}
 function goLobby(){resetP();D.length=0;P.hp=mhp();P.mp=mmp();E.length=0;FX.length=0;tgt=null;setScene('lobby');$('maps').style.display='none'}
-function enterMap(){resetP();D.length=0;E.length=0;FX.length=0;tgt=null;dead=0;P.x=1200;P.y=700;P.hp=mhp();P.mp=mmp();P.inv=1.5;
+function enterMap(){RUN={gold:0,gems:0,xp:0,vx:0,it:{}};resetP();D.length=0;E.length=0;FX.length=0;tgt=null;dead=0;P.x=1200;P.y=700;P.hp=mhp();P.mp=mmp();P.inv=1.5;
  let n=0;while(E.length<4&&n++<80)spawn();$('maps').style.display='none';setScene('map');layout()}
 $('pick').addEventListener('click',()=>{renderMaps();$('maps').style.display='flex'});
 $('mx').addEventListener('click',()=>{$('maps').style.display='none'});
@@ -466,8 +476,15 @@ $('maps').addEventListener('click',e=>{if(e.target.id=='maps')$('maps').style.di
 $('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex'});
 $('bx').addEventListener('click',()=>$('bag').style.display='none');$('bag').addEventListener('click',e=>{if(e.target.id=='bag')$('bag').style.display='none'});
 document.querySelectorAll('#lobby [data-s]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.s+' · Sắp ra mắt')));
-$('home').addEventListener('click',goLobby);
-function hudUp(){curUp();$('nm').textContent=P.name;$('lvb').textContent=P.lv;$('pwv').textContent=Math.round(atk()*10+mhp()/2).toLocaleString('vi-VN');$('hp').style.width=P.hp/mhp()*100+'%';$('mp').style.width=P.mp/mmp()*100+'%';$('xp').style.width=P.xp/need()*100+'%';$('info').textContent='HP '+Math.ceil(P.hp)+'/'+mhp()+' · MP '+Math.floor(P.mp)+'/'+mmp()}
+function showRes(){modal=1;const k=Object.keys(RUN.it).filter(x=>IT[x]).sort((a,b)=>IT[b].r-IT[a].r);
+ $('rm').textContent='Vật phẩm nhận được trong lượt này';
+ $('rs').innerHTML='<span>🪙 +'+RUN.gold.toLocaleString('vi-VN')+'</span><span>💎 +'+RUN.gems+'</span><span>✨ +'+RUN.xp.toLocaleString('vi-VN')+' EXP</span>'+(RUN.vx?'<span>👑 +'+RUN.vx+' VIP EXP</span>':'');
+ $('rl').innerHTML=k.length?k.map(x=>'<div class="bi" style="border:1px solid '+RC[IT[x].r]+'"><span>'+IT[x].i+'</span><b>x'+RUN.it[x]+'</b><br>'+IT[x].n+'</div>').join(''):'<div style="grid-column:1/5;opacity:.7;padding:10px 0">Chưa nhặt được vật phẩm nào.</div>';
+ $('res').style.display='flex'}
+$('home').addEventListener('pointerdown',e=>{e.stopPropagation();if(!modal)showRes()});
+$('rc').addEventListener('click',()=>{modal=0;$('res').style.display='none'});
+$('rg').addEventListener('click',()=>{modal=0;$('res').style.display='none';goLobby()});
+function hudUp(){curUp();$('nm').textContent=P.name;$('vip').textContent='VIP'+vipLv();$('lvb').textContent=P.lv;$('pwv').textContent=Math.round(atk()*10+mhp()/2).toLocaleString('vi-VN');$('hp').style.width=P.hp/mhp()*100+'%';$('mp').style.width=P.mp/mmp()*100+'%';$('xp').style.width=P.xp/need()*100+'%';$('info').textContent='HP '+Math.ceil(P.hp)+'/'+mhp()+' · MP '+Math.floor(P.mp)+'/'+mmp()}
 function drawLobby(){ctx.setTransform(DPR,0,0,DPR,0,0);const T=performance.now()/1000,vw=W/S,vh=400,hz=vh*.54;
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1229');g.addColorStop(.35,'#232749');g.addColorStop(.54,'#4a3f38');g.addColorStop(1,'#1c1714');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.setTransform(DPR*S,0,0,DPR*S,0,0);
@@ -504,7 +521,7 @@ function drawLobby(){ctx.setTransform(DPR,0,0,DPR,0,0);const T=performance.now()
 // khung thông tin + đổi tên miễn phí 1 lần
 (function(){const pf=$('prof'),inp=$('pn'),bt=$('pb'),ms=$('pm');let armed=0;
  function refresh(){const u=PR.renamed;inp.disabled=!!u;bt.disabled=!!u;bt.textContent=u?'Đã dùng lượt đổi tên miễn phí':'Đổi tên (Miễn phí 1 lần)';armed=0}
- function open(){$('s1').textContent=P.lv;$('s2').textContent=atk();$('s3').textContent=Math.ceil(P.hp)+'/'+mhp();$('s4').textContent=Math.floor(P.mp)+'/'+mmp();$('s5').textContent=Math.floor(P.xp)+'/'+need();
+ function open(){$('s1').textContent=P.lv;$('s2').textContent=atk();$('s3').textContent=Math.ceil(P.hp)+'/'+mhp();$('s4').textContent=Math.floor(P.mp)+'/'+mmp();$('s5').textContent=Math.floor(P.xp)+'/'+need();{const l=vipLv(),x=SAVE.vx||0;$('s6').textContent=l>=7?'VIP 7 (Tối đa)':'VIP '+l+' · '+x+'/'+VT[l+1];$('s7').style.width=(l>=7?100:(x-VT[l])/(VT[l+1]-VT[l])*100)+'%'}
   inp.value=P.name;ms.textContent='';refresh();modal=1;pf.style.display='flex'}
  function close(){modal=0;pf.style.display='none';inp.blur()}
  $('hud').addEventListener('click',open);$('px').addEventListener('click',close);pf.addEventListener('click',e=>{if(e.target===pf)close()});
