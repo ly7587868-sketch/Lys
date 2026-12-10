@@ -50,6 +50,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #bg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .bi{background:#fff1;border:2px solid;border-radius:10px;text-align:center;padding:6px 2px;font-size:10px;position:relative}
 .bi span{display:block;font-size:26px;height:46px}.bi span img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto;pointer-events:none;filter:drop-shadow(0 2px 2px #0008)}.bi b{position:absolute;right:4px;top:2px;font-size:11px}
+.bsh span{position:relative}.bsh span img{border-radius:8px;object-fit:cover}.bsh span i{position:absolute;right:6px;bottom:-2px;font-size:14px;font-style:normal}.bsh b{font-size:10px}.bsh u{display:block;margin-top:2px;text-decoration:none;font-weight:800;color:#2b1600;background:linear-gradient(#ffe27a,#ffb02e);border-radius:6px;padding:1px 0}.bsh.ok{box-shadow:0 0 8px #ffd35a}
 #maps,#prof,#bag,#res{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30}
 #maps *,#prof *,#bag *,#res *,#tr *,#zr *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
 .pn{background:#0d1b2ef2;border:2px solid #fff6;border-radius:14px;padding:12px 14px;width:min(420px,92vw);max-height:92vh;overflow:auto;font-size:13px}
@@ -292,9 +293,9 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <button class="zhit" id="zq1" aria-label="Chiêu mộ x1"></button><button class="zhit" id="zq10" aria-label="Chiêu mộ x10"></button>
 </div></div>
 <div id="xt"><div class="pn"><h3>👻 Xoá tướng <button id="xtx">✕</button></h3>
-<div style="font-size:11px;opacity:.8">Chạm để chọn tướng cần xoá. Tướng bị xoá sẽ trả lại vật phẩm Linh hồn tướng vào túi đồ. Xoá tướng chính sẽ xoá luôn cả bản sao dư, cấp tu luyện và phẩm của tướng đó.</div>
+<div style="font-size:11px;opacity:.8">Chạm để chọn tướng cần xoá. Tướng bị xoá sẽ trả lại vật phẩm Linh hồn tướng vào túi đồ. Mỗi tướng là 1 cá thể riêng, xoá con nào chỉ mất cấp tu luyện và phẩm của con đó.</div>
 <div id="xtg"></div><div id="xtf"></div>
-<div id="xtb"><button id="xta">Chọn bản sao dư</button><button id="xtok" disabled>Xoá tướng</button></div></div></div>
+<div id="xtb"><button id="xta">Chọn tướng trùng dư</button><button id="xtok" disabled>Xoá tướng</button></div></div></div>
 <div id="hs"><div class="pn"><h3 id="hst">Hiến tế</h3>
 <div id="hsi" style="font-size:11px;opacity:.85"></div>
 <div id="hsg"></div><div id="hsf"></div><div id="hsc"></div>
@@ -456,10 +457,16 @@ const CH={
 const BS2={marco:[80,17],whitebeard:[85,11],zoro:[55,18],luffy:[70,16],tq:[55,14],sanji:[45,20],arlong:[75,10],nami:[40,15],chopper:[35,12]};   // [Thủ, Tốc độ] gốc
 Object.keys(BS2).forEach(k=>{if(CH[k]){CH[k].df=BS2[k][0];CH[k].sp=BS2[k][1]}});
 const OWN=[];
-function syncOwn(){if(!Array.isArray(SAVE.own))SAVE.own=['luffy','tq'];OWN.length=0;SAVE.own.forEach(k=>{if(CH[k]&&!OWN.includes(k))OWN.push(k)});
+// Mỗi tướng là 1 cá thể riêng: id = 'marco' hoặc 'marco~2', 'marco~3'... (cùng ngoại hình, cấp/phẩm/tu luyện tách biệt)
+const ck=id=>String(id).split('~')[0];
+function regInst(id){if(!(id in CH)&&CH[ck(id)])Object.defineProperty(CH,id,{value:CH[ck(id)],enumerable:false,configurable:true})}
+function newInst(k){k=ck(k);let id=k,n=1;while(SAVE.own.includes(id))id=k+'~'+(++n);SAVE.own.push(id);regInst(id);return id}
+const insts=k=>OWN.filter(id=>ck(id)==k);
+function syncOwn(){if(!Array.isArray(SAVE.own))SAVE.own=['luffy','tq'];SAVE.own.forEach(regInst);OWN.length=0;SAVE.own.forEach(k=>{if(CH[k]&&!OWN.includes(k))OWN.push(k)});
   if(Array.isArray(SAVE.fm))SAVE.fm=SAVE.fm.map(k=>OWN.includes(k)?k:'')}
 syncOwn();
-const HERO=f=>Object.keys(CH).filter(k=>!f||CH[k].el==f).sort((a,b)=>OWN.includes(b)-OWN.includes(a));
+const HERO=f=>Object.keys(CH).filter(k=>!f||CH[k].el==f).sort((a,b)=>(insts(b).length>0)-(insts(a).length>0));
+const HEROI=f=>{const L=[];HERO(f).forEach(k=>{const I=insts(k);if(I.length)L.push(...I);else L.push(k)});return L};   // danh sách theo cá thể (tướng chưa có -> thẻ khoá)
 const ROLEN=['Hàng sau','Hàng sau','Hàng trước'],SROLE=[0,0,0,2,2,2];   // 6 ô (3 cột x 2 hàng): vai trò từng ô
 // đội hình 6 ô = 2 cột x 3 ô xếp dọc: ô 0,1,2 = cột sau (trên->dưới) · ô 3,4,5 = cột trước (trên->dưới)
 const FPR=k=>CH[k].r==2?[4,3,5,1,0,2]:[1,0,2,4,3,5];
@@ -469,6 +476,8 @@ if(!Array.isArray(SAVE.fm)||SAVE.fm.length!=6){const old=Array.isArray(SAVE.fm)?
 if(SAVE.fv!==2){const o=SAVE.fm.filter(k=>k&&CH[k]),nf=['','','','','',''];o.forEach(k=>{const s=FPR(k).find(i=>!nf[i]);if(s!==undefined)nf[s]=k});SAVE.fm=nf;SAVE.fv=2}   // đổi sơ đồ cũ (3 cột x 2) -> mới (2 cột x 3)
 syncOwn();if(!SAVE.up||typeof SAVE.up!=='object')SAVE.up={};   // số lần tu luyện (nâng cấp) của từng tướng
 if(!SAVE.cp||typeof SAVE.cp!=='object')SAVE.cp={};if(!SAVE.mg||typeof SAVE.mg!=='object')SAVE.mg={};   // cp: số bản sao dư (cộng dồn khi chiêu mộ trùng) · mg: cấp gộp của từng tướng
+if(!SAVE.iv){for(const k in SAVE.cp){if(CH[k])for(let i=0;i<(SAVE.cp[k]|0);i++)newInst(k)}SAVE.cp={};SAVE.iv=1;syncOwn();svv()}   // save cũ: bản sao dư -> tướng riêng
+const SHN=k=>['D','C','B','A'].includes(CH[k].rar)?30:50;   // số mảnh cần để mở tướng: A trở xuống 30 · S trở lên 50
 const MGMAX=5,MGB=.08,mg=k=>SAVE.mg[k]|0,cp=k=>SAVE.cp[k]|0,mgNeed=k=>mg(k)+1;
 const upn=k=>SAVE.up[k]|0,clv=k=>P.lv+upn(k);          // cấp tướng = cấp nhân vật + số cấp tu luyện
 const stt=(k,u)=>{const L=P.lv+u-1,g=mg(k),f=(1+L*.12)*(1+MGB*g);return{hp:Math.round(CH[k].hp*f),atk:Math.round(CH[k].atk*f),df:Math.round((CH[k].df||40)*f),sp:Math.round((CH[k].sp||12)*(1+L*.04)*(1+.03*g))}};
@@ -509,11 +518,15 @@ function renderMaps(){$('ml').innerHTML=MAPS.map((m,i)=>{const ok=P.lv>=m.need,d
   return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'><span>'+(ok?m.e:'🔒')+'</span><div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+dr+'</small></div><i>'+(ok?'VƯỢT':'Lv.'+m.need)+'</i></button>'}).join('');
   document.querySelectorAll('#ml .mc:not(.lk)').forEach(b=>b.addEventListener('click',()=>{MAP.i=+b.dataset.i;SAVE.mi=MAP.i;svv();startStage()}))}
 function renderBag(){const k=Object.keys(SAVE.bag).filter(x=>SAVE.bag[x]>0&&IT[x]).sort((a,b)=>IT[b].r-IT[a].r);
-  $('bg').innerHTML=k.length?k.map(x=>'<div class="bi" style="border-color:'+RC[IT[x].r]+'" data-t="'+IT[x].n+' · '+RN[IT[x].r]+'"><span>'+ic(x)+'</span><b>x'+SAVE.bag[x]+'</b>'+IT[x].n+'</div>').join(''):'<div style="grid-column:1/5;text-align:center;opacity:.7;padding:18px 0">Túi đang trống. Hãy đi vượt ải!</div>';
-  $('bg').querySelectorAll('.bi').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.t)))}
+  const RK={D:1,C:2,B:3,A:4,S:5,SS:6,SSS:7,SP:8},sk=Object.keys(SAVE.bag).filter(x=>x.startsWith('sh_')&&SAVE.bag[x]>0&&CH[x.slice(3)]).sort((a,b)=>(RK[CH[b.slice(3)].rar]||0)-(RK[CH[a.slice(3)].rar]||0));
+  const shH=sk.map(x=>{const h=x.slice(3),c=CH[h],n=SAVE.bag[x],nd=SHN(h),ok=n>=nd;return '<div class="bi bsh'+(ok?' ok':'')+'" style="border-color:'+(ZCOL[c.rar]||'#fff')+'" data-sh="'+h+'"><span><img src="'+c.av+'" alt=""><i>🧩</i></span><b>'+n+'/'+nd+'</b>Mảnh '+c.sn+(ok?'<u>MỞ</u>':'')+'</div>'}).join('');
+  $('bg').innerHTML=(k.length||sk.length)?shH+k.map(x=>'<div class="bi" style="border-color:'+RC[IT[x].r]+'" data-t="'+IT[x].n+' · '+RN[IT[x].r]+'"><span>'+ic(x)+'</span><b>x'+SAVE.bag[x]+'</b>'+IT[x].n+'</div>').join(''):'<div style="grid-column:1/5;text-align:center;opacity:.7;padding:18px 0">Túi đang trống. Hãy đi vượt ải!</div>';
+  $('bg').querySelectorAll('.bi').forEach(b=>b.addEventListener('click',()=>{const h=b.dataset.sh;if(!h){toast(b.dataset.t);return}
+   const id='sh_'+h,nd=SHN(h);if((SAVE.bag[id]||0)<nd){toast('Cần '+nd+' mảnh '+CH[h].sn+' để mở tướng (có '+(SAVE.bag[id]||0)+')');return}
+   SAVE.bag[id]-=nd;if(!SAVE.bag[id])delete SAVE.bag[id];SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);newInst(h);syncOwn();svv();curUp();hudUp();renderBag();toast('🎉 Nhận tướng '+CH[h].n+'!')}))}
 
 // ===== Vẽ nhân vật dùng chung (sảnh, màn xếp hình) =====
-function drawChar(c,k,x,y,ht,T,alpha){c.save();c.translate(x,y);if(alpha!==undefined)c.globalAlpha=alpha;const b=Math.sin(T*3.2);
+function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha!==undefined)c.globalAlpha=alpha;const b=Math.sin(T*3.2);
   if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
   else if(k=='nami'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawNM(c,'idle',nmIdle(T),ht*.9/206)}
@@ -556,7 +569,7 @@ function place(k){if(!OWN.includes(k)){toast('Chưa sở hữu '+CH[k].sn+' · v
   else{let s=fSel;if(s<0){s=FPR(k).find(i=>!SAVE.fm[i]);if(s===undefined){toast('Đội hình đã đầy, hãy bỏ bớt 1 nhân vật');return}}
    SAVE.fm[s]=k;fSel=-1}
   svv();fmRender()}
-function fmRender(){const L=HERO('').filter(k=>fTab<0||(fTab==2?CH[k].r==2:CH[k].r<2));
+function fmRender(){const L=HEROI('').filter(k=>fTab<0||(fTab==2?CH[k].r==2:CH[k].r<2));
   $('fgrid').innerHTML=L.length?L.map(k=>{const c=CH[k],own=OWN.includes(k),on=SAVE.fm.includes(k);return '<div class="cd r'+c.rar+(own?'':' lkd')+(on?' on':'')+'" data-k="'+k+'"><img src="'+c.av+'" alt=""><i class="rr">'+c.rar+'</i>'+(own?'<b>'+clv(k)+'</b>':'<i class="lki">🔒</i>')+'<s>'+(own?phIcon(mg(k)):'★'.repeat(c.star))+'</s>'+(on?'<u>✓</u>':'')+'</div>'}).join(''):'<div style="color:#5a3512;opacity:.8;padding:8px">Chưa có nhân vật ở hàng này.</div>';
   $('fpv').textContent=power().toLocaleString('vi-VN');$('fmn').textContent=MAPS[MAP.i].n;
   document.querySelectorAll('#ftab .tb').forEach(b=>b.classList.toggle('on',+b.dataset.r==fTab))}
@@ -578,7 +591,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms/bsp));
 const tween=(ms,fn)=>{const id=bId;return new Promise(res=>{const t0=performance.now();(function f(){if(!bOn||id!=bId)return res();const p=Math.min(1,(performance.now()-t0)*bsp/ms);fn(p,p*ms/1000);p<1?requestAnimationFrame(f):res()})()})};
 function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
   if(side){const g=1+.2*(lv-1);const M={gorg:[1,1],luffy:[1.4,1],chopper:[.8,.9]}[k]||[1,1];hp=Math.round(600*g*M[0]);atk=Math.round(70*(1+.16*(lv-1))*M[1]);df=Math.round(atk*.5);sp=Math.round(12*(1+.04*((lv||1)-1)))}else{const s=ust(k);hp=s.hp;atk=s.atk;df=s.df;sp=s.sp}
-  return{k,side,slot,lv:lv||1,hx:q.x,hy:q.y,x:q.x,y:q.y,hp,mhp:hp,atk,df,sp,rage:0,react:0,shake:0,face:side?-1:1,alpha:1,dead:0,act:null,mv:null,mp:0,t0:Math.random()*6,xp:70+(lv||1)*20}}
+  return{k:ck(k),id:k,side,slot,lv:lv||1,hx:q.x,hy:q.y,x:q.x,y:q.y,hp,mhp:hp,atk,df,sp,rage:0,react:0,shake:0,face:side?-1:1,alpha:1,dead:0,act:null,mv:null,mp:0,t0:Math.random()*6,xp:70+(lv||1)*20}}
 const say=(u,s,c)=>BFT.push({x:u.x,y:u.y-118,s,c,t:1.4});
 const ring=(x,y,r,m,c,t)=>BFX.push({k:'ring',x,y,r,m,t:t||.6,tm:t||.6,c});
 function pet(x,y,n){const C=['#ffc4ef','#e0b8ff','#ffffff','#ff9be6'];for(let q=0;q<n;q++){const an=Math.random()*6.283,v=60+Math.random()*150;BFX.push({k:'pe',x,y,z:10,vx:Math.cos(an)*v,vy:Math.sin(an)*v*.6,vz:90+Math.random()*190,rot:Math.random()*6,vr:(Math.random()-.5)*10,t:.9+Math.random()*.7,c:C[q%4],s:4+Math.random()*4})}}
@@ -703,7 +716,7 @@ const MCW=new Image();MCW.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUI
 const MCWF=[{x:0,y:0,w:154,h:154,rx:146,ry:108,sx:-4},{x:158,y:0,w:164,h:144,rx:-2,ry:98,sx:4}];
 function drawMCWings(c,w,T){if(!(MCW.complete&&MCW.naturalWidth))return;const fl=Math.sin(T*8)*.16,k=w;
   for(let pass=0;pass<2;pass++){c.save();if(pass){c.globalCompositeOperation='lighter';c.globalAlpha*=.35}
-   MCWF.forEach((f,j)=>{c.save();c.translate(f.sx,-72);c.rotate((j?-1:1)*fl);c.scale(k,k*(1-.06*Math.sin(T*8)));c.drawImage(MCW,f.x,f.y,f.w,f.h,-f.rx,-f.ry,f.w,f.h);c.restore()});
+   MCWF.forEach((f,j)=>{c.save();c.translate(f.sx*.6,-70);c.rotate((j?-1:1)*fl);c.scale(k,k*(1-.06*Math.sin(T*8)));c.drawImage(MCW,f.x,f.y,f.w,f.h,-f.rx,-f.ry,f.w,f.h);c.restore()});
    c.restore()}}
 // Marco hóa chim Phượng Hoàng: o.i khung vỗ cánh, o.s cỡ, o.h độ cao bay
 function drawMCBird(c,o,T){c.save();c.translate(0,-(o.h||70));c.globalCompositeOperation='lighter';
@@ -711,7 +724,7 @@ function drawMCBird(c,o,T){c.save();c.translate(0,-(o.h||70));c.globalCompositeO
   c.rotate(o.r||0);drawSH(c,'marco','bd',o.i,1.15*o.s,1);c.restore()}
 async function aMCRage(u,f){u.rage=0;const al=BU.filter(v=>v.side==u.side&&!v.dead),dr=eF(u);say(u,'NỘ! PHƯỢNG HOÀNG XANH','#7fd8ff');
   // 1) bung cánh to dần
-  const D=[.25,.25,.3];await tween(800,(p,s)=>{let a=0,j=0;while(j<D.length-1&&s>=a+D[j]){a+=D[j];j++}u.act={row:'fire',i:0,w:.2+1.1*(1-Math.pow(1-p,3))}});
+  const D=[.25,.25,.3];await tween(800,(p,s)=>{let a=0,j=0;while(j<D.length-1&&s>=a+D[j]){a+=D[j];j++}u.act={row:'fire',i:0,w:.15+.45*(1-Math.pow(1-p,3))}});
   ring(u.x,u.y,20,220,'#7fd8ff',.7);
   // 2) hóa chim: chớp sáng + lửa bùng
   for(let q=0;q<8;q++)mcFx({i:q%3,x:u.x+(Math.random()-.5)*80,y:u.y-20,G:1.2,dy:-70-Math.random()*40,t:.6,m:.6});
@@ -733,7 +746,7 @@ async function aMCRage(u,f){u.rage=0;const al=BU.filter(v=>v.side==u.side&&!v.de
   const bx0=u.x,by0=u.y,hx=u.hx,hy=u.hy;u.face=-dr;
   await tween(Math.max(450,Math.hypot(hx-bx0,hy-by0)*1.1),(p,s)=>{const e=p*p*(3-2*p);u.x=bx0+(hx-bx0)*e;u.y=by0+(hy-by0)*e;u.act={row:'bird',i:((s*10)|0)%4,s:1-.3*p,h:90-30*p+Math.sin(p*3.1416)*30,r:0}});
   u.face=dr;mcFx({i:9,x:u.x,y:u.y-60,G:1.4,s0:.4,s1:1.4,t:.4,m:.4});
-  await tween(250,p=>{u.act={row:'fire',i:0,w:1.3*(1-p)}});
+  await tween(250,p=>{u.act={row:'fire',i:0,w:.6*(1-p)}});
   al.forEach(v=>{const n=Math.min(v.mhp-v.hp,Math.round(v.mhp*.12));if(n>0){v.hp+=n;say(v,'+'+n,'#7fd8ff')}ring(v.x,v.y,10,100,'#7fd8ff',.6);mcFx({i:9,x:v.x,y:v.y-8,G:.9,s0:.4,s1:1.2,t:.6,m:.6})});
   await sleep(200);u.act=null;u.x=u.hx;u.y=u.hy}
 async function act(u,f){
@@ -884,20 +897,19 @@ let trF='',trK='',trDOn=0;
 const TBI={'':'all',nn:'nn',bb:'bb',cx:'cx',sk:'sk',tm:'tm',mm:'mm'};
 function trSide(){$('trt').innerHTML=[''].concat(Object.keys(EL)).map(e=>'<button class="tf'+(trF==e?' on':'')+'" data-e="'+e+'"><img src="'+A+'images/btn-'+TBI[e]+'.png" alt="'+(e?EL[e].n:'Tất cả')+'"></button>').join('')}
 function trGrid(){$('trgd').innerHTML=SI.coin+fmt(SAVE.gold);
-  const L=HERO(trF);
-  const L2=[];L.forEach(k=>{L2.push(k);if(OWN.includes(k))for(let i=0;i<cp(k);i++)L2.push(k+'#c')});   // tướng dư hiện thành thẻ riêng trong tu luyện
-  let h=L2.map(k=>{if(k.endsWith('#c')){k=k.slice(0,-2);const c=CH[k];return '<div class="tc r'+c.rar+' tcp" data-k="'+k+'" data-cp="1"><div class="tn"><b>'+P.lv+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i><em class="cpb">Bản sao</em><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
+    const L2=HEROI(trF);
+  let h=L2.map(k=>{
    const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
    return '<div class="tc r'+c.rar+'" data-k="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i>'+(upn(k)?'<em>+'+upn(k)+'</em>':'')+'<i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(mg(k))+'</s></div>'}).join('');
   if(!trF)for(let i=0;i<4;i++)h+='<div class="tc lk"><div class="tn">???</div><div class="tp">🔒</div></div>';
-  else if(!L.length)h='<div class="tem">Chưa có tướng hệ '+EL[trF].n+'.</div>';
+  else if(!L2.length)h='<div class="tem">Chưa có tướng hệ '+EL[trF].n+'.</div>';
   $('trg').innerHTML=h}
 function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn(k),a=stt(k,u),b=stt(k,u+1),mx=u>=UPN||!own,c1=upCost(k),n10=Math.min(10,UPN-u),c10=sumCost(k,10),no=SAVE.gold<c1?' no':'',rcc=c.cost||1000;
   const row=(ic,nm,v0,v1)=>'<div class="sr">'+SI[ic]+'<div><small>'+nm+'</small><b>'+fmt(v0)+(mx?'':'<u>▲ '+fmt(v1)+'</u>')+'</b></div></div>',p0=pw(a),p1=pw(b);
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+(own?phIcon(mg(k),0):'★'.repeat(c.star))+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
   +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
   +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+''+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
-  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,nS=mxp?0:PHS[p],nO=mxp?0:PHO[p],oh=mxp?0:hsOther(k).length;return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>Bản sao '+Math.min(cp(k),nS)+'/'+nS+(nO?' · Tướng khác '+Math.min(oh,nO)+'/'+nO:'')+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
+  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,nS=mxp?0:PHS[p],nO=mxp?0:PHO[p],oh=mxp?0:hsOther(k).length,sh=mxp?0:hsSame(k).length;return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>Cùng tướng '+Math.min(sh,nS)+'/'+nS+(nO?' · Tướng khác '+Math.min(oh,nO)+'/'+nO:'')+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
   +'<div class="pw">'+SI.pw+'<span>Lực chiến</span><b>'+fmt(p0)+(mx?'':'<u>▲ '+fmt(p1)+'</u>')+'</b></div>'
   +'<div class="sg">'+row('hp','Máu',a.hp,b.hp)+row('df','Thủ',a.df,b.df)+row('atk','Công',a.atk,b.atk)+row('sp','Tốc độ',a.sp,b.sp)+'</div>'
   +'<div class="dsk">'+c.sk.map(t=>{t=t.replace(/^[^\p{L}\p{N}]+/u,'');return '<div>'+skI(t)+'<span>'+t+'</span></div>'}).join('')+'</div>'
@@ -918,8 +930,8 @@ $('trt').addEventListener('click',e=>{const b=e.target.closest('.tf');if(b){trF=
 $('trg').addEventListener('click',e=>{const d=e.target.closest('.tc');if(!d)return;if(d.classList.contains('lk'))toast('Chưa sở hữu tướng này');else trDetail(d.dataset.k)});
 $('trd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id=='tdb'){trDOn=0;$('trd').style.display='none';trGrid();return}
-  if(t.dataset.d){const L=HERO(trF),i=(Math.max(0,L.indexOf(trK))+ +t.dataset.d+L.length)%L.length;trDetail(L[i]);return}
-  if(t.dataset.rc){const cc=CH[trK].cost||1000;if(SAVE.gold<cc){toast('Không đủ vàng 🪙');return}SAVE.gold-=cc;SAVE.own.push(trK);syncOwn();svv();curUp();toast('🎉 Đã triệu hồi '+CH[trK].sn+'!');trDetail(trK,1);return}
+  if(t.dataset.d){const L=HEROI(trF),i=(Math.max(0,L.indexOf(trK))+ +t.dataset.d+L.length)%L.length;trDetail(L[i]);return}
+  if(t.dataset.rc){const cc=CH[trK].cost||1000;if(SAVE.gold<cc){toast('Không đủ vàng 🪙');return}SAVE.gold-=cc;const nid=newInst(trK);syncOwn();svv();curUp();toast('🎉 Đã triệu hồi '+CH[trK].sn+'!');trDetail(nid,1);return}
   if(t.dataset.ph){const k=trK;if(mg(k)>=phCap(k)){toast('Đã đạt phẩm tối đa');return}hsOpen(k);return}
   if(t.dataset.u){const n=+t.dataset.u;let d=0;
    while(d<n&&upn(trK)<UPN&&SAVE.gold>=upCost(trK)){SAVE.gold-=upCost(trK);SAVE.up[trK]=upn(trK)+1;d++}
@@ -927,6 +939,7 @@ $('trd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
    svv();curUp();toast('✨ Nâng cấp thành công! +'+d+' cấp');trDetail(trK,1)}});
 
 // ===== CHIÊU MỘ + GỘP TƯỚNG =====
+const ZSH=10;   // số mảnh nhận mỗi lần chiêu mộ
 const ZC1=270,ZC10=2700,ZRT={D:55,A:35,S:10,SS:3},zw=t=>ZRT[t]||5,ZCOL={D:'#c9d3dd',A:'#ff8a4a',S:'#e6a8ff',SS:'#ff6b8a'};   // ZRT: tỉ lệ ra theo phẩm (D/A/S), chỉnh tại đây
 const zTiers=()=>{const m={};Object.keys(CH).forEach(k=>{(m[CH[k].rar]=m[CH[k].rar]||[]).push(k)});return m};
 function zPick(noD){const m=zTiers();let ts=Object.keys(m);if(noD&&ts.some(t=>t!='D'))ts=ts.filter(t=>t!='D');
@@ -939,11 +952,10 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   if(SAVE.gems<cost){toast('Không đủ kim cương 💎 (cần '+fmt(cost)+')');return}
   SAVE.gems-=cost;const ks=[];for(let i=0;i<n;i++)ks.push(zPick(0));
   if(n>=10&&ks.every(k=>CH[k].rar=='D')){const nk=zPick(1);if(CH[nk].rar!='D')ks[ks.length-1]=nk}   // 10 lần: bảo đảm ít nhất 1 tướng A trở lên
-  const R=ks.map(k=>{const nw=!SAVE.own.includes(k);if(nw)SAVE.own.push(k);else SAVE.cp[k]=cp(k)+1;return{k,nw}});
+  const R=ks.map(k=>{const id='sh_'+k;SAVE.bag[id]=(SAVE.bag[id]||0)+ZSH;return{k,n:SAVE.bag[id]}});   // ra mảnh tướng, cất vào Túi đồ
   syncOwn();svv();curUp();hudUp();zHead();
-  $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(mg(o.k))+'</s><em class="'+(o.nw?'':'dp')+'">'+(o.nw?'MỚI':'+1 bản')+'</em></div>'}).join('');
-  const nn=R.filter(o=>o.nw).length,dd=R.length-nn;
-  $('zrs').textContent=''}
+  $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH+' mảnh</em></div>'}).join('');
+  $('zrs').textContent='Mảnh tướng đã vào Túi đồ · đủ '+30+' mảnh (A trở xuống) hoặc 50 mảnh (S trở lên) thì mở ra tướng'}
 function zTab(){zHead();zRates()}
 $('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
 $('zrx').addEventListener('click',()=>{$('zr').style.display='none'});
@@ -962,17 +974,18 @@ const PHS=[1,1,2,2,3,3,4,4,5,6,7,8,10],   // bản sao cùng tướng cần cho 
 const phGold=p=>3000*(p+1)*(p+1),
       phTier=p=>p<4?1:p<8?2.5:6,          // sao vàng · sao tím · đỉnh cấp
       phSoul=(k,p)=>Math.round(soulOf(k)*(p+1)*phTier(p));
-const hsSame=k=>{const L=[];for(let i=1;i<=cp(k);i++)L.push(k+'#'+i);return L};
-function hsOther(k){const r=CH[k].rar,L=[];OWN.forEach(o=>{if(o==k||CH[o].rar!=r)return;for(let i=1;i<=cp(o);i++)L.push(o+'#'+i);if(!cp(o)&&!mg(o)&&!upn(o)&&!SAVE.fm.includes(o))L.push(o+'#0')});return L}
-const hsOk=k=>{const p=mg(k);return cp(k)>=PHS[p]&&hsOther(k).length>=PHO[p]};
+const hsFree=o=>!mg(o)&&!upn(o)&&!SAVE.fm.includes(o);   // chưa tu luyện, chưa nâng phẩm, không ở đội hình
+const hsSame=k=>OWN.filter(o=>o!=k&&ck(o)==ck(k)&&hsFree(o));
+const hsOther=k=>OWN.filter(o=>ck(o)!=ck(k)&&CH[o].rar==CH[k].rar&&hsFree(o));
+const hsOk=k=>{const p=mg(k);return hsSame(k).length>=PHS[p]&&hsOther(k).length>=PHO[p]};
 let HK='',HS=new Set();
-const hsCnt=()=>{let a=0,b=0;HS.forEach(id=>id.split('#')[0]==HK?a++:b++);return[a,b]};
-function hsCard(id){const[o,i]=id.split('#'),c=CH[o];return '<div class="tc r'+c.rar+(HS.has(id)?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+P.lv+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div>'+(i=='0'?'':'<i class="xd">Bản sao</i>')+'<i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
+const hsCnt=()=>{let a=0,b=0;HS.forEach(id=>ck(id)==ck(HK)?a++:b++);return[a,b]};
+function hsCard(id){const o=id,c=CH[o];return '<div class="tc r'+c.rar+(HS.has(id)?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+clv(o)+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
 function hsRender(){const k=HK,p=mg(k),nS=PHS[p],nO=PHO[p],g=phGold(p),sl=phSoul(k,p),hv=SAVE.bag.soul||0,[a,b]=hsCnt(),S=hsSame(k),O=hsOther(k);
   $('hst').textContent='Nâng phẩm · '+CH[k].sn+' '+phName(p)+' → '+phName(p+1);
-  $('hsi').textContent='Chỉ '+CH[k].sn+' chính được lên phẩm, các tướng hiến tế sẽ mất. Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
+  $('hsi').textContent='Chỉ '+CH[k].sn+' đang chọn được lên phẩm (các '+CH[k].sn+' khác giữ nguyên), tướng hiến tế sẽ mất. Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
   const hd=(t,x,n)=>'<div style="width:100%;font-weight:800;font-size:12px;color:'+(x>=n?'#7dff9a':'#ffb0a0')+'">'+t+' '+x+'/'+n+'</div>';
-  $('hsg').innerHTML=hd('Bản sao '+CH[k].sn,a,nS)+(S.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Chưa có bản sao.</div>')
+  $('hsg').innerHTML=hd(CH[k].sn+' khác (cùng tướng)',a,nS)+(S.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Chưa có '+CH[k].sn+' khác để hiến tế.</div>')
     +(nO?hd('Tướng khác hạng '+CH[k].rar,b,nO)+(O.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Không có tướng phù hợp.</div>'):'');
   $('hsf').textContent=a>=nS&&b>=nO?'Đủ nguyên liệu':'Thiếu nguyên liệu';
   $('hsc').innerHTML='<span class="'+(SAVE.gold<g?'no':'')+'">'+SI.coin+' '+fmt(g)+' Beli</span><span class="'+(hv<sl?'no':'')+'">'+ic('soul')+' '+fmt(sl)+' <small style="opacity:.7">(có '+fmt(hv)+')</small></span>';
@@ -980,12 +993,11 @@ function hsRender(){const k=HK,p=mg(k),nS=PHS[p],nO=PHO[p],g=phGold(p),sl=phSoul
 function hsOpen(k){HK=k;HS=new Set();const p=mg(k);hsSame(k).slice(0,PHS[p]).forEach(id=>HS.add(id));hsOther(k).slice(0,PHO[p]).forEach(id=>HS.add(id));hsRender();$('hs').style.display='flex'}
 const hsClose=()=>$('hs').style.display='none';
 $('hsa').addEventListener('click',hsClose);$('hs').addEventListener('click',e=>{if(e.target.id=='hs')hsClose()});
-$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,p=mg(HK),same=id.split('#')[0]==HK,[a,b]=hsCnt();
-  if(HS.has(id))HS.delete(id);else{if(same?a>=PHS[p]:b>=PHO[p]){toast('Đã chọn đủ '+(same?'bản sao':'tướng khác'));return}HS.add(id)}hsRender()});
+$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,p=mg(HK),same=ck(id)==ck(HK),[a,b]=hsCnt();
+  if(HS.has(id))HS.delete(id);else{if(same?a>=PHS[p]:b>=PHO[p]){toast('Đã chọn đủ '+(same?'tướng cùng loại':'tướng khác'));return}HS.add(id)}hsRender()});
 $('hsok').addEventListener('click',()=>{const k=HK,p=mg(k),g=phGold(p),sl=phSoul(k,p),[a,b]=hsCnt();
   if(a!=PHS[p]||b!=PHO[p]||SAVE.gold<g||(SAVE.bag.soul||0)<sl)return;
-  const dc={};HS.forEach(id=>{const[o,i]=id.split('#');if(i=='0'){SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];delete SAVE.mg[o];if(SAVE.av==o)SAVE.av=''}else dc[o]=(dc[o]||0)+1});
-  for(const o in dc)SAVE.cp[o]=Math.max(0,cp(o)-dc[o]);
+  HS.forEach(o=>{SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];delete SAVE.mg[o];if(SAVE.av==o)SAVE.av=''});
   SAVE.gold-=g;SAVE.bag.soul-=sl;SAVE.mg[k]=p+1;syncOwn();svv();hudUp();hsClose();
   toast('✨ '+CH[k].sn+' lên phẩm '+phName(p+1)+'!');trGrid();trDetail(k,1)});
 
@@ -994,28 +1006,26 @@ const SOULV={D:5,C:8,B:12,A:20,S:40,SS:80,SSS:150,SP:200};
 const soulOf=k=>SOULV[CH[k].rar]||10;                       // 1 bản sao
 const soulMain=k=>{let n=soulOf(k)*(1+mg(k)*2);return n};   // tướng chính: cộng thêm theo phẩm đã gộp
 let XS=new Set(),xArm=0;
-function xList(){const L=[];OWN.forEach(k=>{L.push(k+'#0');for(let i=1;i<=cp(k);i++)L.push(k+'#'+i)});return L}
-function xPlan(){const P={};XS.forEach(id=>{const[k,i]=id.split('#');P[k]=P[k]||{main:0,d:0};if(i=='0')P[k].main=1;else P[k].d++});
-  let souls=0,cnt=0;for(const k in P){const p=P[k];if(p.main){p.d=cp(k);souls+=soulMain(k)}souls+=p.d*soulOf(k);cnt+=p.main+p.d}return{P,souls,cnt}}
+function xList(){return HEROI('').filter(id=>OWN.includes(id))}
+function xPlan(){let souls=0,cnt=0;XS.forEach(id=>{if(OWN.includes(id)){souls+=soulMain(id);cnt++}});return{souls,cnt}}
 function xRender(){const L=xList();
-  $('xtg').innerHTML=L.map(id=>{const[k,i]=id.split('#'),c=CH[k],main=i=='0',sel=XS.has(id)||(!main&&XS.has(k+'#0'));
-   return '<div class="tc r'+c.rar+(sel?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div>'+(main?'':'<i class="xd">Bản sao</i>')+'<i class="xv">'+ic('soul')+(main?soulMain(k):soulOf(k))+'</i><i class="rz">'+c.rar+'</i>'+(main?'<s class="ph">'+phIcon(mg(k))+'</s>':'')+'</div>'}).join('')||'<div style="opacity:.7;padding:18px">Chưa có tướng nào.</div>';
+  $('xtg').innerHTML=L.map(k=>{const c=CH[k],sel=XS.has(k);
+   return '<div class="tc r'+c.rar+(sel?' xs':'')+'" data-x="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="xv">'+ic('soul')+soulMain(k)+'</i><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(mg(k))+'</s></div>'}).join('')||'<div style="opacity:.7;padding:18px">Chưa có tướng nào.</div>';
   const p=xPlan();$('xtf').innerHTML=p.cnt?'Xoá '+p.cnt+' tướng · Nhận '+ic('soul')+' x'+p.souls:'Chưa chọn tướng nào';
   const ok=$('xtok');ok.disabled=!p.cnt;ok.classList.toggle('arm',!!xArm);ok.textContent=xArm?'Chắc chắn xoá?':'Xoá tướng'}
 function xOpen(){XS=new Set();xArm=0;xRender();$('xt').style.display='flex'}
 function xClose(){$('xt').style.display='none';xArm=0}
 $('xtb0').addEventListener('click',xOpen);$('xtx').addEventListener('click',xClose);
 $('xt').addEventListener('click',e=>{if(e.target.id=='xt')xClose()});
-$('xtg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,[k,i]=id.split('#');
-  if(i!='0'&&XS.has(k+'#0'))return;
-  if(XS.has(id))XS.delete(id);else{XS.add(id);if(i=='0')for(let j=1;j<=cp(k);j++)XS.delete(k+'#'+j)}xArm=0;xRender()});
-$('xta').addEventListener('click',()=>{OWN.forEach(k=>{if(!XS.has(k+'#0'))for(let i=1;i<=cp(k);i++)XS.add(k+'#'+i)});xArm=0;xRender()});
+$('xtg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x;
+  if(XS.has(id))XS.delete(id);else XS.add(id);xArm=0;xRender()});
+// chọn tướng trùng dư: mỗi loại giữ lại 1 con mạnh nhất, chọn các con trùng chưa tu luyện/nâng phẩm/không ở đội hình
+$('xta').addEventListener('click',()=>{const g={};OWN.forEach(id=>(g[ck(id)]=g[ck(id)]||[]).push(id));
+  for(const k in g){const L=g[k].sort((a,b)=>mg(b)-mg(a)||upn(b)-upn(a));L.slice(1).forEach(id=>{if(hsFree(id))XS.add(id)})}xArm=0;xRender()});
 $('xtok').addEventListener('click',()=>{const p=xPlan();if(!p.cnt)return;
-  const left=OWN.filter(k=>!(p.P[k]&&p.P[k].main)).length;if(!left){toast('Phải giữ lại ít nhất 1 tướng');return}
+  const left=OWN.filter(k=>!XS.has(k)).length;if(!left){toast('Phải giữ lại ít nhất 1 tướng');return}
   if(!xArm){xArm=1;xRender();return}
-  for(const k in p.P){const q=p.P[k];
-   if(q.main){SAVE.own=SAVE.own.filter(x=>x!==k);delete SAVE.cp[k];delete SAVE.mg[k];delete SAVE.up[k];if(SAVE.av==k)SAVE.av=''}
-   else SAVE.cp[k]=Math.max(0,cp(k)-q.d)}
+  XS.forEach(k=>{SAVE.own=SAVE.own.filter(x=>x!==k);delete SAVE.mg[k];delete SAVE.up[k];if(SAVE.av==k)SAVE.av='';const i=SAVE.fm.indexOf(k);if(i>=0)SAVE.fm[i]=''});
   SAVE.bag.soul=(SAVE.bag.soul||0)+p.souls;syncOwn();svv();hudUp();
   toast('Đã xoá '+p.cnt+' tướng · +'+p.souls+' Linh hồn tướng 👻');XS=new Set();xArm=0;xRender()});
 $('bagx').addEventListener('click',()=>$('bag').style.display='none');$('bag').addEventListener('click',e=>{if(e.target.id=='bag')$('bag').style.display='none'});
@@ -1098,8 +1108,8 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    if(t=='gold'){SAVE.gold+=n;adDone('+'+n+' 🪙')}else if(t=='gems'){SAVE.gems+=n;adDone('+'+n+' 💎')}
    else if(t=='vx'){addVip(n);adDone('+'+n+' VIP EXP')}else if(t=='xp'){gain(n);adDone('+'+n+' EXP')}
    else if(t[0]=='i'){const id=t.slice(2);SAVE.bag[id]=Math.max(0,(SAVE.bag[id]||0)+n);adDone((n>=0?'+':'')+n+' '+IT[id].n)}
-   else{const k=t.slice(2),i=SAVE.own.indexOf(k);if(i>=0){SAVE.own.splice(i,1);syncOwn();adDone('Đã thu hồi '+CH[k].sn)}else{SAVE.own.push(k);syncOwn();adDone('Đã nhận tướng '+CH[k].sn)}}});
-  $('adh').addEventListener('click',()=>{if(!isAdmin())return;SAVE.own=Object.keys(CH);syncOwn();adDone('Đã mở toàn bộ tướng')});
+   else{const k=t.slice(2),i=SAVE.own.indexOf(k);if(i>=0){SAVE.own.splice(i,1);syncOwn();adDone('Đã thu hồi '+CH[k].sn)}else{newInst(k);syncOwn();adDone('Đã nhận tướng '+CH[k].sn)}}});
+  $('adh').addEventListener('click',()=>{if(!isAdmin())return;Object.keys(CH).forEach(k=>{if(!SAVE.own.some(id=>ck(id)==k))newInst(k)});syncOwn();adDone('Đã mở toàn bộ tướng')});
   $('adi').addEventListener('click',()=>{if(!isAdmin())return;Object.keys(IT).forEach(k=>SAVE.bag[k]=(SAVE.bag[k]||0)+99);adDone('+99 mỗi vật phẩm')});
 })();
 // ===== Đăng nhập / đăng ký =====
