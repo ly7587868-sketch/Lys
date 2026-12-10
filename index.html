@@ -403,7 +403,7 @@ const ADF={"kizaru":{"idle":[{"x":0,"y":0,"w":92,"h":155,"ax":36.5,"ay":155},{"x
 const ADM={buggy:{c:'#ff8a3d',m:0,nm:'NỘ! BARA BARA FESTIVAL'},kizaru:{c:'#ffe066',m:1,nm:'NỘ! YASAKANI NO MAGATAMA'},akainu:{c:'#ff5a1f',m:1,nm:'NỘ! MEIGO – NẮM ĐẤM DUNG NHAM'},aokiji:{c:'#9fe3ff',m:1,nm:'NỘ! ICE AGE – KỶ BĂNG HÀ'}};
 for(const k in ADF){SHD[k]={im:new Image(),F:ADF[k]};SHD[k].im.onerror=()=>{SHD[k].im.bad=1;setTimeout(()=>toast('Thiếu file '+k+'-sheet.webp, hãy tải lên cùng thư mục với index.html'),1500)};SHD[k].im.src=A+k+'-sheet.webp'}
 Object.assign(SHH,{buggy:92,kizaru:100,akainu:104,aokiji:104});Object.assign(IDF,{buggy:6,kizaru:4,akainu:4,aokiji:4});
-const adFlip=(k,row)=>row=='idle'||(k=='buggy'&&row=='run');   // hàng đứng (cả 4) + hàng đi của Buggy trong sheet quay trái -> lật   // 1 chu kỳ idle (giây): sóng cos xuôi-ngược, êm 2 đầu
+const adFlip=(k,row)=>row=='idle'||row=='run';   // hàng đứng + hàng đi của cả 4 tướng trong sheet quay trái -> lật; hàng đánh vốn quay phải   // 1 chu kỳ idle (giây): sóng cos xuôi-ngược, êm 2 đầu
 function petalPath(len,wid){ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.25,-wid,len*.8,-wid*.85,len,0);ctx.bezierCurveTo(len*.8,wid*.85,len*.25,wid,0,0)}
 function drawBloom(f){const p=1-f.t/f.m,T=performance.now()/1000,r=f.r,ease=1-Math.pow(1-Math.min(1,p*3.2),3),fade=Math.min(1,f.t/.5);
  ctx.translate(f.x,f.y);ctx.globalCompositeOperation='lighter';
