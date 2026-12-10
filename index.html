@@ -474,7 +474,7 @@ function syncOwn(){if(!Array.isArray(SAVE.own))SAVE.own=['luffy','tq'];SAVE.own.
   if(Array.isArray(SAVE.fm))SAVE.fm=SAVE.fm.map(k=>OWN.includes(k)?k:'')}
 syncOwn();
 const HERO=f=>Object.keys(CH).filter(k=>!f||CH[k].el==f).sort((a,b)=>(insts(b).length>0)-(insts(a).length>0));
-const HEROI=f=>{const L=[];HERO(f).forEach(k=>{const I=insts(k);if(I.length)L.push(...I);else L.push(k)});return L};   // danh sách theo cá thể (tướng chưa có -> thẻ khoá)
+const HEROI=f=>{const own=[],lock=[];HERO(f).forEach(k=>{const I=insts(k);I.length?own.push(...I):lock.push(k)});return own.sort((a,b)=>pw(ust(b))-pw(ust(a))).concat(lock)};   // lực chiến cao đứng đầu, tướng chưa có ở cuối
 const ROLEN=['Hàng sau','Hàng sau','Hàng trước'],SROLE=[0,0,0,2,2,2];   // 6 ô (3 cột x 2 hàng): vai trò từng ô
 // đội hình 6 ô = 2 cột x 3 ô xếp dọc: ô 0,1,2 = cột sau (trên->dưới) · ô 3,4,5 = cột trước (trên->dưới)
 const FPR=k=>CH[k].r==2?[4,3,5,1,0,2]:[1,0,2,4,3,5];
@@ -499,13 +499,17 @@ const RC=['#d8dde6','#5fd35f','#4aa8ff','#c06bff','#ffb020'],RN=['Thường','T�
 const IT={herb:{n:'Thảo dược',i:'🌿',g:'images/item-herb.png',r:0},hide:{n:'Da quái',i:'🦎',g:'images/item-hide.png',r:0},fang:{n:'Nanh độc',i:'🦷',g:'images/item-fang.png',r:1},orb:{n:'Ngọc hồn',i:'🔮',g:'images/item-orb.png',r:2},rune:{n:'Phù văn cổ',i:'📜',g:'images/item-rune.png',r:3},blade:{n:'Kiếm Huyền Thiết',i:'🗡️',g:'images/item-blade.png',r:4},soul:{n:'Linh hồn tướng',i:'👻',g:'data:image/webp;base64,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',r:3}};
 const ic=k=>'<img src="'+(IT[k].g.startsWith('data:')?'':A)+IT[k].g+'" alt="">';
 const DR=[['herb',.5],['hide',.4],['fang',.22],['orb',.1],['rune',.045],['blade',.012]];
+const MOB={"hqk": {"src": "images/bot-hqk.webp", "f": [[0, 79, 123, 45], [81, 65, 113, 21], [148, 84, 108, 44], [234, 74, 123, 41], [310, 123, 133, 41]], "s": 0.748}, "hqs": {"src": "images/bot-hqs.webp", "f": [[0, 53, 96, 29], [55, 103, 94, 29], [160, 101, 92, 35], [263, 117, 93, 46], [382, 172, 94, 37]], "s": 0.938}, "htc": {"src": "images/bot-htc.webp", "f": [[0, 79, 105, 26], [81, 118, 84, 46], [201, 133, 87, 32], [336, 169, 102, 78], [507, 106, 99, 32]], "s": 0.838}, "htb": {"src": "images/bot-htb.webp", "f": [[0, 107, 105, 33], [109, 91, 103, 33], [202, 123, 98, 52], [327, 132, 102, 56], [461, 130, 107, 44]], "s": 0.914}, "htd": {"src": "images/bot-htd.webp", "f": [[0, 59, 92, 29], [61, 76, 88, 52], [139, 82, 83, 30], [223, 108, 100, 47], [333, 142, 94, 44]], "s": 0.935}, "dog": {"src": "images/bot-dog.webp", "f": [[0, 262, 160, 131], [264, 215, 151, 107], [481, 221, 142, 110], [704, 232, 156, 116], [938, 302, 144, 151]], "s": 0.388}};
+for(const k in MOB){MOB[k].im=new Image();MOB[k].im.src=A+MOB[k].src}
+const LINH=['hqk','hqs','htc','htb','htd'];
+const W16=[2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6];   // số địch mỗi vòng
 const MAPS=[
- {n:'Rừng Sơ Khai',e:'🌲',mlv:1,v:1,need:1,w:[2,2,3],mons:['gorg'],dr:'🌿 🦎 🦷',d:'Quái cấp 1 · 3 đợt'},
- {n:'Hang Hắc Ám',e:'🕳️',mlv:5,v:3,need:5,w:[3,3,4],mons:['gorg','gorg','chopper'],dr:'🌿 🦷 🔮 📜',d:'Quái cấp 5–7 · có Chopper'},
- {n:'Đỉnh Tuyết Sơn',e:'🏔️',mlv:10,v:3,need:10,w:[3,4,5],mons:['gorg','chopper','luffy'],boss:'luffy',dr:'🦷 🔮 📜 🗡️',d:'Quái cấp 10–12 · Luffy đầu đàn'},
- {n:'Thung Lũng Lửa',e:'🌋',mlv:15,v:3,need:15,w:[4,5,5],mons:['chopper','luffy','gorg'],boss:'luffy',dr:'🔮 📜 🗡️',d:'Quái cấp 15–17 · Luffy, Chopper'},
- {n:'Thành Cổ Bóng Tối',e:'🏯',mlv:20,v:3,need:20,w:[5,5,6],mons:['luffy','chopper','gorg'],boss:'luffy',dr:'🔮 📜 🗡️',d:'Quái cấp 20–22 · ải cuối'}];
-const MAP={i:Math.min(MAPS.length-1,SAVE.mi|0)};
+ {n:'Ải 1 · Biển Khởi Đầu',e:'🌊',d:'16 vòng · Boss vòng 16: Nami',dr:'🌿 🦎 🦷 🔮',w:W16,boss:'nami',lv:w=>1+w*1.5|0,
+  pool:w=>[...LINH,'gorg',...(w>=3?['chopper']:[]),...(w>=6?['sanji','nami']:[]),...(w>=9?['luffy']:[])]},
+ {n:'Ải 2 · Tân Thế Giới',e:'⚔️',d:'16 vòng · Boss vòng 16: Zoro',dr:'🔮 📜 🗡️',w:W16,boss:'zoro',lv:w=>40+w*5,
+  pool:w=>['dog','dog',...LINH,'gorg','chopper','sanji','nami','luffy',...(w>=4?['whitebeard','zoro']:[])]}];
+const mapOk=i=>i==0||!!SAVE.c1;   // thắng Ải 1 mới mở Ải 2
+const MAP={i:SAVE.c1?Math.min(1,SAVE.mi|0):0};
 let RUN={gold:0,gems:0,xp:0,vx:0,it:{}};
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tT);tT=setTimeout(()=>t.style.display='none',2000)}
 function curUp(){$('cg').textContent=SAVE.gold.toLocaleString('vi-VN');$('cd').textContent=SAVE.gems.toLocaleString('vi-VN');$('qt').textContent='Hạ 10 quái ('+SAVE.q+'/10)';
@@ -517,14 +521,14 @@ function award(e){const t=MAP.i||0,bs=1+.6*t;
   DR.forEach(([id,p],k)=>{if(Math.random()<p*(k>=2?bs:1)){RUN.it[id]=(RUN.it[id]||0)+1;const it=IT[id];if(it.r>=3)toast('Rơi '+it.i+' '+it.n+' ('+RN[it.r]+') · nhận khi thắng ải')}});
   RUN.kills=(RUN.kills||0)+1;return g}
 // chỉ khi THẮNG ải mới ghi phần thưởng vào tài khoản
-function commitRun(){const g=150*(MAP.i+1),d=2*(MAP.i+1);RUN.gold+=g;RUN.gems+=d;RUN.vx+=d;
+function commitRun(){if(MAP.i==0)SAVE.c1=1;const g=150*(MAP.i+1),d=2*(MAP.i+1);RUN.gold+=g;RUN.gems+=d;RUN.vx+=d;
   SAVE.q+=RUN.kills||0;while(SAVE.q>=10){SAVE.q-=10;RUN.gold+=300;RUN.gems+=5;RUN.vx+=5;toast('Hoàn thành nhiệm vụ! +300 🪙 +5 💎')}
   SAVE.gold+=RUN.gold;SAVE.gems+=RUN.gems;for(const id in RUN.it)SAVE.bag[id]=(SAVE.bag[id]||0)+RUN.it[id];
   SAVE.kills=(SAVE.kills||0)+(RUN.kills||0);const xp=RUN.xp,o=P.lv;gain(xp);RUN.xp=xp;RUN.up=P.lv-o;addVip(RUN.vx);svv()}
 function gain(x){RUN.xp+=x;P.xp+=x;let up=0;while(P.xp>=need()){P.xp-=need();P.lv++;up++}SAVE.lv=P.lv;SAVE.xp=P.xp;svv();return up}
-function renderMaps(){$('ml').innerHTML=MAPS.map((m,i)=>{const ok=P.lv>=m.need,dr=m.dr;
-  return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'><span>'+(ok?m.e:'🔒')+'</span><div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+dr+'</small></div><i>'+(ok?'VƯỢT':'Lv.'+m.need)+'</i></button>'}).join('');
-  document.querySelectorAll('#ml .mc:not(.lk)').forEach(b=>b.addEventListener('click',()=>{MAP.i=+b.dataset.i;SAVE.mi=MAP.i;svv();startStage()}))}
+function renderMaps(){$('ml').innerHTML=MAPS.map((m,i)=>{const ok=mapOk(i),dr=m.dr;
+  return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'><span>'+(ok?m.e:'🔒')+'</span><div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+dr+'</small></div><i>'+(ok?'VƯỢT':'Thắng Ải 1')+'</i></button>'}).join('');
+  document.querySelectorAll('#ml .mc:not(.lk)').forEach(b=>b.addEventListener('click',()=>{MAP.i=+b.dataset.i;SAVE.mi=MAP.i;svv();$('maps').style.display='none';openFm()}))}
 function renderBag(){const k=Object.keys(SAVE.bag).filter(x=>SAVE.bag[x]>0&&IT[x]).sort((a,b)=>IT[b].r-IT[a].r);
   const RK={D:1,C:2,B:3,A:4,S:5,SS:6,SSS:7,SP:8},sk=Object.keys(SAVE.bag).filter(x=>x.startsWith('sh_')&&SAVE.bag[x]>0&&CH[x.slice(3)]).sort((a,b)=>(RK[CH[b.slice(3)].rar]||0)-(RK[CH[a.slice(3)].rar]||0));
   const shH=sk.map(x=>{const h=x.slice(3),c=CH[h],n=SAVE.bag[x],nd=SHN(h),ok=n>=nd;return '<div class="bi bsh'+(ok?' ok':'')+'" style="border-color:'+(ZCOL[c.rar]||'#fff')+'" data-sh="'+h+'"><span><img src="'+c.av+'" alt=""><i>🧩</i></span><b>'+n+'/'+nd+'</b>Mảnh '+c.sn+(ok?'<u>MỞ</u>':'')+'</div>'}).join('');
@@ -804,6 +808,7 @@ async function aMCRage(u,f){u.rage=0;const al=BU.filter(v=>v.side==u.side&&!v.de
   al.forEach(v=>{const n=Math.min(v.mhp-v.hp,Math.round(v.mhp*.12));if(n>0){v.hp+=n;say(v,'+'+n,'#7fd8ff')}ring(v.x,v.y,10,100,'#7fd8ff',.6);mxFx({n:'ground',seq:[1,2,3,4],x:v.x,y:v.y+2,G:.8,t:.6,m:.6,hold:.5})});
   await sleep(200);u.act=null;u.x=u.hx;u.y=u.hy}
 async function act(u,f){
+  if(MOB[u.k])return aMob(u,pickFront(f));
   if(u.k=='whitebeard')return u.rage>=100?aWBRage(u,f):aWB(u,pickFront(f));
   if(u.k=='zoro')return u.rage>=100?aZRRage(u,f):aZR(u,pickFront(f));
   if(u.k=='marco')return u.rage>=100?aMCRage(u,f):aMC(u,pickFront(f));
@@ -815,9 +820,17 @@ async function act(u,f){
   if(u.k=='luffy')return aLuffy(u,pickFront(f));
   if(u.k=='tq')return u.rage>=100?aTqRage(u,f):aTq(u,pickFront(f));
   return u.rage>=100?aGorgSlam(u):aGorg(u,Math.random()<.7?pickFront(f):f[(Math.random()*f.length)|0])}
-function spawnWave(w){const m=MAPS[MAP.i],n=m.w[w],last=w==m.w.length-1;BU=BU.filter(u=>!u.side);
-  [4,3,5,1,0,2].slice(0,n).forEach((s,j)=>{const boss=last&&m.boss&&j==0,k=boss?m.boss:m.mons[(Math.random()*m.mons.length)|0];
-   const u=mkU(k,1,s,m.mlv+w+(Math.random()*m.v|0)+(boss?2:0));if(boss){u.hp=u.mhp=Math.round(u.mhp*1.5)}u.x=bW+170+Math.random()*90;BU.push(u)})}
+function spawnWave(w){const m=MAPS[MAP.i],n=m.w[w],last=w==m.w.length-1,P2=m.pool(w);BU=BU.filter(u=>!u.side);
+  [4,3,5,1,0,2].slice(0,n).forEach((s,j)=>{const boss=last&&j==0,k=boss?m.boss:P2[Math.random()*P2.length|0];
+   const u=mkU(k,1,s,m.lv(w)+(boss?3:0));const M={nami:[1.2,1.1],sanji:[1.2,1.1],whitebeard:[1.8,1.2],zoro:[1.5,1.25],dog:[.7,1],htb:[1.3,1.1]}[k];
+   if(M){u.hp=u.mhp=Math.round(u.mhp*M[0]);u.atk=Math.round(u.atk*M[1])}
+   if(boss){u.hp=u.mhp=Math.round(u.mhp*3);u.atk=Math.round(u.atk*1.3);u.rage=60;BFT.push({x:bW/2,y:150,s:'BOSS '+CH[k].sn.toUpperCase(),c:'#ff7a7a',t:2})}
+   u.x=bW+170+Math.random()*90;BU.push(u)})}
+// lính hải quân, hải tặc, chó săn
+async function aMob(u,t){const dr=eF(u),gun=u.k=='hqs';await moveTo(u,t.x-(gun?230:u.k=='dog'?75:70)*dr,t.y);let d=0;
+  await tween(520,p=>{u.act={i:p<.45?3:4};if(!d&&p>=.5){d=1;bHit(t,u.atk);ring(t.x,t.y,6,gun?40:60,gun?'#ffd35a':'#fff',.3)}});u.act=null;await back(u)}
+function drawMob(c,u,T){const M=MOB[u.k],i=u.act?u.act.i:u.mv?1+((u.mp*1.3|0)%2):0,[x,w,hh,ax]=M.f[i],k=M.s,b=!u.act&&!u.mv?1+.015*Math.sin(T/300+u.t0*7):1;
+  c.scale(u.face,b);if(M.im.complete&&M.im.naturalWidth)c.drawImage(M.im,x,0,w,hh,-ax*k,-hh*k+3,w*k,hh*k)}
 async function fightWave(ok){while(ok()){bTurn++;
   const Al=BU.filter(u=>!u.side&&!u.dead).sort((a,b)=>b.slot-a.slot),En=BU.filter(u=>u.side&&!u.dead).sort(()=>Math.random()-.5),q=Al.concat(En).map(u=>[u,(u.sp||10)*(.5+Math.random())]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);   // tốc độ càng cao càng dễ ra đòn trước
   for(const u of q){if(!ok())return;if(u.dead)continue;const f=BU.filter(v=>v.side!=u.side&&!v.dead);if(!f.length)break;
@@ -843,14 +856,15 @@ function bOpen(){bId++;bOn=1;bEnd='';bTurn=0;bWave=0;BFT=[];BFX=[];bCur=null;bsp
 $('bclose').addEventListener('click',()=>{if(bOn){bClose();toast('Rút lui · không nhận được phần thưởng')}});
 $('bspd').addEventListener('click',()=>{bsp=bsp==1?2:bsp==2?3:1;$('bspd').textContent='x'+bsp});
 function startStage(){const m=MAPS[MAP.i];
-  if(P.lv<m.need){toast('Cần đạt cấp '+m.need+' để vào '+m.n);return}
+  if(!mapOk(MAP.i)){toast('Hãy thắng Ải 1 trước');return}
   if(!SAVE.fm.some(Boolean)){toast('Hãy xếp ít nhất 1 nhân vật vào đội hình');openFm();return}
   RUN={gold:0,gems:0,xp:0,vx:0,it:{},kills:0};$('maps').style.display='none';closeFm();bOpen()}
 // --- vẽ ---
 function bdrawU(u){const c=bx,T=performance.now();c.save();c.translate(u.x+(u.shake>0?(Math.random()-.5)*8:0),u.y);c.globalAlpha=u.alpha;
   if(u.k!='chopper'){c.fillStyle='#0005';c.beginPath();c.ellipse(0,2,28,8,0,0,7);c.fill()}
   if(u.k=='mihawk')drawMHSmoke(c,118,T/1000+u.t0);
-  if(u.k=='chopper'){let row='idle',i=0,id=1;
+  if(MOB[u.k])drawMob(c,u,T);
+  else if(u.k=='chopper'){let row='idle',i=0,id=1;
    if(u.act){row=u.act.row;i=u.act.i;id=0}else if(u.react>0){row='a3';i=9;id=0}else if(u.mv){row='run';i=(u.mp|0)%7;id=0}
    c.scale(u.face,1);c.imageSmoothingEnabled=true;id?drawCH(c,'idle',PP(4,(T/1000+u.t0)*6),.42):drawCH(c,row,i,.42)}
      else if(u.k=='whitebeard'||u.k=='zoro'||u.k=='marco'||u.k=='mihawk'){const S=SHD[u.k],z=u.k!='whitebeard';let row='idle',i=idleSH(u.k,T/1000+u.t0,S.F.idle.length);
@@ -925,11 +939,11 @@ function showRes(win){const k=Object.keys(RUN.it).filter(x=>IT[x]).sort((a,b)=>I
   $('rs').style.display=$('rl').style.display=win?'':'none';
   if(win){$('rs').innerHTML='<span>🪙 +'+RUN.gold.toLocaleString('vi-VN')+'</span><span>💎 +'+RUN.gems+'</span><span>✨ +'+RUN.xp.toLocaleString('vi-VN')+' EXP</span>'+(RUN.vx?'<span>👑 +'+RUN.vx+' VIP EXP</span>':'');
    $('rl').innerHTML=k.length?k.map(x=>'<div class="bi" style="border:1px solid '+RC[IT[x].r]+'"><span>'+ic(x)+'</span><b>x'+RUN.it[x]+'</b><br>'+IT[x].n+'</div>').join(''):'<div style="grid-column:1/5;opacity:.7;padding:10px 0">Chưa nhặt được vật phẩm nào.</div>'}
-  const rn=$('rn');rn.style.display=win&&nx?'':'none';if(win&&nx){const ok=P.lv>=nx.need;rn.disabled=!ok;rn.textContent=ok?'Đánh tiếp ▶':'🔒 Cần Lv.'+nx.need}
+  const rn=$('rn');rn.style.display=win&&nx?'':'none';if(win&&nx){rn.disabled=false;rn.textContent='Ải tiếp ▶'}
   $('res').style.display='flex';curUp()}
 $('rc').addEventListener('click',()=>{$('res').style.display='none';startStage()});
 $('rg').addEventListener('click',()=>{$('res').style.display='none'});
-$('rn').addEventListener('click',()=>{if(MAP.i<MAPS.length-1&&P.lv>=MAPS[MAP.i+1].need){MAP.i++;SAVE.mi=MAP.i;svv();$('res').style.display='none';startStage()}});
+$('rn').addEventListener('click',()=>{if(MAP.i<MAPS.length-1&&mapOk(MAP.i+1)){MAP.i++;SAVE.mi=MAP.i;svv();$('res').style.display='none';openFm()}});
 
 // ===== TU LUYỆN (Đào tạo): danh sách tướng -> bấm vào xem + nâng cấp =====
 // ===== Icon tự vẽ (thay emoji) =====
