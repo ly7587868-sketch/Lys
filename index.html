@@ -267,6 +267,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #hsa{background:#fff2;color:#fff}#hsok{background:linear-gradient(#ff6a4a,#c41c1c);color:#fff}#hsok.arm{background:linear-gradient(#ffd35a,#e08a10);color:#3a1800}
 #hsok:disabled{opacity:.45}
 #hsc{display:flex;justify-content:center;gap:14px;margin:4px 0;font-weight:800}#hsc .no{color:#ff7a6a}#hsc img{width:20px;height:20px;vertical-align:middle}
+.tc em.cpb{background:#7a5cff}.tcp .tp{filter:saturate(.75)}
 </style></head><body>
 <canvas id="g"></canvas>
 <div id="hud"><div id="hb"><div id="hr1"><span id="nmw"><b id="nm">LongOi</b><span id="adm">Admin</span></span><i id="vip">VIP7</i></div><div id="hr2"><span id="pw">⚔ <b id="pwv">0</b></span><span id="info"></span></div>
@@ -777,8 +778,9 @@ const TBI={'':'all',nn:'nn',bb:'bb',cx:'cx',sk:'sk',tm:'tm',mm:'mm'};
 function trSide(){$('trt').innerHTML=[''].concat(Object.keys(EL)).map(e=>'<button class="tf'+(trF==e?' on':'')+'" data-e="'+e+'"><img src="'+A+'images/btn-'+TBI[e]+'.png" alt="'+(e?EL[e].n:'Tất cả')+'"></button>').join('')}
 function trGrid(){$('trgd').innerHTML=SI.coin+fmt(SAVE.gold);
   const L=HERO(trF);
-  const L2=[];L.forEach(k=>{L2.push(k);if(OWN.includes(k))for(let i=0;i<cp(k);i++)L2.push(k)});   // tướng dư hiện thành thẻ riêng trong tu luyện
-  let h=L2.map(k=>{const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
+  const L2=[];L.forEach(k=>{L2.push(k);if(OWN.includes(k))for(let i=0;i<cp(k);i++)L2.push(k+'#c')});   // tướng dư hiện thành thẻ riêng trong tu luyện
+  let h=L2.map(k=>{if(k.endsWith('#c')){k=k.slice(0,-2);const c=CH[k];return '<div class="tc r'+c.rar+' tcp" data-k="'+k+'" data-cp="1"><div class="tn"><b>'+P.lv+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i><em class="cpb">Bản sao</em><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
+   const c=CH[k],e=EL[c.el];if(!OWN.includes(k))return '<div class="tc r'+c.rar+' lkd" data-k="'+k+'"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="lki">🔒</i><i class="rz">'+c.rar+'</i></div>';
    return '<div class="tc r'+c.rar+'" data-k="'+k+'"><div class="tn"><b>'+clv(k)+'</b>'+c.sn+'</div><div class="tp">'+ptc(k)+'</div><i class="te">'+eli(c.el)+'</i>'+(upn(k)?'<em>+'+upn(k)+'</em>':'')+'<i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(mg(k))+'</s></div>'}).join('');
   if(!trF)for(let i=0;i<4;i++)h+='<div class="tc lk"><div class="tn">???</div><div class="tp">🔒</div></div>';
   else if(!L.length)h='<div class="tem">Chưa có tướng hệ '+EL[trF].n+'.</div>';
@@ -788,7 +790,7 @@ function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+(own?phIcon(mg(k),0):'★'.repeat(c.star))+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
   +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
   +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+''+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
-  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,need=mxp?0:PHC[p],have=cp(k);return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsAvail(k)<need?' no':'')+'" data-ph="1">'+phNext(p)+'<small>Hiến tế '+Math.min(hsAvail(k),need)+'/'+need+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
+  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,nS=mxp?0:PHS[p],nO=mxp?0:PHO[p],oh=mxp?0:hsOther(k).length;return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>Bản sao '+Math.min(cp(k),nS)+'/'+nS+(nO?' · Tướng khác '+Math.min(oh,nO)+'/'+nO:'')+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
   +'<div class="pw">'+SI.pw+'<span>Lực chiến</span><b>'+fmt(p0)+(mx?'':'<u>▲ '+fmt(p1)+'</u>')+'</b></div>'
   +'<div class="sg">'+row('hp','Máu',a.hp,b.hp)+row('df','Thủ',a.df,b.df)+row('atk','Công',a.atk,b.atk)+row('sp','Tốc độ',a.sp,b.sp)+'</div>'
   +'<div class="dsk">'+c.sk.map(t=>{t=t.replace(/^[^\p{L}\p{N}]+/u,'');return '<div>'+skI(t)+'<span>'+t+'</span></div>'}).join('')+'</div>'
@@ -846,29 +848,36 @@ $('pick').addEventListener('click',()=>{renderMaps();$('maps').style.display='fl
 $('mx').addEventListener('click',()=>{$('maps').style.display='none'});
 $('maps').addEventListener('click',e=>{if(e.target.id=='maps')$('maps').style.display='none'});
 $('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex';SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);svv();curUp()});
-/* ===== Hiến tế nâng phẩm: tốn tướng hiến tế + vàng + linh hồn ===== */
-const phGold=p=>3000*(p+1)*(p+1),phSoul=(k,p)=>Math.round(soulOf(k)*(p+1)*1.5);
-// nguyên liệu: bản sao dư của chính tướng, bản sao dư của tướng cùng hạng, tướng cùng hạng không ở đội hình (chưa nâng phẩm, không có bản sao)
-function hsFodder(k){const r=CH[k].rar,L=[];for(let i=1;i<=cp(k);i++)L.push(k+'#'+i);
-  OWN.forEach(o=>{if(o==k||CH[o].rar!=r)return;for(let i=1;i<=cp(o);i++)L.push(o+'#'+i);if(!cp(o)&&!mg(o)&&!SAVE.fm.includes(o))L.push(o+'#0')});return L}
-const hsAvail=k=>hsFodder(k).length;
+/* ===== Hiến tế nâng phẩm: bản sao cùng tướng + tướng khác cùng hạng + Beli + Linh hồn ===== */
+// chỉ tướng chính (đơn vị đang dùng) được lên phẩm; bản sao bị hiến tế, không tự lên sao
+const PHS=[1,1,2,2,3,3,4,4,5,6,7,8,10],   // bản sao cùng tướng cần cho phẩm p -> p+1
+      PHO=[0,1,1,2,2,3,3,4,4,5,5,6,6];    // tướng khác cùng hạng cần cho phẩm p -> p+1
+const phGold=p=>3000*(p+1)*(p+1),
+      phTier=p=>p<4?1:p<8?2.5:6,          // sao vàng · sao tím · đỉnh cấp
+      phSoul=(k,p)=>Math.round(soulOf(k)*(p+1)*phTier(p));
+const hsSame=k=>{const L=[];for(let i=1;i<=cp(k);i++)L.push(k+'#'+i);return L};
+function hsOther(k){const r=CH[k].rar,L=[];OWN.forEach(o=>{if(o==k||CH[o].rar!=r)return;for(let i=1;i<=cp(o);i++)L.push(o+'#'+i);if(!cp(o)&&!mg(o)&&!upn(o)&&!SAVE.fm.includes(o))L.push(o+'#0')});return L}
+const hsOk=k=>{const p=mg(k);return cp(k)>=PHS[p]&&hsOther(k).length>=PHO[p]};
 let HK='',HS=new Set();
-function hsRender(){const k=HK,p=mg(k),need=PHC[p],g=phGold(p),sl=phSoul(k,p),hv=SAVE.bag.soul||0;
-  $('hst').textContent='Hiến tế · '+CH[k].sn+' → '+phName(p+1);
-  $('hsi').textContent='Chọn '+need+' tướng hiến tế (bản sao dư hoặc tướng cùng hạng '+CH[k].rar+'). Tướng đang ở đội hình hoặc đã nâng phẩm không thể hiến tế.';
-  const L=hsFodder(k);
-  $('hsg').innerHTML=L.map(id=>{const[o,i]=id.split('#'),c=CH[o];return '<div class="tc r'+c.rar+(HS.has(id)?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+clv(o)+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div>'+(i=='0'?'':'<i class="xd">Bản sao</i>')+'<i class="rz">'+c.rar+'</i></div>'}).join('')||'<div style="opacity:.7;padding:18px">Không có tướng nào để hiến tế. Hãy chiêu mộ thêm.</div>';
-  $('hsf').textContent='Đã chọn '+HS.size+'/'+need;
-  $('hsc').innerHTML='<span class="'+(SAVE.gold<g?'no':'')+'">'+SI.coin+' '+fmt(g)+'</span><span class="'+(hv<sl?'no':'')+'">'+ic('soul')+' '+fmt(sl)+' <small style="opacity:.7">(có '+fmt(hv)+')</small></span>';
-  $('hsok').disabled=HS.size!=need||SAVE.gold<g||hv<sl}
-function hsOpen(k){HK=k;HS=new Set();const need=PHC[mg(k)];hsFodder(k).slice(0,need).forEach(id=>HS.add(id));hsRender();$('hs').style.display='flex'}
+const hsCnt=()=>{let a=0,b=0;HS.forEach(id=>id.split('#')[0]==HK?a++:b++);return[a,b]};
+function hsCard(id){const[o,i]=id.split('#'),c=CH[o];return '<div class="tc r'+c.rar+(HS.has(id)?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+P.lv+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div>'+(i=='0'?'':'<i class="xd">Bản sao</i>')+'<i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
+function hsRender(){const k=HK,p=mg(k),nS=PHS[p],nO=PHO[p],g=phGold(p),sl=phSoul(k,p),hv=SAVE.bag.soul||0,[a,b]=hsCnt(),S=hsSame(k),O=hsOther(k);
+  $('hst').textContent='Nâng phẩm · '+CH[k].sn+' '+phName(p)+' → '+phName(p+1);
+  $('hsi').textContent='Chỉ '+CH[k].sn+' chính được lên phẩm, các tướng hiến tế sẽ mất. Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
+  const hd=(t,x,n)=>'<div style="width:100%;font-weight:800;font-size:12px;color:'+(x>=n?'#7dff9a':'#ffb0a0')+'">'+t+' '+x+'/'+n+'</div>';
+  $('hsg').innerHTML=hd('Bản sao '+CH[k].sn,a,nS)+(S.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Chưa có bản sao.</div>')
+    +(nO?hd('Tướng khác hạng '+CH[k].rar,b,nO)+(O.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Không có tướng phù hợp.</div>'):'');
+  $('hsf').textContent=a>=nS&&b>=nO?'Đủ nguyên liệu':'Thiếu nguyên liệu';
+  $('hsc').innerHTML='<span class="'+(SAVE.gold<g?'no':'')+'">'+SI.coin+' '+fmt(g)+' Beli</span><span class="'+(hv<sl?'no':'')+'">'+ic('soul')+' '+fmt(sl)+' <small style="opacity:.7">(có '+fmt(hv)+')</small></span>';
+  $('hsok').disabled=a!=nS||b!=nO||SAVE.gold<g||hv<sl}
+function hsOpen(k){HK=k;HS=new Set();const p=mg(k);hsSame(k).slice(0,PHS[p]).forEach(id=>HS.add(id));hsOther(k).slice(0,PHO[p]).forEach(id=>HS.add(id));hsRender();$('hs').style.display='flex'}
 const hsClose=()=>$('hs').style.display='none';
 $('hsa').addEventListener('click',hsClose);$('hs').addEventListener('click',e=>{if(e.target.id=='hs')hsClose()});
-$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,need=PHC[mg(HK)];
-  if(HS.has(id))HS.delete(id);else{if(HS.size>=need){toast('Đã chọn đủ '+need+' tướng');return}HS.add(id)}hsRender()});
-$('hsok').addEventListener('click',()=>{const k=HK,p=mg(k),need=PHC[p],g=phGold(p),sl=phSoul(k,p);
-  if(HS.size!=need||SAVE.gold<g||(SAVE.bag.soul||0)<sl)return;
-  const dc={};HS.forEach(id=>{const[o,i]=id.split('#');if(i=='0'){SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];if(SAVE.av==o)SAVE.av=''}else dc[o]=(dc[o]||0)+1});
+$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,p=mg(HK),same=id.split('#')[0]==HK,[a,b]=hsCnt();
+  if(HS.has(id))HS.delete(id);else{if(same?a>=PHS[p]:b>=PHO[p]){toast('Đã chọn đủ '+(same?'bản sao':'tướng khác'));return}HS.add(id)}hsRender()});
+$('hsok').addEventListener('click',()=>{const k=HK,p=mg(k),g=phGold(p),sl=phSoul(k,p),[a,b]=hsCnt();
+  if(a!=PHS[p]||b!=PHO[p]||SAVE.gold<g||(SAVE.bag.soul||0)<sl)return;
+  const dc={};HS.forEach(id=>{const[o,i]=id.split('#');if(i=='0'){SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];delete SAVE.mg[o];if(SAVE.av==o)SAVE.av=''}else dc[o]=(dc[o]||0)+1});
   for(const o in dc)SAVE.cp[o]=Math.max(0,cp(o)-dc[o]);
   SAVE.gold-=g;SAVE.bag.soul-=sl;SAVE.mg[k]=p+1;syncOwn();svv();hudUp();hsClose();
   toast('✨ '+CH[k].sn+' lên phẩm '+phName(p+1)+'!');trGrid();trDetail(k,1)});
