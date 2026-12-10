@@ -973,7 +973,7 @@ function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+(own?phIcon(mg(k),0):'★'.repeat(c.star))+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
   +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
   +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+''+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
-  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,nS=mxp?0:PHS[p],nO=mxp?0:PHO[p],oh=mxp?0:hsOther(k).length,sh=mxp?0:hsSame(k).length;return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>Cùng tướng '+Math.min(sh,nS)+'/'+nS+(nO?' · Tướng khác '+Math.min(oh,nO)+'/'+nO:'')+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
+  +(own?(()=>{const p=mg(k),cap=phCap(k),mxp=p>=cap,nS=mxp?0:PHS[p],nO=mxp?0:PHO[p],oh=mxp?0:Math.max(0,hsOther(k).length-Math.min(hsSame(k).length,nS)),sh=mxp?0:hsSame(k).length;return '<div class="phr"><div class="phb">'+phIcon(p,1)+'<span>Phẩm<b>'+phName(p)+'</b></span></div>'+(mxp?'<div class="mxl">Phẩm tối đa</div>':'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>Cùng tướng '+Math.min(sh,nS)+'/'+nS+(nO?' · Cùng loại '+Math.min(oh,nO)+'/'+nO:'')+' → '+phName(p+1)+'</small></button>')+'</div>'})():'')
   +'<div class="pw">'+SI.pw+'<span>Lực chiến</span><b>'+fmt(p0)+(mx?'':'<u>▲ '+fmt(p1)+'</u>')+'</b></div>'
   +'<div class="sg">'+row('hp','Máu',a.hp,b.hp)+row('df','Thủ',a.df,b.df)+row('atk','Công',a.atk,b.atk)+row('sp','Tốc độ',a.sp,b.sp)+'</div>'
   +'<div class="dsk">'+c.sk.map(t=>{t=t.replace(/^[^\p{L}\p{N}]+/u,'');return '<div>'+skI(t)+'<span>'+t+'</span></div>'}).join('')+'</div>'
@@ -1031,7 +1031,7 @@ $('pick').addEventListener('click',()=>{renderMaps();$('maps').style.display='fl
 $('mx').addEventListener('click',()=>{$('maps').style.display='none'});
 $('maps').addEventListener('click',e=>{if(e.target.id=='maps')$('maps').style.display='none'});
 $('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex';SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);svv();curUp()});
-/* ===== Hiến tế nâng phẩm: bản sao cùng tướng + tướng khác cùng hạng + Beli + Linh hồn ===== */
+/* ===== Hiến tế nâng phẩm: bản sao cùng tướng + tướng cùng loại + Beli + Linh hồn ===== */
 // chỉ tướng chính (đơn vị đang dùng) được lên phẩm; bản sao bị hiến tế, không tự lên sao
 const PHS=[1,1,2,2,3,3,4,4,5,6,7,8,10],   // bản sao cùng tướng cần cho phẩm p -> p+1
       PHO=[0,1,1,2,2,3,3,4,4,5,5,6,6];    // tướng khác cùng hạng cần cho phẩm p -> p+1
@@ -1040,28 +1040,28 @@ const phGold=p=>3000*(p+1)*(p+1),
       phSoul=(k,p)=>Math.round(soulOf(k)*(p+1)*phTier(p));
 const hsFree=o=>!mg(o)&&!upn(o)&&!SAVE.fm.includes(o);   // chưa tu luyện, chưa nâng phẩm, không ở đội hình
 const hsSame=k=>OWN.filter(o=>o!=k&&ck(o)==ck(k)&&hsFree(o));
-const hsOther=k=>OWN.filter(o=>ck(o)!=ck(k)&&CH[o].rar==CH[k].rar&&hsFree(o));
-const hsOk=k=>{const p=mg(k);return hsSame(k).length>=PHS[p]&&hsOther(k).length>=PHO[p]};
-let HK='',HS=new Set();
-const hsCnt=()=>{let a=0,b=0;HS.forEach(id=>ck(id)==ck(HK)?a++:b++);return[a,b]};
-function hsCard(id){const o=id,c=CH[o];return '<div class="tc r'+c.rar+(HS.has(id)?' xs':'')+'" data-x="'+id+'"><div class="tn"><b>'+clv(o)+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
+const hsOther=k=>OWN.filter(o=>o!=k&&CH[o].el==CH[k].el&&hsFree(o));   // cùng loại (chính xác, nhanh nhẹn...), kể cả bản sao của chính nó
+const hsOk=k=>{const p=mg(k);return hsSame(k).length>=PHS[p]&&hsOther(k).length>=PHS[p]+PHO[p]};
+let HK='',HS=new Set(),HO=new Set();   // HS: bản sao cùng tướng · HO: tướng cùng loại
+const hsCnt=()=>[HS.size,HO.size];
+function hsCard(id,g){const o=id,c=CH[o];return '<div class="tc r'+c.rar+((g?HO:HS).has(id)?' xs':'')+'" data-g="'+g+'" data-x="'+id+'"><div class="tn"><b>'+clv(o)+'</b>'+c.sn+'</div><div class="tp">'+ptc(o)+'</div><i class="rz">'+c.rar+'</i><s class="ph">'+phIcon(0)+'</s></div>'}
 function hsRender(){const k=HK,p=mg(k),nS=PHS[p],nO=PHO[p],g=phGold(p),sl=phSoul(k,p),hv=SAVE.bag.soul||0,[a,b]=hsCnt(),S=hsSame(k),O=hsOther(k);
   $('hst').textContent='Nâng phẩm · '+CH[k].sn+' '+phName(p)+' → '+phName(p+1);
-  $('hsi').textContent='Chỉ '+CH[k].sn+' đang chọn được lên phẩm (các '+CH[k].sn+' khác giữ nguyên), tướng hiến tế sẽ mất. Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
+  $('hsi').textContent='Chỉ '+CH[k].sn+' đang chọn được lên phẩm (các '+CH[k].sn+' khác giữ nguyên), tướng hiến tế sẽ mất (tướng cùng loại tính cả bản sao của chính nó). Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
   const hd=(t,x,n)=>'<div style="width:100%;font-weight:800;font-size:12px;color:'+(x>=n?'#7dff9a':'#ffb0a0')+'">'+t+' '+x+'/'+n+'</div>';
-  $('hsg').innerHTML=hd(CH[k].sn+' khác (cùng tướng)',a,nS)+(S.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Chưa có '+CH[k].sn+' khác để hiến tế.</div>')
-    +(nO?hd('Tướng khác hạng '+CH[k].rar,b,nO)+(O.map(hsCard).join('')||'<div style="opacity:.7;padding:6px">Không có tướng phù hợp.</div>'):'');
+  $('hsg').innerHTML=hd(CH[k].sn+' khác (cùng tướng)',a,nS)+(S.map(x=>hsCard(x,0)).join('')||'<div style="opacity:.7;padding:6px">Chưa có '+CH[k].sn+' khác để hiến tế.</div>')
+    +(nO?hd('Tướng cùng loại '+(EL[CH[k].el]||{n:CH[k].el}).n,b,nO)+(O.map(x=>hsCard(x,1)).join('')||'<div style="opacity:.7;padding:6px">Không có tướng phù hợp.</div>'):'');
   $('hsf').textContent=a>=nS&&b>=nO?'Đủ nguyên liệu':'Thiếu nguyên liệu';
   $('hsc').innerHTML='<span class="'+(SAVE.gold<g?'no':'')+'">'+SI.coin+' '+fmt(g)+' Beli</span><span class="'+(hv<sl?'no':'')+'">'+ic('soul')+' '+fmt(sl)+' <small style="opacity:.7">(có '+fmt(hv)+')</small></span>';
   $('hsok').disabled=a!=nS||b!=nO||SAVE.gold<g||hv<sl}
-function hsOpen(k){HK=k;HS=new Set();const p=mg(k);hsSame(k).slice(0,PHS[p]).forEach(id=>HS.add(id));hsOther(k).slice(0,PHO[p]).forEach(id=>HS.add(id));hsRender();$('hs').style.display='flex'}
+function hsOpen(k){HK=k;HS=new Set();HO=new Set();const p=mg(k);hsSame(k).slice(0,PHS[p]).forEach(id=>HS.add(id));hsOther(k).filter(id=>!HS.has(id)).slice(0,PHO[p]).forEach(id=>HO.add(id));hsRender();$('hs').style.display='flex'}
 const hsClose=()=>$('hs').style.display='none';
 $('hsa').addEventListener('click',hsClose);$('hs').addEventListener('click',e=>{if(e.target.id=='hs')hsClose()});
-$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,p=mg(HK),same=ck(id)==ck(HK),[a,b]=hsCnt();
-  if(HS.has(id))HS.delete(id);else{if(same?a>=PHS[p]:b>=PHO[p]){toast('Đã chọn đủ '+(same?'tướng cùng loại':'tướng khác'));return}HS.add(id)}hsRender()});
+$('hsg').addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const id=t.dataset.x,g=t.dataset.g=='1',p=mg(HK),A=g?HO:HS,B=g?HS:HO;
+  if(A.has(id))A.delete(id);else{if(A.size>=(g?PHO[p]:PHS[p])){toast('Đã chọn đủ '+(g?'tướng cùng loại':'bản sao cùng tướng'));return}B.delete(id);A.add(id)}hsRender()});
 $('hsok').addEventListener('click',()=>{const k=HK,p=mg(k),g=phGold(p),sl=phSoul(k,p),[a,b]=hsCnt();
   if(a!=PHS[p]||b!=PHO[p]||SAVE.gold<g||(SAVE.bag.soul||0)<sl)return;
-  HS.forEach(o=>{SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];delete SAVE.mg[o]});
+  new Set([...HS,...HO]).forEach(o=>{SAVE.own=SAVE.own.filter(x=>x!==o);delete SAVE.up[o];delete SAVE.mg[o]});
   SAVE.gold-=g;SAVE.bag.soul-=sl;SAVE.mg[k]=p+1;syncOwn();svv();hudUp();hsClose();
   toast('✨ '+CH[k].sn+' lên phẩm '+phName(p+1)+'!');trGrid();trDetail(k,1)});
 
