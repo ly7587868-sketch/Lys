@@ -939,7 +939,7 @@ $('trd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
    svv();curUp();toast('✨ Nâng cấp thành công! +'+d+' cấp');trDetail(trK,1)}});
 
 // ===== CHIÊU MỘ + GỘP TƯỚNG =====
-const ZSH=10;   // số mảnh nhận mỗi lần chiêu mộ
+const ZSH=k=>SHN(k);   // mỗi lần chiêu mộ ra đủ mảnh ghép 1 tướng: A trở xuống 30 · S trở lên 50
 const ZC1=270,ZC10=2700,ZRT={D:55,A:35,S:10,SS:3},zw=t=>ZRT[t]||5,ZCOL={D:'#c9d3dd',A:'#ff8a4a',S:'#e6a8ff',SS:'#ff6b8a'};   // ZRT: tỉ lệ ra theo phẩm (D/A/S), chỉnh tại đây
 const zTiers=()=>{const m={};Object.keys(CH).forEach(k=>{(m[CH[k].rar]=m[CH[k].rar]||[]).push(k)});return m};
 function zPick(noD){const m=zTiers();let ts=Object.keys(m);if(noD&&ts.some(t=>t!='D'))ts=ts.filter(t=>t!='D');
@@ -952,10 +952,10 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   if(SAVE.gems<cost){toast('Không đủ kim cương 💎 (cần '+fmt(cost)+')');return}
   SAVE.gems-=cost;const ks=[];for(let i=0;i<n;i++)ks.push(zPick(0));
   if(n>=10&&ks.every(k=>CH[k].rar=='D')){const nk=zPick(1);if(CH[nk].rar!='D')ks[ks.length-1]=nk}   // 10 lần: bảo đảm ít nhất 1 tướng A trở lên
-  const R=ks.map(k=>{const id='sh_'+k;SAVE.bag[id]=(SAVE.bag[id]||0)+ZSH;return{k,n:SAVE.bag[id]}});   // ra mảnh tướng, cất vào Túi đồ
+  const R=ks.map(k=>{const id='sh_'+k;SAVE.bag[id]=(SAVE.bag[id]||0)+ZSH(k);return{k,n:SAVE.bag[id]}});   // ra mảnh tướng, cất vào Túi đồ
   syncOwn();svv();curUp();hudUp();zHead();
-  $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH+' mảnh</em></div>'}).join('');
-  $('zrs').textContent='Mảnh tướng đã vào Túi đồ · đủ '+30+' mảnh (A trở xuống) hoặc 50 mảnh (S trở lên) thì mở ra tướng'}
+  $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH(o.k)+' mảnh</em></div>'}).join('');
+  $('zrs').textContent='Mảnh tướng đã vào Túi đồ · vào Túi đồ chạm MỞ để nhận tướng'}
 function zTab(){zHead();zRates()}
 $('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
 $('zrx').addEventListener('click',()=>{$('zr').style.display='none'});
@@ -1059,9 +1059,9 @@ function drawLobby(){ctx.setTransform(DPR,0,0,DPR,0,0);const T=performance.now()
  ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=1;ctx.beginPath();for(let i=-10;i<=10;i++){ctx.moveTo(vw/2+i*22,hz+6);ctx.lineTo(vw/2+i*120,vh)}for(let k=1;k<7;k++){const y=hz+6+(vh-hz-6)*Math.pow(k/7,1.7);ctx.moveTo(0,y);ctx.lineTo(vw,y)}ctx.stroke();
   ctx.save();ctx.globalCompositeOperation='lighter';
   for(let i=0;i<26;i++){const x=(i*137+T*9)%vw,y=vh-((T*22+i*37)%(vh*.7));ctx.globalAlpha=.6*Math.abs(Math.sin(T+i));ctx.fillStyle='#ffb347';ctx.fillRect(x,y,2,2)}ctx.restore();
-  // xếp hàng ngang như ảnh mẫu: cấp ở trên đầu, tên ở dưới chân. Trái -> phải: cột sau -> cột trước, rồi đến dự bị
+  // xếp hàng ngang như ảnh mẫu: cấp ở trên đầu, tên ở dưới chân. Trái -> phải: cột sau -> cột trước, chỉ tướng trong đội hình
   const sq=[];SAVE.fm.forEach((k,i)=>{if(k)sq.push({k,i,res:0})});sq.sort((a,b)=>a.i-b.i);
-  const rs2=OWN.filter(k=>!SAVE.fm.includes(k)).map((k,i)=>({k,i:9+i,res:1})),all=sq.concat(rs2),cnt=all.length;
+  const all=sq,cnt=all.length;
   const step=Math.min(96,(vw*.62)/Math.max(1,cnt)),x0=vw*.5-step*(cnt-1)/2,ly=vh*.72;
   all.forEach((o,j)=>{const x=x0+j*step;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(x,ly+3,26,7,0,0,7);ctx.fill();drawChar(ctx,o.k,x,ly,o.res?72:84,T+j,o.res?.75:1)});
   all.forEach((o,j)=>{const x=x0+j*step;nameTag(ctx,x,ly-(o.res?80:92),'Lv.'+clv(o.k),'#ffe9a8');nameTag(ctx,x,ly+17,CH[o.k].sn+(o.res?' (dự bị)':''),o.res?'#cfd6e6':'#fff')});
