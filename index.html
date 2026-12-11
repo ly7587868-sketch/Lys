@@ -963,11 +963,15 @@ const LWI=new Image();LWI.src=A+'law-sheet.png';LWI.onerror=()=>setTimeout(()=>t
 const LWG=.57;   // ảnh gốc quay sang TRÁI nên khi vẽ phải lật
 function drawLW(c,row,i,G){const f=LWF[row][i%LWF[row].length];if(!(LWI.complete&&LWI.naturalWidth))return;c.imageSmoothingQuality='high';c.drawImage(LWI,f.x,f.y,f.w,f.h,-f.ax*G,-f.ay*G,f.w*G,f.h*G)}
 // Hiệu ứng ROOM (vòng cầu) + hoa sen hồi sinh: law-room.webp, law-lotus.webp (đã tách nền, frame cắt sát)
-const RMF=[[0,0,446,168,196.5,110.9],[450,0,458,168,166.5,130.4],[912,0,448,168,228.0,131.5],[1364,0,444,168,227.5,135.6],[1812,0,452,168,188.5,137.0],[2268,0,458,168,239.5,143.6],[0,172,446,242,223.5,198.5],[450,172,458,242,234.5,194.8],[912,172,448,242,227.5,194.3],[1364,172,444,242,217.5,196.0],[1812,172,452,242,232.5,205.8],[2268,172,458,242,235.5,207.5],[0,418,446,278,228.5,227.5],[450,418,458,278,232.5,236.0],[912,418,448,278,227.5,229.3],[1364,418,444,278,225.5,239.6],[1812,418,452,278,220.5,238.8],[2268,418,458,278,230.5,238.5],[0,700,446,304,219.5,258.5],[450,700,458,304,238.5,260.5],[912,700,448,304,220.5,257.7],[1364,700,444,304,217.5,257.6],[1812,700,452,304,238.5,261.1],[2268,700,458,304,225.5,259.1],[0,1008,446,346,222.5,288.6],[450,1008,458,346,228.5,293.7],[912,1008,448,346,223.5,298.7],[1364,1008,444,346,221.5,299.5],[1812,1008,452,346,225.5,297.8],[2268,1008,458,346,228.5,297.0]];   // [x,y,w,h,ax,ay] — law-room2.png (nền trong suốt, nhìn xuyên được sàn + tướng)
+const RMC={cols:8,cw:288,ch:211,ax:144,ay:180,bake:.6,G:44,L:20,W:450};   // sheet law-room3.png: 44 frame lớn dần + 20 frame vòng lặp khói   // [x,y,w,h,ax,ay] — law-room2.png (nền trong suốt, nhìn xuyên được sàn + tướng)
 const LTF=[[0,0,178,64,89,48],[180,0,184,64,92,48],[366,0,173,84,86,68],[541,0,193,87,96,71],[736,0,178,104,89,88],[916,0,196,110,98,94],[1114,0,185,124,92,108],[0,126,189,135,94,119],[191,126,207,163,104,147],[400,126,212,165,106,149],[614,126,222,167,111,151],[838,126,231,166,116,150],[1071,126,216,167,108,151],[0,295,190,170,95,154]];
-const RMI=new Image();RMI.src=A+'law-room2.png';RMI.onerror=()=>setTimeout(()=>toast('Thiếu file law-room2.png'),500);
+const RMI=new Image();RMI.src=A+'law-room3.png';RMI.onerror=()=>setTimeout(()=>toast('Thiếu file law-room3.png'),500);
 const LTI=new Image();LTI.src=A+'law-lotus.webp';LTI.onerror=()=>setTimeout(()=>toast('Thiếu file law-lotus.webp'),500);
-function drawRoom(f){if(f.a<=0||!(RMI.complete&&RMI.naturalWidth))return;const c=bx,N=RMF.length,fi=Math.max(0,Math.min(N-1,f.fi)),i=fi|0,fr=fi-i,s=f.s;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';const dr=(k,al)=>{const m=RMF[k];c.globalAlpha=al;c.drawImage(RMI,m[0],m[1],m[2],m[3],f.x-m[4]*s,f.y-m[5]*s,m[2]*s,m[3]*s)};dr(i,f.a);if(fr>.01&&i<N-1)dr(i+1,f.a*fr);c.restore()}   // nối mượt: vẽ frame hiện tại + frame kế mờ dần
+function drawRoom(f){if(f.a<=0||!(RMI.complete&&RMI.naturalWidth))return;const c=bx,{cols,cw,ch,ax,ay,bake,G,L}=RMC,k=f.s/bake;let i,j,fr;
+  if(f.loop){const v=((f.lp%L)+L)%L;i=G+(v|0);fr=v-(v|0);j=G+(((v|0)+1)%L)}else{const v=Math.max(0,Math.min(G-1,f.fi));i=v|0;fr=v-i;j=Math.min(G-1,i+1)}
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  const dr=(n,al)=>{c.globalAlpha=al;c.drawImage(RMI,(n%cols)*cw,((n/cols)|0)*ch,cw,ch,f.x-ax*k,f.y-ay*k,cw*k,ch*k)};
+  dr(i,f.a);if(fr>.01)dr(j,f.a*fr);c.restore()}   // frame đã nối sẵn, vẽ thêm frame kế mờ dần cho mượt
 function drawLotus(f){if(!(LTI.complete&&LTI.naturalWidth))return;const c=bx,p=Math.min(1,1-f.t/f.tm),q=p<.42?p/.42:p<.56?1:1-(p-.56)/.44,m=LTF[Math.max(0,Math.min(LTF.length-1,(q*LTF.length)|0))],s=f.s;c.save();c.globalAlpha=p>.9?Math.max(0,(1-p)/.1):1;   // nở ra rồi tua ngược lại
 c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(LTI,m[0],m[1],m[2],m[3],f.x-m[4]*s,f.y-m[5]*s,m[2]*s,m[3]*s);c.restore()}
 async function aLaw(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);u.face=dr;
@@ -975,24 +979,24 @@ async function aLaw(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);u.face=dr
   await tween(780,p=>{u.act={row:'atk',i:Math.min(5,(p*6)|0),arc:p>.28&&p<.82?Math.min(5,((p-.28)/.54*6)|0):-1};if(!d&&p>.5){d=1;bHit(t,u.atk*1.4)}});u.act=null;await back(u)}
 // Nộ: ROOM (vòng cầu xanh bung ra từ dưới chân đội) -> hồi 10% máu cho 3 đồng đội ít máu nhất + hồi sinh đồng đội gục ở lượt này/lượt trước (hoa sen dưới chân) -> ROOM thu lại
 async function aLawRage(u,f){u.rage=0;say(u,'NỘ! ROOM','#7fe0ff');
-  const N=RMF.length,FW=RMF[N-1][2],SF=Math.max(1.2,bW*1.05/FW),   // SF = cỡ Room khi đứng im (đổi số 1.05 để to/nhỏ hơn)
+  const G=RMC.G,L=RMC.L,SF=Math.max(1.2,bW*1.05/RMC.W),   // SF = cỡ Room khi đứng im (đổi số 1.05 để to/nhỏ hơn)
     o={k:'room',x:u.x,y:u.y+20,fi:0,s:SF,a:0,t:99,m:99};BFX.push(o);   // nở ra ngay dưới chân Law
   // vung kiếm -> giơ tay tạo vòng nhỏ -> ROOM bung ra
   await tween(650,p=>{u.act={row:'atk',i:Math.min(3,(p*4)|0),arc:p>.45?Math.min(5,((p-.45)/.55*6)|0):-1}});
   await tween(600,p=>{u.act={row:'idle',i:4+Math.min(2,(p*3)|0)}});
   o.a=1;
-  // 1) Room to dần tới cỡ cố định (chạy 30 frame, chậm dần ở cuối, có nối mượt giữa các frame)
-  await tween(1500,p=>{u.act={row:'idle',i:6};o.fi=(N-1)*(1-(1-p)*(1-p))});
+  // 1) Room to dần tới cỡ cố định (chạy 44 frame đã nối sẵn, chậm dần ở cuối)
+  await tween(1500,p=>{u.act={row:'idle',i:6};o.fi=(G-1)*(1-Math.pow(1-p,1.6))});
   const mate=BU.filter(v=>v.side==u.side&&v!==u);
   const low=mate.filter(v=>!v.dead).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp).slice(0,3);
   const rev=mate.filter(v=>v.dead&&v.dt!==undefined&&bTurn-v.dt<=1);
   low.forEach(v=>{const n=Math.round(v.mhp*.1);v.hp=Math.min(v.mhp,v.hp+n);say(v,'+'+n,'#6f6');ring(v.x,v.y-40,8,70,'#7fe0ff',.6)});
   rev.forEach(v=>{v.dead=0;v.dt=undefined;v.alpha=1;v.hp=Math.round(v.mhp*.3);v.x=v.hx;v.y=v.hy;v.act=v.mv=null;v.react=0;say(v,'HỒI SINH!','#ffe27a');ring(v.x,v.y-40,10,110,'#ffe27a',.8);
     BFX.push({k:'lotus',x:v.x,y:v.y+6,s:.7,t:2.4,tm:2.4})});   // hoa sen nở dưới chân người được hồi sinh
-  // 2) Đứng im (không phóng thêm), chỉ các làn khói tiếp tục chuyển động: lăn qua lại 6 frame cuối
-  await tween(1800,p=>{u.act={row:'idle',i:6};const x=(p*2+1)%2,tri=x<1?x:2-x;o.fi=(N-7)+tri*6});
+  // 2) Đứng im (không phóng thêm), chỉ các làn khói tiếp tục chuyển động: chạy vòng lặp khói 20 frame
+  await tween(1800,p=>{u.act={row:'idle',i:6};o.loop=1;o.lp=p*2*L});
   // 3) Tua ngược đóng Room (cùng cỡ, chạy frame từ cuối về đầu)
-  await tween(1000,p=>{const e=p*p*(3-2*p);o.fi=(N-1)*(1-e);o.a=p>.88?(1-p)/.12:1});o.t=0;u.act=null}
+  await tween(1000,p=>{o.loop=0;const e=p*p*(3-2*p);o.fi=(G-1)*(1-e);o.a=p>.88?(1-p)/.12:1});o.t=0;u.act=null}
 
 async function act(u,f){bRageAct=u.rage>=100;
   if(u.k=='law')return u.rage>=100?aLawRage(u,f):aLaw(u,pickFront(f));
