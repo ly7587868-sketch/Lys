@@ -985,8 +985,11 @@ async function aLaw(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);u.face=dr
   await tween(780,p=>{u.alpha=Math.min(1,.15+p*5);u.act={row:'atk',i:Math.min(5,(p*6)|0),arc:p>.28&&p<.82?Math.min(5,((p-.28)/.54*6)|0):-1};if(!d&&p>.5){d=1;bHit(t,u.atk*1.4)}});u.alpha=1;u.act=null;await back(u)}
 // Nộ: ROOM (vòng cầu xanh bung ra từ dưới chân đội) -> hồi 70% máu cho 3 đồng đội ít máu nhất + hồi sinh đồng đội gục ở lượt này/lượt trước (hoa sen dưới chân) -> ROOM thu lại
 async function aLawRage(u,f){u.rage=0;say(u,'NỘ! ROOM','#7fe0ff');
-  const G=RMC.G,L=RMC.L,SF=Math.max(1.2,bW*1.05/RMC.W),   // SF = cỡ Room khi đứng im (đổi số 1.05 để to/nhỏ hơn)
-    o={k:'room',x:u.x,y:u.y+20,fi:0,s:SF,a:0,t:99,m:99};BFX.push(o);   // nở ra ngay dưới chân Law
+  const G=RMC.G,L=RMC.L,al=BU.filter(v=>v.side==u.side),
+    RY=Math.max(280,Math.min(372,Math.max(...al.map(v=>v.hy))+70)),   // mặt đất của Room: cố định, thấp hơn chân đồng đội để vòng nằm trọn trong màn hình
+    SF=(RY-30)/283,   // cỡ Room: đỉnh vòm cách mép trên ~30 (283 = chiều cao vòm phía trên mặt đất, tính theo ảnh gốc)
+    RX=Math.max(RMC.W*SF/2+8,Math.min(bW-RMC.W*SF/2-8,al.reduce((q,v)=>q+v.hx,0)/al.length)),   // giữa phe đồng đội
+    o={k:'room',x:RX,y:RY,fi:0,s:SF,a:0,t:99,m:99};BFX.push(o);   // Room nở ra tại 1 chỗ cố định phía đồng đội
   // vung kiếm -> giơ tay tạo vòng nhỏ -> ROOM bung ra
   await tween(650,p=>{u.act={row:'atk',i:Math.min(3,(p*4)|0),arc:p>.45?Math.min(5,((p-.45)/.55*6)|0):-1}});
   await tween(600,p=>{u.act={row:'idle',i:4+Math.min(2,(p*3)|0)}});
