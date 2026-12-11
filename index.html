@@ -227,6 +227,20 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 #zro .zem{align-self:center;color:#cfd6f0;opacity:.8;font-size:1.9cqw;text-align:center;padding:10px;line-height:1.5;width:100%}
 .zp{animation:zpop .45s both ease-out}
 @keyframes zpop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+/* Chiêu mộ ra SS: úp thẻ, viền đỏ rung, lật mở */
+#zro .tc.zh{opacity:0}
+#zro .tc .zbk{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#8a1020 0,#4a0712 60%,#240308 100%);font:900 calc(var(--w)*.55)/1 system-ui,sans-serif;color:#ff5a5a;text-shadow:0 0 calc(var(--w)*.08) #ff0000}
+#zro .tc .zbk::before{content:"";position:absolute;inset:6%;border:max(1px,.12cqw) solid #ff5a5a88;border-radius:calc(var(--w)*.04)}
+#zro .tc.zss{border-color:#ff2020!important;z-index:2;animation:zshk .09s infinite linear,zglw .5s infinite alternate ease-in-out}
+@keyframes zshk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-1.6deg)}50%{transform:translate(2px,-1px) rotate(1.6deg)}75%{transform:translate(-1px,-2px) rotate(-1deg)}100%{transform:translate(1px,2px) rotate(1deg)}}
+@keyframes zglw{from{box-shadow:0 0 .6cqh .2cqh #ff1a1a}to{box-shadow:0 0 2.6cqh 1cqh #ff1a1a}}
+#zro .tc.zfl{z-index:2;animation:zflip .55s ease-in-out both}
+@keyframes zflip{0%{transform:perspective(600px) rotateY(0) scale(1.08)}50%{transform:perspective(600px) rotateY(90deg) scale(1.18)}100%{transform:perspective(600px) rotateY(0) scale(1)}}
+#zro .tc.zrv{border-color:#ff3030!important;box-shadow:0 0 1.8cqh .6cqh #ff3030aa,0 0 0 1px #5a0a10}
+#zfx{inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#ff3a3acc 0,#ff3a3a33 35%,transparent 70%)}
+#zfx.on{animation:zfxa .8s ease-out}
+@keyframes zfxa{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#zro .tc.zss{animation:zglw .5s infinite alternate}}
 #zrs{left:26%;top:73.2%;width:48%;height:4.6%;display:flex;align-items:center;justify-content:center;font:600 2cqw/1 system-ui,sans-serif;color:#fff;border-radius:3cqw;background:#0004;text-shadow:0 1px 2px #000}
 #zrs:empty{background:none}
 .zhit{top:80.2%;height:14.9%;background:none;border:0;padding:0;border-radius:3cqw}
@@ -316,7 +330,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="zgm"><span id="zrg"></span></div><button id="zpl" aria-label="Nạp"></button><button id="zrx" aria-label="Đóng">✕</button>
 <div id="zrr"></div>
 <div id="zro"><div class="zem">Chiêu mộ để nhận tướng ngẫu nhiên.</div></div>
-<div id="zrs"></div>
+<div id="zrs"></div><div id="zfx"></div>
 <button class="zhit" id="zq1" aria-label="Chiêu mộ x1"></button><button class="zhit" id="zq10" aria-label="Chiêu mộ x10"></button>
 </div></div>
 <div id="xt"><div class="pn"><h3>Xoá tướng <button id="xtx">✕</button></h3>
@@ -1218,11 +1232,24 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   if(n>=10&&ks.every(k=>CH[k].rar=='D')){const nk=zPick(1);if(CH[nk].rar!='D')ks[ks.length-1]=nk}   // 10 lần: bảo đảm ít nhất 1 tướng A trở lên
   const R=ks.map(k=>{const id='sh_'+k;SAVE.bag[id]=(SAVE.bag[id]||0)+ZSH(k);return{k,n:SAVE.bag[id]}});   // ra mảnh tướng, cất vào Túi đồ
   syncOwn();svv();curUp();hudUp();zHead();
-  $('zro').innerHTML=R.map((o,i)=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zp" style="animation-delay:'+(i*.12)+'s"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH(o.k)+' mảnh</em></div>'}).join('');
-  $('zrs').textContent='Mảnh tướng đã vào Túi đồ · vào Túi đồ chạm MỞ để nhận tướng'}
+  zShow(R)}
+// hiện thẻ lần lượt; gặp SS: thẻ úp, viền đỏ rung -> lật mở -> rồi mới ra các thẻ tiếp theo. Chạm vào khung thẻ để bỏ qua
+let zSeq=0,zSkip=0;const zWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function zShow(R){const id=++zSeq,box=$('zro');zSkip=0;$('zrs').textContent='';
+  box.innerHTML=R.map(o=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zh"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH(o.k)+' mảnh</em>'+(c.rar=='SS'?'<div class="zbk">?</div>':'')+'</div>'}).join('');
+  const cs=[...box.children],live=()=>id==zSeq;
+  for(const el of cs){if(!live())return;const bk=el.querySelector('.zbk');el.classList.remove('zh');
+   if(zSkip){if(bk){bk.remove();el.classList.add('zrv')}continue}
+   if(!bk){el.classList.add('zp');await zWait(120);continue}
+   el.classList.add('zss');await zWait(1400);if(!live())return;   // úp thẻ + viền đỏ rung
+   el.classList.remove('zss');el.classList.add('zfl');await zWait(275);if(!live())return;   // lật: giữa vòng lật thì lộ mặt tướng
+   bk.remove();el.classList.add('zrv');const f=$('zfx');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+   await zWait(zSkip?0:700)}
+  if(live())$('zrs').textContent='Mảnh tướng đã vào Túi đồ · vào Túi đồ chạm MỞ để nhận tướng'}
+$('zro').addEventListener('click',()=>{zSkip=1});
 function zTab(){zHead();zRates()}
 $('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
-$('zrx').addEventListener('click',()=>{$('zr').style.display='none'});
+$('zrx').addEventListener('click',()=>{zSeq++;$('zr').style.display='none'});
 $('zpl').addEventListener('click',()=>toast('Nạp kim cương · Sắp ra mắt'));
 $('zq1').addEventListener('click',()=>zRecruit(1));$('zq10').addEventListener('click',()=>zRecruit(10));
 
