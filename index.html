@@ -897,34 +897,27 @@ const KRF=[{"x":4,"y":4,"w":133,"h":128,"ax":64,"ay":141},{"x":141,"y":4,"w":137
 const KNG=.72;
 function drawKN(c,im,F,i,G){if(!(im.complete&&im.naturalWidth))return;const f=F[Math.max(0,Math.min(F.length-1,i|0))];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,f.x,f.y,f.w,f.h,-f.ax*G,-f.ay*G,f.w*G,f.h*G)}
 // hiệu ứng nổ bột mochi (vẽ bằng code): sao nhọn kem + viền tím đậm + cục bột bắn ra
-const kSpl=(x,y,G,seq,t,fl)=>BFX.push({k:'kb',x,y,G:Math.max(.25,G||.4),t:t||.5,m:t||.5,sd:Math.random()*9});
+const kSpl=()=>{};   // đã bỏ hiệu ứng va chạm để nhìn rõ chiêu
 function drawKB(c,f){const p=1-f.t/f.m,G=f.G*2.2,e=1-Math.pow(1-p,3),R=(34+70*e)*G,r=R*.45;c.save();c.translate(f.x,f.y);c.globalAlpha=Math.min(1,(1-p)*2.4);
   const N=10;c.beginPath();for(let j=0;j<N*2;j++){const a=j/(N*2)*6.2832+f.sd,rr=(j%2?r:R*(.75+.25*Math.sin(f.sd*7+j*2.3)));c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.62-R*.18)}c.closePath();
   c.fillStyle='#fff4e2';c.strokeStyle='#3a1f40';c.lineWidth=2;c.lineJoin='round';c.fill();c.stroke();
   for(let j=0;j<7;j++){const a=j*2.399+f.sd,d=R*(.5+.7*e),sz=(5+4*((j*5)%3))*G*(1-.5*p);c.beginPath();c.arc(Math.cos(a)*d,Math.sin(a)*d*.6-R*.2,sz,0,7);c.fillStyle=j%2?'#fff':'#eed6f7';c.fill();c.stroke()}c.restore()}
-// Bột mochi quanh chân (đứng im): part 0 = lớp sau người, 1 = lớp trước người · k = cường độ
-function kPuff(c,x,y,rx,ry,a){c.save();c.translate(x,y);c.globalAlpha*=a;const g=c.createRadialGradient(-rx*.25,-ry*.3,1,0,0,rx);g.addColorStop(0,'#fffaf4');g.addColorStop(.7,'#f1e3ee');g.addColorStop(1,'#d8bff0');c.fillStyle=g;c.strokeStyle='rgba(150,90,230,.75)';c.lineWidth=1.3;c.beginPath();c.ellipse(0,0,rx,ry,0,0,7);c.fill();c.stroke();c.restore()}
-function drawKTPowder(c,T,part,k){k=k==null?1:k;c.save();
-  if(part==0){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(0,-3,2,0,-3,56);g.addColorStop(0,'rgba(215,160,255,'+(.34*k)+')');g.addColorStop(.6,'rgba(150,80,230,'+(.16*k)+')');g.addColorStop(1,'rgba(90,30,200,0)');c.fillStyle=g;c.beginPath();c.ellipse(0,-3,56,17,0,0,7);c.fill();c.restore()}
-  const N=9;for(let j=0;j<N;j++){const a=j/N*6.2832+T*.55,sn=Math.sin(a);if((sn>=0?1:0)!=part)continue;
-   const r=8.5+2.6*Math.sin(T*2.1+j*1.7);kPuff(c,Math.cos(a)*(36+3*Math.sin(T*1.3+j)),-4+sn*10,r*1.5,r*.85,.92)}
-  for(let j=part;j<12;j+=2){const p=(T*(.3+.07*(j%3))+j*.618)%1,x=Math.sin(j*2.399+T*1.3+p*3)*(10+16*p)+Math.cos(j*1.7)*18,y=-6-p*(70+34*k),a=Math.sin(Math.PI*Math.min(1,p*1.1))*.85,r=(2.2+2.2*((j*7)%3)/2)*(1-.3*p);
-   if(a<=.02)continue;c.globalAlpha=a;c.fillStyle=j%2?'#fff6ee':'#e4c9ff';c.beginPath();c.arc(x,y,r,0,7);c.fill()}
-  if(part==1){c.save();c.globalCompositeOperation='lighter';c.lineCap='round';for(let j=0;j<4;j++){const p=(T*.5+j*.27)%1,x=(j-1.5)*17+Math.sin(T*2+j*2)*4,y=-4-p*(60+20*k);c.globalAlpha=Math.sin(Math.PI*p)*.6*k;c.strokeStyle='#c58bff';c.lineWidth=1.8;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+5,y-9,x-1,y-19);c.stroke()}c.restore()}
-  c.restore()}
+// Vòng lốc bột mochi dưới chân (giống khói của Mihawk): 12 khung xoay, vẽ phía sau người
+const KSW=new Image();KSW.src=A+'katakuri-swirl.webp';KSW.onerror=()=>setTimeout(()=>toast('Thiếu file katakuri-swirl.webp, hãy tải lên cùng thư mục với index.html'),700);
+function drawKTSw(c,T,w){if(!(KSW.complete&&KSW.naturalWidth))return;const FW=300,FH=132,i=((T*8)|0)%12,h=w*FH/FW;c.save();c.globalAlpha*=.85;c.imageSmoothingEnabled=true;c.drawImage(KSW,i*FW,0,FW,FH,-w/2,-h*.62,w,h);c.restore()}
+function drawKTPowder(c,T,part,k){if(part==0)drawKTSw(c,T,128)}
 async function aKT(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);await moveTo(u,t.x-88*dr,t.y);const x0=u.x;let d=0;
   await tween(560,p=>{const i=Math.min(3,(p*4)|0);u.act={row:'katk',i};u.x=x0+16*dr*Math.min(1,p*3);
-   if(!d&&p>.3){d=1;bHit(t,u.atk*1.35);ring(t.x,t.y-30,10,95,'#fff3d8',.4);kSpl(t.x-dr*6,t.y-34,.3,0,.45)}});
+   if(!d&&p>.3){d=1;bHit(t,u.atk*1.35);}});
   u.act=null;await back(u)}
 // NỘ: MOCHI RAIN - lốc bột -> nhảy lên, tay phình khổng lồ -> mưa nắm đấm rơi xuống từng kẻ địch
 async function aKTRage(u,f){u.rage=0;const id=bId,al=f.filter(v=>!v.dead),t=pickFront(f),ok=()=>bOn&&id==bId,r0=al.map(v=>v.rage);
-  say(u,'NỘ! MOCHI RAIN – MƯA ĐẤM','#d9a8ff');BFX.push({k:'ktint',t:3.4,m:3.4});
-  ring(u.x,u.y,18,150,'#fff3d8',.7);
-  for(let i=0;i<17;i++){u.act={row:'krg',i};if(i==3)ring(u.x,u.y,10,130,'#fff',.5);if(i==13){ring(u.x,u.y-60,12,170,'#c58bff',.6);bCam=Math.max(bCam,.15)}
+  say(u,'NỘ! MOCHI RAIN – MƯA ĐẤM','#d9a8ff');
+  for(let i=0;i<17;i++){u.act={row:'krg',i};
    await sleep(i<8?115:i<16?95:260);if(!ok())return}
   u.act=null;
   const DUR=1.05;al.forEach((v,n)=>{const dl=n*.07;BFX.push({k:'krf',x:v.x,y:v.y+8,t:DUR+dl,m:DUR});
-   [[.42,0],[.62,0],[.78,1]].forEach(([h,last],q)=>setTimeout(()=>{if(!ok())return;if(!v.dead){bHit(v,u.atk*(v===t?3.8:2.6)/3,last);ring(v.x,v.y,8,100,'#fff3d8',.45)}kSpl(v.x,v.y-10,last?.45:.32,0,.5);bCam=Math.max(bCam,last?.35:.15)},(h+dl)*1000/bsp))});
+   [[.42,0],[.62,0],[.78,1]].forEach(([h,last],q)=>setTimeout(()=>{if(!ok())return;if(!v.dead){bHit(v,u.atk*(v===t?3.8:2.6)/3,last)}bCam=Math.max(bCam,last?.35:.15)},(h+dl)*1000/bsp))});
   await sleep(1650);if(!ok())return;
   al.forEach((v,i)=>{v.rage=Math.min(100,r0[i]+10)});u.act=null}
 async function act(u,f){bRageAct=u.rage>=100;
@@ -989,9 +982,9 @@ function bdrawU(u){const c=bx,T=performance.now();c.save();c.translate(u.x+(u.sh
    const dg=u.dg>0?Math.sin((1-u.dg/.42)*Math.PI):0;
    if(dg>0){c.save();c.scale(u.face,1);c.globalAlpha*=.28;c.imageSmoothingEnabled=true;drawSH(c,'katakuri',row,i,G);c.restore();ox-=dg*34;oy=-dg*8}   // né: để lại bóng mờ rồi lách người ra sau
    c.translate(ox*u.face,oy);c.scale(u.face,1);c.imageSmoothingEnabled=true;const idl=row=='idle';
-   if(idl){c.save();c.scale(1.1,1.1);drawKTPowder(c,aT,0,.75);c.restore()}
+   if(idl)drawKTSw(c,aT,128);
    if(row=='katk'||row=='krg'){c.save();c.scale(sx,sy);drawKN(c,row=='katk'?KAT:KRG,row=='katk'?KAF:KRF,i,KNG);c.restore()}else{c.save();c.scale(sx,sy);if(dg>0)c.globalAlpha*=.7;drawSH(c,'katakuri',row,i,G);c.restore();}
-   if(idl){c.save();c.scale(1.1,1.1);drawKTPowder(c,aT,1,.75);c.restore()}}
+}
   else if(u.k=='chopper'){let row='idle',i=0,id=1;
    if(u.act){row=u.act.row;i=u.act.i;id=0}else if(u.react>0){row='a3';i=9;id=0}else if(u.mv){row='run';i=(u.mp|0)%7;id=0}
    c.scale(u.face,1);c.imageSmoothingEnabled=true;id?drawCH(c,'idle',PP(4,(T/1000+u.t0)*6),.42):drawCH(c,row,i,.42)}
