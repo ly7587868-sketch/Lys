@@ -1006,11 +1006,11 @@ function finish(win){bEnd=win?'CHIẾN THẮNG!':'THẤT BẠI...';const id=bId;
 function bSize(){const D=Math.min(devicePixelRatio||1,2);bc.width=innerWidth*D;bc.height=innerHeight*D;bS=innerHeight/400;bW=innerWidth/bS;
   BU.forEach(u=>{const q=slotPos(u.side,u.slot);u.hx=q.x;u.hy=q.y;if(!u.mv&&!u.act){u.x=q.x;u.y=q.y}})}
 function bClose(){bOn=0;bc.style.display='none';$('bclose').style.display='none';$('bspd').style.display='none'}
-function bOpen(){bId++;bOn=1;bPend=[];bEnd='';bTurn=0;bWave=0;BFT=[];BFX=[];bCur=null;bsp=1;$('bspd').textContent='x1';
+function bOpen(){bId++;bOn=1;bPend=[];bEnd='';bTurn=0;bWave=0;BFT=[];BFX=[];bCur=null;bsp=[1,2,3].includes(SAVE.bsp)?SAVE.bsp:1;$('bspd').textContent='x'+bsp;
   bc.style.display='block';$('bclose').style.display='block';$('bspd').style.display='block';BU=[];bSize();
   SAVE.fm.forEach((k,i)=>{if(k)BU.push(mkU(k,0,i,clv(k)))});bSize();bLast=performance.now();requestAnimationFrame(bloop);battleMain(bId)}
 $('bclose').addEventListener('click',()=>{if(bOn){bClose();toast('Rút lui · không nhận được phần thưởng')}});
-$('bspd').addEventListener('click',()=>{bsp=bsp==1?2:bsp==2?3:1;$('bspd').textContent='x'+bsp});
+$('bspd').addEventListener('click',()=>{bsp=bsp==1?2:bsp==2?3:1;SAVE.bsp=bsp;svv();$('bspd').textContent='x'+bsp});   // tốc độ được nhớ cho các trận sau
 function startStage(){const m=MAPS[MAP.i];
   if(!mapOk(MAP.i)){toast('Hãy thắng hết ải trước để mở ải này');return}
   if(!SAVE.fm.some(Boolean)){toast('Hãy xếp ít nhất 1 nhân vật vào đội hình');openFm();return}
@@ -1231,7 +1231,7 @@ function zPick(noD){const m=zTiers();let ts=Object.keys(m);if(noD&&ts.some(t=>t!
 function zRates(){const m=zTiers(),ts=Object.keys(m).sort((a,b)=>zw(a)-zw(b)),tot=ts.reduce((a,t)=>a+zw(t),0);
   $('zrr').innerHTML='Tỉ lệ: '+ts.map(t=>'<b style="color:'+(ZCOL[t]||'#fff')+'">'+t+' '+Math.round(zw(t)/tot*100)+'%</b>').join('·')}
 function zHead(){$('zrg').textContent=fmt(SAVE.gems)}
-function zRecruit(n){const cost=n==1?ZC1:ZC10;
+function zRecruit(n){if(zBusy){toast('Hãy chờ chiêu mộ xong');return}const cost=n==1?ZC1:ZC10;
   if(SAVE.gems<cost){toast('Không đủ kim cương 💎 (cần '+fmt(cost)+')');return}
   SAVE.gems-=cost;const ks=[];for(let i=0;i<n;i++)ks.push(zPick(0));
   if(n>=10&&ks.every(k=>CH[k].rar=='D')){const nk=zPick(1);if(CH[nk].rar!='D')ks[ks.length-1]=nk}   // 10 lần: bảo đảm ít nhất 1 tướng A trở lên
@@ -1239,8 +1239,8 @@ function zRecruit(n){const cost=n==1?ZC1:ZC10;
   syncOwn();svv();curUp();hudUp();zHead();
   zShow(R)}
 // hiện thẻ lần lượt; gặp SS: thẻ úp, viền đỏ rung -> lật mở -> rồi mới ra các thẻ tiếp theo. Chạm vào khung thẻ để bỏ qua
-let zSeq=0,zSkip=0;const zWait=ms=>new Promise(r=>setTimeout(r,ms));
-async function zShow(R){const id=++zSeq,box=$('zro');zSkip=0;$('zrs').textContent='';
+let zSeq=0,zSkip=0,zBusy=0;const zWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function zShow(R){const id=++zSeq,box=$('zro');zSkip=0;zBusy=1;$('zrs').textContent='';
   box.innerHTML=R.map(o=>{const c=CH[o.k];return '<div class="tc r'+c.rar+' zh"><div class="tn">'+c.sn+'</div><div class="tp">'+ptc(o.k)+'</div><i class="rz">'+c.rar+'</i><em class="'+(o.n>=SHN(o.k)?'':'dp')+'">+'+ZSH(o.k)+' mảnh</em>'+(c.rar=='SS'?'<div class="zbk">?</div>':'')+'</div>'}).join('');
   const cs=[...box.children],live=()=>id==zSeq;
   for(const el of cs){if(!live())return;const bk=el.querySelector('.zbk');el.classList.remove('zh');
@@ -1250,11 +1250,11 @@ async function zShow(R){const id=++zSeq,box=$('zro');zSkip=0;$('zrs').textConten
    el.classList.remove('zss');el.classList.add('zfl');await zWait(275);if(!live())return;   // lật: giữa vòng lật thì lộ mặt tướng
    bk.remove();el.classList.add('zrv');const f=$('zfx');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
    await zWait(zSkip?0:700)}
-  if(live())$('zrs').textContent='Mảnh tướng đã vào Túi đồ · vào Túi đồ chạm MỞ để nhận tướng'}
+  if(live()){zBusy=0;$('zrs').textContent='Mảnh tướng đã vào Túi đồ · vào Túi đồ chạm MỞ để nhận tướng'}}
 $('zro').addEventListener('click',()=>{zSkip=1});
 function zTab(){zHead();zRates()}
 $('rcb').addEventListener('click',()=>{$('zr').style.display='flex';zTab()});
-$('zrx').addEventListener('click',()=>{zSeq++;$('zr').style.display='none'});
+$('zrx').addEventListener('click',()=>{if(zBusy){toast('Hãy chờ chiêu mộ xong');return}$('zr').style.display='none'});
 $('zpl').addEventListener('click',()=>toast('Nạp kim cương · Sắp ra mắt'));
 $('zq1').addEventListener('click',()=>zRecruit(1));$('zq10').addEventListener('click',()=>zRecruit(10));
 
@@ -1360,7 +1360,7 @@ function drawLobby(){ctx.setTransform(DPR,0,0,DPR,0,0);const T=performance.now()
   const all=sq,cnt=all.length;
   const step=Math.min(96,(vw*.62)/Math.max(1,cnt)),x0=vw*.5-step*(cnt-1)/2,ly=vh*.72;
   all.forEach((o,j)=>{const x=x0+j*step;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(x,ly+3,26,7,0,0,7);ctx.fill();drawChar(ctx,o.k,x,ly,o.res?72:84,T+j,o.res?.75:1)});
-  all.forEach((o,j)=>{const x=x0+j*step;nameTag(ctx,x,ly-(o.res?80:92)-(o.k&&ck(o.k)=='katakuri'?(o.res?30:36):0),'Lv.'+clv(o.k),'#ffe9a8');nameTag(ctx,x,ly+17,CH[o.k].sn+(o.res?' (dự bị)':''),o.res?'#cfd6e6':'#fff')});
+  all.forEach((o,j)=>{const x=x0+j*step;nameTag(ctx,x,ly-(o.res?80:92)-(o.k&&ck(o.k)=='katakuri'?(o.res?16:20):0),'Lv.'+clv(o.k),'#ffe9a8');nameTag(ctx,x,ly+17,CH[o.k].sn+(o.res?' (dự bị)':''),o.res?'#cfd6e6':'#fff')});
   if(!sq.length)nameTag(ctx,vw*.5,vh*.86,'Chạm để xếp đội hình','#ffe9a8');
   ctx.setTransform(DPR,0,0,DPR,0,0);const vg=ctx.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,W*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   if((hf++%8)==0)hudUp()}
