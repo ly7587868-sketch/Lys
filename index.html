@@ -976,13 +976,13 @@ async function aLaw(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);u.face=dr
 // Nộ: ROOM (vòng cầu xanh bung ra từ dưới chân đội) -> hồi 10% máu cho 3 đồng đội ít máu nhất + hồi sinh đồng đội gục ở lượt này/lượt trước (hoa sen dưới chân) -> ROOM thu lại
 async function aLawRage(u,f){u.rage=0;say(u,'NỘ! ROOM','#7fe0ff');
   const al=BU.filter(v=>v.side==u.side),FW=RMF[RMF.length-1][2],sp=Math.max(...al.map(v=>v.hx))-Math.min(...al.map(v=>v.hx)),S=Math.max(.9,Math.min(1.6,(sp+240)/FW)),W=FW*S,gx=al.reduce((s,v)=>s+v.hx,0)/al.length,gy=Math.max(...al.map(v=>v.hy))+20;
-  const cx=Math.max(W/2,Math.min(bW-W/2,gx)),ox=u.x,oy=u.y+20,S0=S*.12,SM=Math.max(S,bW*2.8/FW),o={k:'room',x:ox,y:oy,fi:0,s:S0,a:0,t:99,m:99};BFX.push(o);   // bắt đầu dưới chân Law, SM = cỡ tràn khỏi màn hình
+  const cx=Math.max(W/2,Math.min(bW-W/2,gx)),ox=u.x,oy=u.y+20,S0=S*.12,SM=Math.max(S,bW*5/FW),o={k:'room',x:ox,y:oy,fi:0,s:S0,a:0,t:99,m:99};BFX.push(o);   // bắt đầu dưới chân Law, SM = cỡ tràn khỏi màn hình
   // vung kiếm -> giơ tay tạo vòng nhỏ -> ROOM bung ra
   await tween(650,p=>{u.act={row:'atk',i:Math.min(3,(p*4)|0),arc:p>.45?Math.min(5,((p-.45)/.55*6)|0):-1}});
   await tween(600,p=>{u.act={row:'idle',i:4+Math.min(2,(p*3)|0)}});
   o.a=1;
-  await tween(1300,p=>{u.act={row:'idle',i:6};o.fi=Math.min(RMF.length-1,(p*RMF.length)|0);o.s=S0+(SM-S0)*p*p*(3-2*p)});   // phóng to ra khỏi màn hình
-  await tween(900,p=>{const e=p*p*(3-2*p);o.fi=RMF.length-1;o.s=SM+(S-SM)*e;o.x=ox+(cx-ox)*e;o.y=oy+(gy-oy)*e});   // thu nhỏ lại về cỡ ôm cả đội
+  await tween(1300,p=>{u.act={row:'idle',i:6};o.fi=Math.min(RMF.length-1,(p*RMF.length)|0);o.s=S0+(SM-S0)*p*p*p});   // phóng to ra khỏi màn hình
+  await tween(520,p=>{const e=1-Math.pow(1-p,3);o.fi=RMF.length-1;o.s=SM+(S-SM)*e;o.x=ox+(cx-ox)*e;o.y=oy+(gy-oy)*e});   // thu nhỏ lại về cỡ ôm cả đội
   const mate=BU.filter(v=>v.side==u.side&&v!==u);
   const low=mate.filter(v=>!v.dead).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp).slice(0,3);
   const rev=mate.filter(v=>v.dead&&v.dt!==undefined&&bTurn-v.dt<=1);
