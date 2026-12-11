@@ -555,13 +555,18 @@ if(!SAVE.iv){for(const k in SAVE.cp){if(CH[k])for(let i=0;i<(SAVE.cp[k]|0);i++)n
 const SHN=k=>['D','C','B','A'].includes(CH[k].rar)?30:50;   // số mảnh cần để mở tướng: A trở xuống 30 · S trở lên 50
 const base=k=>{const r=CH[k].rar;return r=='D'?0:'CBA'.includes(r)?2:4};   // phẩm mở ra: D=1★ · A trở xuống=3★ · S trở lên=5★ vàng
 const MGMAX=5,MGB=.08,mg=k=>Math.max(base(k),SAVE.mg[k]|0),cp=k=>SAVE.cp[k]|0,mgNeed=k=>mg(k)+1;
-const upn=k=>SAVE.up[k]|0,clv=k=>P.lv+upn(k);          // cấp tướng = cấp nhân vật + số cấp tu luyện
+const LVC=[100,100,100,100,100,120,150,170,210,230,250,270,300,330];   // cấp tối đa theo phẩm: ≤5★ vàng 100 · 1★ tím 120 · 2★ 150 · 3★ 170 · 4★ 210 · Hạ 230 · Trung 250 · Cao 270 · Thượng 300 · Đỉnh 330
+const lvCap=k=>LVC[Math.min(LVC.length-1,mg(k))],upMax=k=>lvCap(k)-1;
+const upn=k=>SAVE.up[k]|0,clv=k=>1+upn(k);          // cấp tướng: vừa mở = Lv1, mỗi lần tu luyện +1 cấp
 // ===== TRANG BỊ: 4 ô × 5 bậc. Chế tạo bằng nguyên liệu + Beli, mặc vào tướng để cộng % chỉ số =====
 const EQS=[{k:'wp',n:'Vũ khí',ic:'⚔️',st:'atk',sn:'Công'},{k:'ar',n:'Giáp',ic:'🛡️',st:'df',sn:'Thủ'},{k:'hl',n:'Mũ',ic:'⛑️',st:'hp',sn:'Máu'},{k:'bt',n:'Giày',ic:'👢',st:'sp',sn:'Tốc độ'}];
 const EQT=[{n:'Thường',c:'#c9d3dd',b:.05,g:500,m:{herb:10}},{n:'Tốt',c:'#6fe07a',b:.10,g:2000,m:{herb:10,hide:10}},{n:'Hiếm',c:'#5aa9ff',b:.18,g:8000,m:{hide:10,fang:8}},{n:'Sử thi',c:'#c77dff',b:.28,g:30000,m:{fang:8,orb:6}},{n:'Huyền thoại',c:'#ffb43a',b:.40,g:100000,m:{orb:6,rune:4,blade:2}}];   // b = % cộng cho chỉ số của ô đó · g = Beli · m = nguyên liệu
 const eqHas=k=>{const E=SAVE.eq&&SAVE.eq[k];return !!E&&EQS.some(s=>E[s.k]>=0)};
 const eqMul=k=>{const m={hp:1,atk:1,df:1,sp:1},E=SAVE.eq&&SAVE.eq[k];if(E)EQS.forEach(s=>{if(E[s.k]>=0)m[s.st]+=EQT[E[s.k]].b});return m};
-const stt=(k,u)=>{const L=P.lv+u-1,g=mg(k)-base(k),f=(1+L*.12)*(1+MGB*g),M=eqMul(k);return{hp:Math.round(CH[k].hp*f*M.hp),atk:Math.round(CH[k].atk*f*M.atk),df:Math.round((CH[k].df||40)*f*M.df),sp:Math.round((CH[k].sp||12)*(1+L*.04)*(1+.03*g)*M.sp)}};
+const phMul=k=>{const p=mg(k);return 1+MGB*(p-base(k))+(p>=9?.45*(p-8):0)};   // từ Hạ cấp: mỗi bậc +45% chỉ số
+const stt=(k,u)=>{const L=u,g=mg(k)-base(k),f=(1+L*.12)*phMul(k),M=eqMul(k);return{hp:Math.round(CH[k].hp*f*M.hp),atk:Math.round(CH[k].atk*f*M.atk),df:Math.round((CH[k].df||40)*f*M.df),sp:Math.round((CH[k].sp||12)*(1+L*.04)*(1+.03*g)*M.sp)}};
+if(!SAVE.lv2){for(const id in SAVE.up){if((SAVE.up[id]|0)>0)SAVE.up[id]=P.lv+(SAVE.up[id]|0)-1}SAVE.lv2=1}
+for(const id in SAVE.up){regInst(id);if(CH[id])SAVE.up[id]=Math.min(SAVE.up[id]|0,upMax(id))}
 const pw=s=>Math.round(s.atk*10+s.hp/2+s.df*6+s.sp*30);   // lực chiến
 const ust=k=>stt(k,upn(k));
 const power=()=>SAVE.fm.reduce((a,k)=>a+(k?pw(ust(k)):0),0)|0;
@@ -1127,7 +1132,7 @@ const skI=t=>/^Nộ/.test(t)?SI.rage:/Thân|chỉ nhận|giảm/.test(t)?SI.df:S
 const eli=k=>'<img src="'+A+'images/el-'+k+'.png" alt="">';
 const EL={nn:{n:'Nhanh nhẹn',c:'#3b8be0',i:'💨'},bb:{n:'Bền bỉ',c:'#e0782c',i:'✊'},cx:{n:'Chính xác',c:'#3fae4a',i:'👁️'},sk:{n:'Sinh khí',c:'#d8384f',i:'❤️'},tm:{n:'Thông minh',c:'#9a52d8',i:'🧠'},mm:{n:'Minh mẫn',c:'#d9a920',i:'🧘'}};
 const UPN=100,upCost=(k,j)=>150+(upn(k)+(j|0))*90,fmt=n=>Math.round(n).toLocaleString('vi-VN');
-const sumCost=(k,n)=>{let s=0;for(let j=0,m=Math.min(n,UPN-upn(k));j<m;j++)s+=upCost(k,j);return s};
+const sumCost=(k,n)=>{let s=0;for(let j=0,m=Math.min(n,upMax(k)-upn(k));j<m;j++)s+=upCost(k,j);return s};
 const FBK=k=>'onerror="this.onerror=null;this.removeAttribute(\'style\');this.className=\'fb\';this.src=\''+CH[k].av+'\'"';   // thiếu ảnh lớn -> dùng avatar
 const ptc=k=>{const c=CH[k];return '<img class="'+(c.z?'zm':'fb')+'" src="'+c.art+'"'+(c.z?' style="'+c.z+'"':'')+' alt="" '+FBK(k)+'>'};
 
@@ -1168,7 +1173,7 @@ function trTabPh(k){const p=mg(k),cap=phCap(k),mxp=p>=cap;
     q=(t,a,b)=>'<div class="'+(a>=b?'ok':'bad')+'"><span>'+t+'</span><b>'+Math.min(a,999999)+'/'+b+'</b></div>';
   h+='<div class="phq">'+q('Bản sao cùng tướng',sh,nS)+(nO?q('Tướng cùng loại',oh,nO):'')+q('Beli 🪙',SAVE.gold,g)+q('Linh hồn',hv,sl)+'</div>';
   return h+'<button class="bu'+(hsOk(k)?'':' no')+'" data-ph="1">'+phNext(p)+'<small>→ '+phName(p+1)+'</small></button>'}
-function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn(k),a=stt(k,u),b=stt(k,u+1),mx=u>=UPN||!own,c1=upCost(k),n10=Math.min(10,UPN-u),c10=sumCost(k,10),no=SAVE.gold<c1?' no':'',rcc=c.cost||1000;
+function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn(k),a=stt(k,u),b=stt(k,u+1),mx=u>=upMax(k)||!own,c1=upCost(k),n10=Math.max(1,Math.min(10,upMax(k)-u)),c10=sumCost(k,10),no=SAVE.gold<c1?' no':'',rcc=c.cost||1000;
   const row=(ic,nm,v0,v1)=>'<div class="sr">'+SI[ic]+'<div><small>'+nm+'</small><b>'+fmt(v0)+(mx?'':'<u>▲ '+fmt(v1)+'</u>')+'</b></div></div>',p0=pw(a),p1=pw(b);
   const tabs=[['info','','Thông tin'],['eq','','Trang bị'],['ph','','Nâng phẩm']];
   let body;
@@ -1178,11 +1183,11 @@ function trDetail(k,fx){trK=k;const c=CH[k],e=EL[c.el],own=OWN.includes(k),u=upn
   else body='<div class="pw">'+SI.pw+'<span>Lực chiến</span><b>'+fmt(p0)+(mx?'':'<u>▲ '+fmt(p1)+'</u>')+'</b></div>'
    +'<div class="sg">'+row('hp','Máu',a.hp,b.hp)+row('df','Thủ',a.df,b.df)+row('atk','Công',a.atk,b.atk)+row('sp','Tốc độ',a.sp,b.sp)+'</div>'
    +'<div class="dsk">'+c.sk.map(t=>{t=t.replace(/^[^\p{L}\p{N}]+/u,'');return '<div>'+skI(t)+'<span>'+t+'</span></div>'}).join('')+'</div>'
-   +'<div class="dbt">'+(!own?'<button class="bu'+(SAVE.gold<rcc?' no':'')+'" data-rc="1">Triệu hồi<small>'+SI.coin+fmt(rcc)+'</small></button>':mx?'<div class="mxl">Đã tu luyện tối đa</div>':'<button class="bu'+no+'" data-u="1">Nâng cấp<small>'+SI.coin+fmt(c1)+'</small></button><button class="bu b2'+no+'" data-u="'+n10+'">Nâng x'+n10+'<small>'+SI.coin+fmt(c10)+'</small></button>')+'</div>'
+   +'<div class="dbt">'+(!own?'<button class="bu'+(SAVE.gold<rcc?' no':'')+'" data-rc="1">Triệu hồi<small>'+SI.coin+fmt(rcc)+'</small></button>':mx?'<div class="mxl">Đạt Lv.'+lvCap(k)+' · nâng phẩm để mở thêm cấp</div>':'<button class="bu'+no+'" data-u="1">Nâng cấp<small>'+SI.coin+fmt(c1)+'</small></button><button class="bu b2'+no+'" data-u="'+n10+'">Nâng x'+n10+'<small>'+SI.coin+fmt(c10)+'</small></button>')+'</div>'
    +'<div class="dgd">Vàng hiện có: '+SI.coin+fmt(SAVE.gold)+'</div>';
   $('trd').innerHTML='<div class="dl"><button class="dn" data-d="-1">◀</button><div class="df'+(fx?' pl':'')+(own?'':' lkd')+'"><img src="'+c.art+'" alt="" '+FBK(k)+'><div class="dtag"><i class="rz2">'+c.rar+'</i><span>'+(own?phIcon(mg(k),0):'★'.repeat(c.star))+'</span></div></div><button class="dn" data-d="1">▶</button></div>'
   +'<div class="dr"><div class="dh"><button id="tdb"><img src="images/btn-back.png" alt=""></button><div><b>'+c.n+'</b><small><i>'+eli(c.el)+'</i>'+e.n+' · '+ROLEN[c.r]+'</small></div></div>'
-  +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tu luyện '+u+'/'+UPN+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(u/UPN*100)+'%"></i></div>'
+  +'<div class="dlv">Cấp <b>'+clv(k)+'</b><span>Tối đa Lv.'+lvCap(k)+'</span></div><div class="bar" style="height:7px;margin:0"><i style="background:#ffb43a;width:'+(clv(k)/lvCap(k)*100)+'%"></i></div>'
   +'<div class="dm"><div class="dtb">'+tabs.map(t=>'<button data-tb="'+t[0]+'" class="'+(trTab==t[0]?'on':'')+'">'+t[2]+'</button>').join('')+'</div><div class="dc">'+body+'</div></div></div>';
   $('trd').style.display='flex'}
 function trDraw(){const cv2=$('tdc');if(!cv2||!cv2.clientWidth)return;const w=cv2.clientWidth,h=cv2.clientHeight,D=Math.min(devicePixelRatio||1,2);
@@ -1212,8 +1217,8 @@ $('trd').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.rc){const cc=CH[trK].cost||1000;if(SAVE.gold<cc){toast('Không đủ vàng 🪙');return}SAVE.gold-=cc;const nid=newInst(trK);syncOwn();svv();curUp();toast('🎉 Đã triệu hồi '+CH[trK].sn+'!');trDetail(nid,1);return}
   if(t.dataset.ph){const k=trK;if(mg(k)>=phCap(k)){toast('Đã đạt phẩm tối đa');return}hsOpen(k);return}
   if(t.dataset.u){const n=+t.dataset.u;let d=0;
-   while(d<n&&upn(trK)<UPN&&SAVE.gold>=upCost(trK)){SAVE.gold-=upCost(trK);SAVE.up[trK]=upn(trK)+1;d++}
-   if(!d){toast(upn(trK)>=UPN?'Đã tu luyện tối đa':'Không đủ vàng 🪙');return}
+   while(d<n&&upn(trK)<upMax(trK)&&SAVE.gold>=upCost(trK)){SAVE.gold-=upCost(trK);SAVE.up[trK]=upn(trK)+1;d++}
+   if(!d){toast(upn(trK)>=upMax(trK)?'Đạt cấp tối đa của phẩm này, hãy nâng phẩm':'Không đủ vàng 🪙');return}
    svv();curUp();toast('Nâng cấp thành công! +'+d+' cấp');trDetail(trK,1)}});
 
 // ===== CHIÊU MỘ + GỘP TƯỚNG =====
@@ -1260,14 +1265,14 @@ $('maps').addEventListener('click',e=>{if(e.target.id=='maps')$('maps').style.di
 $('bb').addEventListener('click',()=>{renderBag();$('bag').style.display='flex';SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);svv();curUp()});
 /* ===== Hiến tế nâng phẩm: bản sao cùng tướng + tướng cùng loại + Beli + Linh hồn ===== */
 // chỉ tướng chính (đơn vị đang dùng) được lên phẩm; bản sao bị hiến tế, không tự lên sao
-const PHS=[1,1,2,2,3,3,4,4,5,6,7,8,10],   // bản sao cùng tướng cần cho phẩm p -> p+1
-      PHO=[0,1,1,2,2,3,3,4,4,5,5,6,6];    // tướng khác cùng hạng cần cho phẩm p -> p+1
+const PHS=[0,0,0,0,0,0,0,1,3,3,5,7,9],   // bản sao cùng tướng cần cho phẩm p -> p+1
+      PHO=[1,1,2,2,3,4,5,6,7,8,9,10,12];    // tướng khác cùng hạng cần cho phẩm p -> p+1
 const phGold=p=>3000*(p+1)*(p+1),
-      phTier=p=>p<4?1:p<8?2.5:6,          // sao vàng · sao tím · đỉnh cấp
+      phTier=p=>p<4?2:p<8?5:p<9?10:14+4*(p-9),          // sao vàng · sao tím · đỉnh cấp
       phSoul=(k,p)=>Math.round(soulOf(k)*(p+1)*phTier(p));
 const hsFree=o=>mg(o)<=base(o)&&!upn(o)&&!SAVE.fm.includes(o)&&!eqHas(o);   // chưa tu luyện, chưa nâng phẩm, không ở đội hình
 const hsSame=k=>OWN.filter(o=>o!=k&&ck(o)==ck(k)&&hsFree(o));
-const hsOther=k=>OWN.filter(o=>o!=k&&CH[o].el==CH[k].el&&hsFree(o));   // cùng loại (chính xác, nhanh nhẹn...), kể cả bản sao của chính nó
+const hsOther=k=>OWN.filter(o=>o!=k&&CH[o].el==CH[k].el&&hsFree(o)).sort((a,b)=>(ck(a)==ck(k))-(ck(b)==ck(k)));   // tướng khác loại với tướng đang nâng lên đầu, bản sao của nó xếp sau   // cùng loại (chính xác, nhanh nhẹn...), kể cả bản sao của chính nó
 const hsOk=k=>{const p=mg(k);return hsSame(k).length>=PHS[p]&&hsOther(k).length>=PHS[p]+PHO[p]};
 let HK='',HS=new Set(),HO=new Set();   // HS: bản sao cùng tướng · HO: tướng cùng loại
 const hsCnt=()=>[HS.size,HO.size];
@@ -1276,7 +1281,7 @@ function hsRender(){const k=HK,p=mg(k),nS=PHS[p],nO=PHO[p],g=phGold(p),sl=phSoul
   $('hst').textContent='Nâng phẩm · '+CH[k].sn+' '+phName(p)+' → '+phName(p+1);
   $('hsi').textContent='Chỉ '+CH[k].sn+' đang chọn được lên phẩm (các '+CH[k].sn+' khác giữ nguyên), tướng hiến tế sẽ mất (tướng cùng loại tính cả bản sao của chính nó). Tướng đang ở đội hình, đã tu luyện hoặc đã nâng phẩm không thể hiến tế.';
   const hd=(t,x,n)=>'<div style="width:100%;font-weight:800;font-size:12px;color:'+(x>=n?'#7dff9a':'#ffb0a0')+'">'+t+' '+x+'/'+n+'</div>';
-  $('hsg').innerHTML=hd(CH[k].sn+' khác (cùng tướng)',a,nS)+(S.map(x=>hsCard(x,0)).join('')||'<div style="opacity:.7;padding:6px">Chưa có '+CH[k].sn+' khác để hiến tế.</div>')
+  $('hsg').innerHTML=(nS?hd('Bản sao '+CH[k].sn,a,nS)+(S.map(x=>hsCard(x,0)).join('')||'<div style="opacity:.7;padding:6px">Chưa có '+CH[k].sn+' khác để hiến tế.</div>'):'<div style="width:100%;font-weight:800;font-size:12px;color:#7dff9a">Bản sao '+CH[k].sn+': bậc này không cần</div>')
     +(nO?hd('Tướng cùng loại '+(EL[CH[k].el]||{n:CH[k].el}).n,b,nO)+(O.map(x=>hsCard(x,1)).join('')||'<div style="opacity:.7;padding:6px">Không có tướng phù hợp.</div>'):'');
   $('hsf').textContent=a>=nS&&b>=nO?'Đủ nguyên liệu':'Thiếu nguyên liệu';
   $('hsc').innerHTML='<span class="'+(SAVE.gold<g?'no':'')+'">'+SI.coin+' '+fmt(g)+' Beli</span><span class="'+(hv<sl?'no':'')+'">'+ic('soul')+' '+fmt(sl)+' <small style="opacity:.7">(có '+fmt(hv)+')</small></span>';
@@ -1355,7 +1360,7 @@ function drawLobby(){ctx.setTransform(DPR,0,0,DPR,0,0);const T=performance.now()
   const all=sq,cnt=all.length;
   const step=Math.min(96,(vw*.62)/Math.max(1,cnt)),x0=vw*.5-step*(cnt-1)/2,ly=vh*.72;
   all.forEach((o,j)=>{const x=x0+j*step;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(x,ly+3,26,7,0,0,7);ctx.fill();drawChar(ctx,o.k,x,ly,o.res?72:84,T+j,o.res?.75:1)});
-  all.forEach((o,j)=>{const x=x0+j*step;nameTag(ctx,x,ly-(o.res?80:92),'Lv.'+clv(o.k),'#ffe9a8');nameTag(ctx,x,ly+17,CH[o.k].sn+(o.res?' (dự bị)':''),o.res?'#cfd6e6':'#fff')});
+  all.forEach((o,j)=>{const x=x0+j*step;nameTag(ctx,x,ly-(o.res?80:92)-(o.k&&ck(o.k)=='katakuri'?(o.res?30:36):0),'Lv.'+clv(o.k),'#ffe9a8');nameTag(ctx,x,ly+17,CH[o.k].sn+(o.res?' (dự bị)':''),o.res?'#cfd6e6':'#fff')});
   if(!sq.length)nameTag(ctx,vw*.5,vh*.86,'Chạm để xếp đội hình','#ffe9a8');
   ctx.setTransform(DPR,0,0,DPR,0,0);const vg=ctx.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,W*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   if((hf++%8)==0)hudUp()}
