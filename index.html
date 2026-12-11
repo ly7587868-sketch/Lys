@@ -966,6 +966,8 @@ function drawLW(c,row,i,G){const f=LWF[row][i%LWF[row].length];if(!(LWI.complete
 const RMC={cols:8,cw:288,ch:211,ax:144,ay:180,bake:.6,G:44,L:20,W:450};   // sheet law-room3.png: 44 frame lớn dần + 20 frame vòng lặp khói   // [x,y,w,h,ax,ay] — law-room2.png (nền trong suốt, nhìn xuyên được sàn + tướng)
 const LTF=[[0,0,178,64,89,48],[180,0,184,64,92,48],[366,0,173,84,86,68],[541,0,193,87,96,71],[736,0,178,104,89,88],[916,0,196,110,98,94],[1114,0,185,124,92,108],[0,126,189,135,94,119],[191,126,207,163,104,147],[400,126,212,165,106,149],[614,126,222,167,111,151],[838,126,231,166,116,150],[1071,126,216,167,108,151],[0,295,190,170,95,154]];
 const RMI=new Image();RMI.src=A+'law-room3.png';RMI.onerror=()=>setTimeout(()=>toast('Thiếu file law-room3.png'),500);
+const HLI=new Image();HLI.src=A+'law-heal.png';HLI.onerror=()=>setTimeout(()=>toast('Thiếu file law-heal.png'),500);
+const HLC={cols:4,cw:256,ch:320,ax:128,ay:284,N:16};   // sheet law-heal.png: 16 frame hiệu ứng hồi máu
 const LTI=new Image();LTI.src=A+'law-lotus.webp';LTI.onerror=()=>setTimeout(()=>toast('Thiếu file law-lotus.webp'),500);
 function drawRoom(f){if(f.a<=0||!(RMI.complete&&RMI.naturalWidth))return;const c=bx,{cols,cw,ch,ax,ay,bake,G,L}=RMC,k=f.s/bake;let i,j,fr;
   if(f.loop){const v=((f.lp%L)+L)%L;i=G+(v|0);fr=v-(v|0);j=G+(((v|0)+1)%L)}else{const v=Math.max(0,Math.min(G-1,f.fi));i=v|0;fr=v-i;j=Math.min(G-1,i+1)}
@@ -990,8 +992,8 @@ async function aLawRage(u,f){u.rage=0;say(u,'NỘ! ROOM','#7fe0ff');
   const mate=BU.filter(v=>v.side==u.side&&v!==u);
   const low=mate.filter(v=>!v.dead).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp).slice(0,3);
   const rev=mate.filter(v=>v.dead&&v.dt!==undefined&&bTurn-v.dt<=1);
-  low.forEach(v=>{const n=Math.round(v.mhp*.1);v.hp=Math.min(v.mhp,v.hp+n);say(v,'+'+n,'#6f6');ring(v.x,v.y-40,8,70,'#7fe0ff',.6)});
-  rev.forEach(v=>{v.dead=0;v.dt=undefined;v.alpha=1;v.hp=Math.round(v.mhp*.3);v.x=v.hx;v.y=v.hy;v.act=v.mv=null;v.react=0;say(v,'HỒI SINH!','#ffe27a');ring(v.x,v.y-40,10,110,'#ffe27a',.8);
+  low.forEach(v=>{const n=Math.round(v.mhp*.7);v.hp=Math.min(v.mhp,v.hp+n);say(v,'+'+n,'#6f6');BFX.push({k:'heal',u:v,s:.75,t:1.4,tm:1.4})});
+  rev.forEach(v=>{v.dead=0;v.dt=undefined;v.alpha=1;v.hp=v.mhp;v.x=v.hx;v.y=v.hy;v.act=v.mv=null;v.react=0;say(v,'HỒI SINH!','#ffe27a');ring(v.x,v.y-40,10,110,'#ffe27a',.8);
     BFX.push({k:'lotus',x:v.x,y:v.y+6,s:.7,t:2.4,tm:2.4})});   // hoa sen nở dưới chân người được hồi sinh
   // 2) Đứng im (không phóng thêm), chỉ các làn khói tiếp tục chuyển động: chạy vòng lặp khói 20 frame
   await tween(1800,p=>{u.act={row:'idle',i:6};o.loop=1;o.lp=p*2*L});
@@ -1120,6 +1122,10 @@ function bdrawBar(u){const c=bx;
 function bfx(f,ds){const c=bx;
   if(f.k=='room'||f.k=='lotus')return;   // vẽ ở lớp dưới (drawRoom / drawLotus) trước khi vẽ nhân vật
   if(f.k=='ring'){const p=1-f.t/f.tm;c.save();c.globalAlpha=Math.max(0,1-p);c.strokeStyle=f.c;c.lineWidth=4;const r=f.r+(f.m-f.r)*Math.min(1,p);c.beginPath();c.ellipse(f.x,f.y-10,r,r*.6,0,0,7);c.stroke();c.restore()}
+  else if(f.k=='heal'){if(!(HLI.complete&&HLI.naturalWidth))return;const p=Math.min(.999,1-f.t/f.tm),{cols,cw,ch,ax,ay,N}=HLC,v=p*(N-1),i=v|0,fr=v-i,k=f.s,x=f.u.x,y=f.u.y+6;
+    c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    const dr=(n,al)=>{c.globalAlpha=al;c.drawImage(HLI,(n%cols)*cw,((n/cols)|0)*ch,cw,ch,x-ax*k,y-ay*k,cw*k,ch*k)};
+    dr(i,1);if(fr>.01&&i<N-1)dr(i+1,fr);c.restore()}   // hồi máu: cột sáng + dấu cộng bay lên, nối mượt giữa các frame
   else if(f.k=='sfx'){const p=1-f.t/f.m;c.save();c.translate(f.x,f.y-34);c.scale(f.dir*(.5+.25*p),.5+.25*p);c.globalAlpha=Math.max(0,1-p);c.imageSmoothingEnabled=true;drawSP(c,SJS,SJF,'fx',0,1);c.restore()}
   else if(f.k=='bolt'){const p=1-f.t/f.m;c.save();c.globalAlpha=Math.max(0,1-p*1.2);c.strokeStyle='#eaf6ff';c.shadowColor='#6fb8ff';c.shadowBlur=14;c.lineWidth=5*(1-p)+1.5;c.lineJoin='round';c.beginPath();c.moveTo(f.x,f.y-270);for(let q=1;q<=6;q++)c.lineTo(f.x+(q<6?f.sd[q-1]*20:0),f.y-270+270*q/6);c.stroke();c.restore()}
   else if(f.k=='sh'){const p=1-f.t/f.m,s=.75+.35*p;c.save();c.translate(f.x,f.y);c.scale(s,s);c.globalAlpha=Math.max(0,1-p*p);drawSH(c,f.who||'zoro',f.row,f.i,f.G,1);c.restore()}
