@@ -913,12 +913,13 @@ async function aKT(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);await move
 // NỘ: MOCHI RAIN - lốc bột -> nhảy lên, tay phình khổng lồ -> mưa nắm đấm rơi xuống từng kẻ địch
 async function aKTRage(u,f){u.rage=0;const id=bId,al=f.filter(v=>!v.dead),t=pickFront(f),ok=()=>bOn&&id==bId,r0=al.map(v=>v.rage);
   say(u,'NỘ! MOCHI RAIN – MƯA ĐẤM','#d9a8ff');
-  for(let i=0;i<17;i++){u.act={row:'krg',i};
-   await sleep(i<8?115:i<16?95:260);if(!ok())return}
-  u.act=null;
+  u.act={row:'krg',i:0};await sleep(150);if(!ok())return;   // ngồi xuống lấy đà
+  for(let i=8;i<=16;i++){u.act={row:'krg',i};if(i==13)bCam=Math.max(bCam,.12);await sleep(i<16?100:180);if(!ok())return}   // nhảy lên -> hoá bột, tay phình khổng lồ
+  u.act={row:'krg',i:16};   // giữ trên không trong lúc mưa đấm liên hoàn
   const DUR=1.05;al.forEach((v,n)=>{const dl=n*.07;BFX.push({k:'krf',x:v.x,y:v.y+8,t:DUR+dl,m:DUR});
    [[.42,0],[.62,0],[.78,1]].forEach(([h,last],q)=>setTimeout(()=>{if(!ok())return;if(!v.dead){bHit(v,u.atk*(v===t?3.8:2.6)/3,last)}bCam=Math.max(bCam,last?.35:.15)},(h+dl)*1000/bsp))});
-  await sleep(1650);if(!ok())return;
+  await sleep(1150+70*al.length);if(!ok())return;
+  for(let i=7;i>=0;i--){u.act={row:'krg',i};await sleep(95);if(!ok())return}   // lốc bột tan ra -> đáp xuống lại
   al.forEach((v,i)=>{v.rage=Math.min(100,r0[i]+10)});u.act=null}
 async function act(u,f){bRageAct=u.rage>=100;
   if(MOB[u.k])return aMob(u,pickFront(f));
