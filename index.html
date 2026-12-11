@@ -963,9 +963,9 @@ const LWI=new Image();LWI.src=A+'law-sheet.png';LWI.onerror=()=>setTimeout(()=>t
 const LWG=.57;   // ảnh gốc quay sang TRÁI nên khi vẽ phải lật
 function drawLW(c,row,i,G){const f=LWF[row][i%LWF[row].length];if(!(LWI.complete&&LWI.naturalWidth))return;c.imageSmoothingQuality='high';c.drawImage(LWI,f.x,f.y,f.w,f.h,-f.ax*G,-f.ay*G,f.w*G,f.h*G)}
 // Hiệu ứng ROOM (vòng cầu) + hoa sen hồi sinh: law-room.webp, law-lotus.webp (đã tách nền, frame cắt sát)
-const RMF=[[0,0,192,56,96,48],[194,0,195,54,98,46],[391,0,198,65,99,57],[591,0,202,65,101,57],[795,0,214,84,107,76],[1011,0,236,97,118,89],[0,99,241,112,120,104],[243,99,244,125,122,117],[489,99,248,135,124,127],[739,99,254,145,127,137],[995,99,253,158,126,150],[0,259,262,168,131,160],[264,259,258,154,129,146],[524,259,255,161,128,153],[781,259,254,168,127,160],[1037,259,254,174,127,166],[0,435,253,180,126,172],[255,435,262,188,131,180],[519,435,258,173,129,165],[779,435,255,175,128,167],[1036,435,254,179,127,171],[0,625,254,183,127,175],[256,625,253,190,126,182],[511,625,262,190,131,182],[775,625,262,200,131,192],[0,827,508,235,254,227],[510,827,586,241,293,233]];   // [x,y,w,h,ax,ay]
+const RMF=[[0,0,446,168,196.5,110.9],[450,0,458,168,166.5,130.4],[912,0,448,168,228.0,131.5],[1364,0,444,168,227.5,135.6],[1812,0,452,168,188.5,137.0],[2268,0,458,168,239.5,143.6],[0,172,446,242,223.5,198.5],[450,172,458,242,234.5,194.8],[912,172,448,242,227.5,194.3],[1364,172,444,242,217.5,196.0],[1812,172,452,242,232.5,205.8],[2268,172,458,242,235.5,207.5],[0,418,446,278,228.5,227.5],[450,418,458,278,232.5,236.0],[912,418,448,278,227.5,229.3],[1364,418,444,278,225.5,239.6],[1812,418,452,278,220.5,238.8],[2268,418,458,278,230.5,238.5],[0,700,446,304,219.5,258.5],[450,700,458,304,238.5,260.5],[912,700,448,304,220.5,257.7],[1364,700,444,304,217.5,257.6],[1812,700,452,304,238.5,261.1],[2268,700,458,304,225.5,259.1],[0,1008,446,346,222.5,288.6],[450,1008,458,346,228.5,293.7],[912,1008,448,346,223.5,298.7],[1364,1008,444,346,221.5,299.5],[1812,1008,452,346,225.5,297.8],[2268,1008,458,346,228.5,297.0]];   // [x,y,w,h,ax,ay] — law-room2.png (nền trong suốt, nhìn xuyên được sàn + tướng)
 const LTF=[[0,0,178,64,89,48],[180,0,184,64,92,48],[366,0,173,84,86,68],[541,0,193,87,96,71],[736,0,178,104,89,88],[916,0,196,110,98,94],[1114,0,185,124,92,108],[0,126,189,135,94,119],[191,126,207,163,104,147],[400,126,212,165,106,149],[614,126,222,167,111,151],[838,126,231,166,116,150],[1071,126,216,167,108,151],[0,295,190,170,95,154]];
-const RMI=new Image();RMI.src=A+'law-room.webp';RMI.onerror=()=>setTimeout(()=>toast('Thiếu file law-room.webp'),500);
+const RMI=new Image();RMI.src=A+'law-room2.png';RMI.onerror=()=>setTimeout(()=>toast('Thiếu file law-room2.png'),500);
 const LTI=new Image();LTI.src=A+'law-lotus.webp';LTI.onerror=()=>setTimeout(()=>toast('Thiếu file law-lotus.webp'),500);
 function drawRoom(f){if(f.a<=0||!(RMI.complete&&RMI.naturalWidth))return;const c=bx,m=RMF[Math.max(0,Math.min(RMF.length-1,f.fi|0))],s=f.s*(f.fi>=RMF.length-1?1+.012*Math.sin(performance.now()/260):1);c.save();c.globalAlpha=f.a;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(RMI,m[0],m[1],m[2],m[3],f.x-m[4]*s,f.y-m[5]*s,m[2]*s,m[3]*s);c.restore()}
 function drawLotus(f){if(!(LTI.complete&&LTI.naturalWidth))return;const c=bx,p=Math.min(1,1-f.t/f.tm),m=LTF[Math.min(LTF.length-1,(Math.min(1,p/.72)*LTF.length)|0)],s=f.s;c.save();c.globalAlpha=p>.8?Math.max(0,(1-p)/.2):1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(LTI,m[0],m[1],m[2],m[3],f.x-m[4]*s,f.y-m[5]*s,m[2]*s,m[3]*s);c.restore()}
@@ -974,13 +974,13 @@ async function aLaw(u,t){u.rage=Math.min(100,u.rage+30);const dr=eF(u);u.face=dr
   await tween(780,p=>{u.act={row:'atk',i:Math.min(5,(p*6)|0),arc:p>.28&&p<.82?Math.min(5,((p-.28)/.54*6)|0):-1};if(!d&&p>.5){d=1;bHit(t,u.atk*1.4)}});u.act=null;await back(u)}
 // Nộ: ROOM (vòng cầu xanh bung ra từ dưới chân đội) -> hồi 10% máu cho 3 đồng đội ít máu nhất + hồi sinh đồng đội gục ở lượt này/lượt trước (hoa sen dưới chân) -> ROOM thu lại
 async function aLawRage(u,f){u.rage=0;say(u,'NỘ! ROOM','#7fe0ff');
-  const al=BU.filter(v=>v.side==u.side),S=1.05,W=RMF[RMF.length-1][2]*S,gx=al.reduce((s,v)=>s+v.hx,0)/al.length,gy=Math.max(...al.map(v=>v.hy))+20;
+  const al=BU.filter(v=>v.side==u.side),FW=RMF[RMF.length-1][2],sp=Math.max(...al.map(v=>v.hx))-Math.min(...al.map(v=>v.hx)),S=Math.max(.9,Math.min(1.6,(sp+240)/FW)),W=FW*S,gx=al.reduce((s,v)=>s+v.hx,0)/al.length,gy=Math.max(...al.map(v=>v.hy))+20;
   const o={k:'room',x:Math.max(W/2,Math.min(bW-W/2,gx)),y:gy,fi:0,s:S,a:0,t:99,m:99};BFX.push(o);
   // vung kiếm -> giơ tay tạo vòng nhỏ -> ROOM bung ra
   await tween(650,p=>{u.act={row:'atk',i:Math.min(3,(p*4)|0),arc:p>.45?Math.min(5,((p-.45)/.55*6)|0):-1}});
-  await tween(600,p=>{u.act={row:'idle',i:4+Math.min(2,(p*3)|0),orb:p}});
+  await tween(600,p=>{u.act={row:'idle',i:4+Math.min(2,(p*3)|0)}});
   o.a=1;
-  await tween(1500,p=>{u.act={row:'idle',i:6,orb:1};o.fi=Math.min(RMF.length-1,(p*RMF.length)|0)});
+  await tween(1500,p=>{u.act={row:'idle',i:6};o.fi=Math.min(RMF.length-1,(p*RMF.length)|0)});
   const mate=BU.filter(v=>v.side==u.side&&v!==u);
   const low=mate.filter(v=>!v.dead).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp).slice(0,3);
   const rev=mate.filter(v=>v.dead&&v.dt!==undefined&&bTurn-v.dt<=1);
@@ -1058,7 +1058,7 @@ function bdrawU(u){const c=bx,T=performance.now();c.save();c.translate(u.x+(u.sh
   if(MOB[u.k])drawMob(c,u,T);
   else if(u.k=='law'){const a=u.act;c.save();c.scale(-u.face,1);if(a)drawLW(c,a.row,a.i,LWG);else if(u.mv)drawLW(c,'run',(u.mp|0)%7,LWG);else{c.scale(1,1+.015*Math.sin(T/300+u.t0*7));drawLW(c,'idle',0,LWG)}c.restore();
     if(a&&a.arc>=0){c.save();c.translate(u.face*22,-52);c.scale(u.face,.85);drawLW(c,'arc',a.arc,.62);c.restore()}
-    if(a&&a.orb){c.save();c.translate(u.face*24,-62);c.strokeStyle='#8ff0ff';c.shadowColor='#39c8ff';c.shadowBlur=14;c.lineWidth=3;for(let q=0;q<2;q++){c.beginPath();c.ellipse(0,0,6+14*a.orb,(2+5*a.orb)*(q?1.8:1),T/160*(q?-1:1),0,7);c.stroke()}c.restore()}}
+}
   else if(u.k=='katakuri'){const aT=T/1000+u.t0,G=shG('katakuri');let row='idle',i=0,sx=1,sy=1,ox=0,oy=0;
    if(u.act){row=u.act.row;i=u.act.i||0}else if(u.mv){row='run';i=((u.mp*1.2)|0)%7}
    else{const b=Math.sin(T/300+u.t0*7);sy=1+.022*b;sx=1-.012*b;if(u.react>0)ox=-7}
