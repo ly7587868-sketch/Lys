@@ -51,6 +51,20 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .bi{background:#fff1;border:2px solid;border-radius:10px;text-align:center;padding:6px 2px;font-size:10px;position:relative}
 .bi span{display:block;font-size:26px;height:46px}.bi span img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto;pointer-events:none;filter:drop-shadow(0 2px 2px #0008)}.bi b{position:absolute;right:4px;top:2px;font-size:11px}
 .bsh span{position:relative}.bsh span img{border-radius:8px;object-fit:cover}.bsh span i{position:absolute;right:6px;bottom:-2px;font-size:14px;font-style:normal}.bsh b{font-size:10px}.bsh u{display:block;margin-top:2px;text-decoration:none;font-weight:800;color:#2b1600;background:linear-gradient(#ffe27a,#ffb02e);border-radius:6px;padding:1px 0}.bsh.ok{box-shadow:0 0 8px #ffd35a}
+#frb{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(160px + env(safe-area-inset-top,0px));pointer-events:auto;padding:6px 12px;border-radius:16px;border:2px solid #f2b83a;background:#24150ad9;color:#ffe9a8;font:800 12px system-ui,sans-serif}
+#frn{display:none;margin-left:6px;background:#e33;color:#fff;border-radius:9px;min-width:16px;padding:0 4px;font-style:normal;font-size:11px;line-height:16px;text-align:center}
+#frp{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:41}
+#frp *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
+#frp .pn{width:min(460px,94vw)}
+.fs{margin:2px 0 8px;font-size:12px;opacity:.9}
+.ft{display:flex;gap:6px;margin-bottom:8px}.ft button{flex:1;padding:7px 4px;border-radius:8px;border:1px solid #fff4;background:#fff1;color:#fff;font-weight:700;font-size:12px}.ft button.on{background:#ffd35a;color:#2a1a00;border-color:#ffd35a}
+.fq{display:flex;gap:6px;margin-bottom:6px}.fq input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid #fff4;background:#0006;color:#fff;font-size:14px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #fff2}
+.fr .fi{display:flex;flex-direction:column;min-width:0}.fr .fi small{opacity:.75;font-size:11px}
+.fd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px}.fd.on{background:#4ade80}
+.fb{padding:6px 10px;margin-left:4px;border:0;border-radius:8px;background:#fff2;color:#fff;font-weight:800;font-size:12px}.fb.go{background:#ffd35a;color:#2a1a00}
+.fb:disabled{opacity:.5}
+.fmg{min-height:16px;font-size:12px;color:#ffd98a;margin:6px 0}
 #maps,#prof,#bag,#res{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30}
 #maps *,#prof *,#bag *,#res *,#tr *,#zr *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
 .pn{background:#0d1b2ef2;border:2px solid #fff6;border-radius:14px;padding:12px 14px;width:min(420px,92vw);max-height:92vh;overflow:auto;font-size:13px}
@@ -319,6 +333,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="cur"><span>🪙 <b id="cg">0</b></span><span>💎 <b id="cd">0</b></span></div>
 <div id="ev"><button class="ib" data-s="Quà đăng nhập"><img src="images/qua.png" alt=""></button><button class="ib" data-s="Hộp thư"><img src="images/hop-thu.png" alt=""></button><button class="ib" id="rcb" data-s="Chiêu mộ"><img src="images/chieu-mo.png" alt=""></button><button class="ib" data-s="Sự kiện"><img src="images/su-kien.png" alt=""></button><button class="ib" data-s="Vòng quay"><img src="images/vong-quay.png" alt=""></button><button class="ib" data-s="Xếp hạng"><img src="images/xep-hang.png" alt=""></button></div>
 <div id="qs"><b>Nhiệm vụ</b><br><span id="qt"></span></div>
+<button id="frb">👥 Kết bạn<em id="frn"></em></button>
 <div id="bar"><button class="ib" id="bb"><img src="images/tui-do.png" alt=""><em id="bn"></em></button><button class="ib" id="dt"><img src="images/dao-tao.png" alt=""></button><button class="ib" data-s="Linh thú"><img src="images/linh-thu.png" alt=""></button><button class="ib" data-s="Thợ rèn"><img src="images/tho-ren.png" alt=""></button><button class="ib" data-s="Cửa hàng"><img src="images/cua-hang.png" alt=""></button><button class="ib" id="xtb0" aria-label="Xoá tướng"><img src="images/xoa-tuong.png" alt=""></button></div>
 <button id="chr">Đội hình</button><button id="pick"><img src="images/vuot-ai.png" alt="Vượt ải"></button></div>
 <div id="maps"><div class="pn"><h3>Vượt ải · Chọn màn <button id="mx">✕</button></h3><div id="ml"></div></div></div>
@@ -359,7 +374,8 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <button id="ago">Đăng nhập</button><div id="am"></div><small>Mỗi tên được đổi miễn phí 1 lần, những lần sau tốn 150 💎. Tên không được trùng nhau.</small></div></div>
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại</div>
 <script>
-const A="";   // tiền tố đường dẫn ảnh (để trống = cùng thư mục với index.html)
+const A="";
+const API="";   // địa chỉ server tài khoản, vd "https://lys-accounts.onrender.com" (để trống = chỉ chạy trên máy, chưa có kết bạn)   // tiền tố đường dẫn ảnh (để trống = cùng thư mục với index.html)
 const GFACE=-1; // hướng gốc của sprite quái trong ảnh: 1 = quay sang PHẢI, -1 = quay sang TRÁI (ảnh chụp cho thấy sprite gốc quay TRÁI; nếu quái vẫn ngược hướng thì đổi số này)
 const $=id=>document.getElementById(id);
 const cv=$('g');let ctx=cv.getContext('2d');   // ctx là let: các hàm vẽ dùng chung được tráo sang canvas trận đánh
@@ -481,11 +497,22 @@ const hpw=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const accs=()=>{try{return JSON.parse(lsg(AK)||'[]')}catch(e){return[]}};
 const saveAccs=a=>lss(AK,JSON.stringify(a));
+// ===== KẾT NỐI SERVER =====
+const TK='ks_tok',tok=()=>lsg(TK)||'';var CD=0,CR=0;
+async function net(path,body,method){
+ if(!API)return{ok:false,error:'Chưa kết nối server.'};
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+ try{const h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();
+  const r=await fetch(API.replace(/\/$/,'')+path,{method:method||(body?'POST':'GET'),headers:h,body:body?JSON.stringify(body):undefined,signal:ctl.signal});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status==401&&tok()){try{localStorage.removeItem(TK)}catch(e){}}
+  return Object.assign({},j,{ok:r.ok})
+ }catch(e){return{ok:false,error:'Không kết nối được server (có thể đang khởi động, thử lại sau ~30 giây).'}}finally{clearTimeout(tm)}}
 let ACC=accs().find(a=>a.id===lsg(CK))||null;
 const UID=ACC?ACC.id:'';
 const isAdmin=()=>!!ACC&&nkey(ACC.name)==='lys';
 const SAVE={gold:0,gems:0,bag:{},q:0,kills:0};try{Object.assign(SAVE,JSON.parse(lsg('sv:'+UID)||'{}'))}catch(e){}SAVE.eq=SAVE.eq||{};SAVE.eqi=SAVE.eqi||{};
-const svv=()=>{if(UID)lss('sv:'+UID,JSON.stringify(SAVE))};
+const svv=()=>{if(UID){SAVE.ts=Date.now();lss('sv:'+UID,JSON.stringify(SAVE));CD=1}};
 const PR={name:'LongOi',renamed:0};try{Object.assign(PR,JSON.parse(lsg('prof:'+UID)||'{}'))}catch(e){}if(ACC)PR.name=ACC.name;
 const P={name:String(PR.name||'LongOi').slice(0,14),lv:Math.max(1,SAVE.lv|0||1),xp:SAVE.xp||0};
 const need=()=>30+P.lv*30;
@@ -1086,7 +1113,7 @@ async function fightWave(ok){const foe=()=>BU.some(v=>v.side&&!v.dead),ally=()=>
    bCur=u;await sleep(220);if(!ok())return;await act(u,f);bCur=null;
    if(!ally())return'lose';if(!foe()){if(!bPend.length)return'win';break}}
   if(!ally())return'lose';if(!foe()&&!bPend.length)return'win'}}
-async function battleMain(id){if(BM)return bossMain(id);const w=MAP.r,ok=()=>bOn&&id==bId;await sleep(500);
+async function battleMain(id){if(DUEL)return duelMain(id);if(BM)return bossMain(id);const w=MAP.r,ok=()=>bOn&&id==bId;await sleep(500);
   bWave=w+1;spawnWave(w);BFT.push({x:bW/2,y:125,s:'VÒNG '+bWave+'/16',c:'#ffd35a',t:1.6});
   await Promise.all(BU.filter(u=>u.side).map(u=>moveTo(u,u.hx,u.hy)));
   const r=await fightWave(ok);if(ok())finish(r=='win')}
@@ -1095,7 +1122,7 @@ function finish(win){bEnd=win?'CHIẾN THẮNG!':'THẤT BẠI...';const id=bId;
   setTimeout(()=>{if(bOn&&id==bId){bClose();showRes(win)}},2300/bsp)}
 function bSize(){const D=Math.min(devicePixelRatio||1,2);bc.width=innerWidth*D;bc.height=innerHeight*D;bS=innerHeight/400;bW=innerWidth/bS;
   BU.forEach(u=>{const q=slotPos(u.side,u.slot);u.hx=q.x;u.hy=q.y;if(!u.mv&&!u.act){u.x=q.x;u.y=q.y}})}
-function bClose(){bOn=0;bc.style.display='none';$('bclose').style.display='none';$('bspd').style.display='none'}
+function bClose(){bOn=0;DUEL=null;bc.style.display='none';$('bclose').style.display='none';$('bspd').style.display='none'}
 function bOpen(){bId++;bOn=1;bPend=[];bEnd='';bTurn=0;bWave=0;BFT=[];BFX=[];bCur=null;bsp=[1,2,3].includes(SAVE.bsp)?SAVE.bsp:1;$('bspd').textContent='x'+bsp;
   bc.style.display='block';$('bclose').style.display='block';$('bspd').style.display='block';BU=[];bSize();
   SAVE.fm.forEach((k,i)=>{if(k)BU.push(mkU(k,0,i,clv(k)))});bSize();bLast=performance.now();requestAnimationFrame(bloop);battleMain(bId)}
@@ -1490,17 +1517,18 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
   function close(){pf.style.display='none';inp.blur()}
   $('hud').addEventListener('click',open);$('px').addEventListener('click',close);pf.addEventListener('click',e=>{if(e.target===pf)close()});
   inp.addEventListener('input',()=>{if(armed){refresh();ms.textContent=''}});
-  bt.addEventListener('click',()=>{const v=inp.value.trim().replace(/\s+/g,' ').slice(0,14),k=nkey(v);
+  bt.addEventListener('click',async()=>{const v=inp.value.trim().replace(/\s+/g,' ').slice(0,14),k=nkey(v);
    if(v.length<3){ms.textContent='Tên phải từ 3 ký tự.';return}
    if(v===P.name){ms.textContent='Tên mới trùng tên hiện tại.';return}
    if(!isAdmin()&&(k.includes('admin')||k==='lys')){ms.textContent='Tên này không được dùng.';return}
    if(accs().some(a=>a.id!==UID&&nkey(a.name)===k)){ms.textContent='Tên đã có người dùng, hãy chọn tên khác.';return}
    const c=cost();if(c&&SAVE.gems<c){ms.textContent='Không đủ kim cương: cần '+c+' 💎.';return}
    if(!armed){armed=1;bt.textContent='Xác nhận đổi thành “'+v+'”'+(c?' (−'+c+' 💎)':' (miễn phí)')+'?';ms.textContent='Bấm lần nữa để xác nhận.';return}
+   if(API&&tok()){const rr=await net('/rename',{name:v});if(!rr.ok){ms.textContent=rr.error||'Không đổi được tên trên server.';armed=0;refresh();return}}
    if(c){SAVE.gems-=c;svv()}
    const L=accs(),a=L.find(x=>x.id===UID);if(a){a.name=v;saveAccs(L)}ACC.name=v;
    P.name=v;PR.name=v;PR.renamed=(PR.renamed|0)+1;lss('prof:'+UID,JSON.stringify(PR));curUp();hudUp();refresh();ms.textContent='Đã đổi tên thành công!'});
-  $('plo').addEventListener('click',()=>{try{localStorage.removeItem(CK)}catch(e){}location.reload()});
+  $('plo').addEventListener('click',async()=>{try{await cloudPush()}catch(e){}try{localStorage.removeItem(CK);localStorage.removeItem(TK)}catch(e){}location.reload()});
   // --- Admin: lấy bất cứ thứ gì ---
   function admBuild(){const sel=$('adt');if(sel.dataset.b)return;sel.dataset.b=1;
    let h='<option value="gold">🪙 Vàng</option><option value="gems">💎 Kim cương</option><option value="vx">👑 VIP EXP</option><option value="xp">✨ EXP</option>';
@@ -1521,6 +1549,7 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    $('ap2').style.display=mode=='up'?'block':'none';$('ago').textContent=mode=='up'?'Tạo tài khoản':'Đăng nhập';$('ap').autocomplete=mode=='up'?'new-password':'current-password';msg('')}));
   function go(){const nm=$('an').value.trim().replace(/\s+/g,' '),pw=$('ap').value,k=nkey(nm);
    if(nm.length<3||nm.length>14)return msg('Tên phải từ 3 đến 14 ký tự.');
+   if(API)return srvGo(nm,pw,k);
    if(mode=='in'){const a=accs().find(x=>nkey(x.name)===k);if(!a||a.ph!==hpw(a.id+'|'+pw))return msg('Sai tên hoặc mật khẩu.');lss(CK,a.id);location.reload();return}
    if(pw.length<4)return msg('Mật khẩu phải từ 4 ký tự.');if(pw!==$('ap2').value)return msg('Mật khẩu nhập lại chưa khớp.');
    if(k.includes('admin'))return msg('Tên này không được dùng.');
@@ -1529,7 +1558,94 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    L.push({id,name:nm,ph:hpw(id+'|'+pw)});saveAccs(L);
    if(L.length==1){const o=lsg('sv');if(o)lss('sv:'+id,o);const p=lsg('prof');if(p){try{const q=JSON.parse(p);q.name=nm;lss('prof:'+id,JSON.stringify(q))}catch(e){}}}   // tài khoản đầu tiên nhận lại tiến trình cũ
    lss(CK,id);if(lsg(CK)!==id)return msg('Trình duyệt không cho lưu dữ liệu, hãy tắt chế độ ẩn danh.');location.reload()}
+  async function srvGo(nm,pw,k){
+   if(mode=='up'){if(pw.length<4)return msg('Mật khẩu phải từ 4 ký tự.');if(pw!==$('ap2').value)return msg('Mật khẩu nhập lại chưa khớp.');if(k.includes('admin'))return msg('Tên này không được dùng.')}
+   msg('Đang kết nối server...');const bt=$('ago');bt.disabled=true;
+   const r=await net(mode=='in'?'/login':'/register',{name:nm,pw});bt.disabled=false;
+   if(!r.ok||!r.token)return msg(r.error||'Không kết nối được server.');
+   const L=accs();let a=L.find(x=>nkey(x.name)===nkey(r.name));
+   if(!a){a={id:'s_'+nkey(r.name),name:r.name,ph:''};L.push(a);
+    if(L.length==1){const o=lsg('sv');if(o)lss('sv:'+a.id,o);const p=lsg('prof');if(p){try{const q=JSON.parse(p);q.name=r.name;lss('prof:'+a.id,JSON.stringify(q))}catch(e){}}}}
+   else a.name=r.name;
+   saveAccs(L);lss(TK,r.token);
+   const lr=await net('/load');   // lấy tiến trình đã lưu trên server (nếu mới hơn bản trên máy này)
+   if(lr.ok&&lr.save&&typeof lr.save=='object'){let loc=null;try{loc=JSON.parse(lsg('sv:'+a.id)||'null')}catch(e){}
+    if(!loc||(lr.save.ts||0)>(loc.ts||0)){lss('sv:'+a.id,JSON.stringify(lr.save));if(lr.profile)lss('prof:'+a.id,JSON.stringify(lr.profile))}}
+   lss(CK,a.id);if(lsg(CK)!==a.id)return msg('Trình duyệt không cho lưu dữ liệu, hãy tắt chế độ ẩn danh.');location.reload()}
   $('ago').addEventListener('click',go);['an','ap','ap2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key=='Enter')go()}))})();
+
+// ===== KẾT BẠN + SOLO ONLINE =====
+var DUEL=null;
+const frTeam=()=>{const o=[];SAVE.fm.forEach((k,i)=>{if(!k)return;const t=ust(k);o.push({k:ck(k),slot:i,lv:clv(k),hp:Math.round(t.hp),atk:Math.round(t.atk),df:Math.round(t.df),sp:Math.round(t.sp)})});return o};
+async function frPing(){if(!API||!tok()||!UID)return;const r=await net('/ping',{lv:P.lv,power:power(),team:frTeam()});const n=$('frn');if(r.ok&&n){const k=r.inc|0;n.textContent=k||'';n.style.display=k?'inline-block':'none'}}
+async function cloudPush(){if(!API||!tok()||!CR||!CD)return;CD=0;const r=await net('/save',{save:SAVE,profile:PR});if(!r.ok)CD=1}
+async function cloudStart(){const t0=SAVE.ts||0;const r=await net('/load');
+ if(r.ok&&r.save&&typeof r.save=='object'&&(r.save.ts||0)>t0){lss('sv:'+UID,JSON.stringify(r.save));if(r.profile)lss('prof:'+UID,JSON.stringify(r.profile));location.reload();return}
+ CR=1;CD=1}
+if(ACC&&API&&tok()){cloudStart();setTimeout(frPing,2500);setInterval(frPing,30000);setInterval(cloudPush,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()})}
+function frStart(r){
+ if(!SAVE.fm.some(Boolean)){toast('Hãy xếp ít nhất 1 nhân vật vào đội hình');openFm();return}
+ const n=v=>Math.max(1,Math.min(1e9,Math.round(+v||1))),used={},team=[];
+ (r.team||[]).slice(0,6).forEach(s=>{if(!s||!CH[s.k])return;const sl=s.slot|0;if(sl<0||sl>5||used[sl])return;used[sl]=1;team.push({k:s.k,slot:sl,lv:Math.max(1,s.lv|0),hp:n(s.hp),atk:n(s.atk),df:n(s.df),sp:n(s.sp)})});
+ if(!team.length){toast('Đội hình của bạn này chưa dùng được');return}
+ DUEL={name:r.name,team};BM=0;RUN={gold:0,gems:0,xp:0,vx:0,it:{},kills:0};$('maps').style.display='none';closeFm();bOpen()}
+async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
+ D.team.forEach(s=>{const u=mkU(s.k,1,s.slot,s.lv);u.hp=u.mhp=s.hp;u.atk=s.atk;u.df=s.df;u.sp=s.sp;u.x=bW+170+Math.random()*90;BU.push(u)});
+ BFT.push({x:bW/2,y:125,s:'SOLO · '+D.name,c:'#ffd35a',t:1.8});
+ await Promise.all(BU.filter(u=>u.side).map(u=>moveTo(u,u.hx,u.hy)));await sleep(500);if(!ok())return;
+ let res='';
+ for(bTurn=1;bTurn<=25&&ok()&&!res;bTurn++){
+  const q=BU.filter(u=>!u.dead).map(u=>[u,(u.sp||10)*(.5+Math.random())]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  for(const u of q){if(!ok())return;if(u.dead)continue;const f=BU.filter(v=>v.side!=u.side&&!v.dead);if(!f.length)break;
+   bCur=u;await sleep(220);if(!ok())return;await act(u,f);bCur=null;
+   if(!BU.some(v=>!v.side&&!v.dead)){res='lose';break}
+   if(!BU.some(v=>v.side&&!v.dead)){res='win';break}}}
+ if(!ok())return;
+ if(!res){const pc=sd=>BU.filter(v=>v.side==sd).reduce((a,v)=>a+(v.dead?0:v.hp/v.mhp),0);res=pc(0)>=pc(1)?'win':'lose'}   // hết 25 lượt: bên còn nhiều máu hơn thắng
+ const win=res=='win',nm=D.name;bEnd=win?'CHIẾN THẮNG!':'THẤT BẠI...';
+ setTimeout(()=>{if(bOn&&id==bId){bClose();window.frResult&&window.frResult(nm,win)}},2300/bsp)}
+(function(){const b=$('frb');if(!b)return;
+ const ov=document.createElement('div');ov.id='frp';ov.innerHTML='<div class="pn" id="frc"></div>';document.body.insertBefore(ov,$('toast'));
+ const c=$('frc');let tab='pl',PL=null,FR=null,msg='',q='';
+ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const f2=n=>Math.round(n||0).toLocaleString('vi-VN');
+ const head='<h3>👥 Kết bạn <button data-x>✕</button></h3>';
+ const B=(a,n,t,cl)=>'<button class="fb '+(cl||'')+'" data-a="'+a+'" data-n="'+esc(n)+'">'+t+'</button>';
+ const row=(p,bt)=>'<div class="fr"><div class="fi"><b><i class="fd'+(p.online?' on':'')+'"></i>'+esc(p.name)+'</b><small>Lv '+(p.lv|0)+' · ⚔ '+f2(p.power)+'</small></div><div>'+bt+'</div></div>';
+ function render(){
+  if(!API||!tok()){c.innerHTML=head+'<p>'+(!API?'Chưa kết nối server nên chưa dùng được kết bạn.':'Tài khoản này đang lưu trên máy. Hãy đăng xuất rồi đăng nhập lại bằng server để kết bạn.')+'</p>'+(API?'<button class="fb go" data-a="out">Đăng xuất</button>':'');return}
+  const inc=FR?FR.incoming:[],fl=FR?FR.friends:[];
+  let h=head+'<div class="fs">'+(PL?'Trong server: <b>'+PL.total+'</b> người · Đang online: <b>'+PL.online+'</b>':'Đang tải...')+'</div>';
+  h+='<div class="ft"><button data-t="pl" class="'+(tab=='pl'?'on':'')+'">Người chơi</button><button data-t="fr" class="'+(tab=='fr'?'on':'')+'">Bạn bè ('+fl.length+')</button><button data-t="rq" class="'+(tab=='rq'?'on':'')+'">Lời mời'+(inc.length?' ('+inc.length+')':'')+'</button></div>';
+  if(tab=='pl'){h+='<div class="fq"><input id="frq" placeholder="Tìm theo tên" value="'+esc(q)+'" maxlength="14"><button class="fb go" data-a="find">Tìm</button></div>';
+   (PL?PL.list:[]).forEach(p=>{h+=row(p,p.rel=='friend'?'<small>Bạn bè</small>':p.rel=='sent'?'<small>Đã gửi</small>':p.rel=='received'?B('acc',p.name,'Đồng ý','go'):B('add',p.name,'Kết bạn','go'))});
+   if(PL&&!PL.list.length)h+='<p>Không có ai.</p>'}
+  else if(tab=='fr'){fl.forEach(p=>{h+=row(p,B('solo',p.name,'⚔ Solo','go')+B('del',p.name,'Xóa'))});if(!fl.length)h+='<p>Chưa có bạn bè. Qua tab Người chơi để kết bạn.</p>'}
+  else{inc.forEach(p=>{h+=row(p,B('acc',p.name,'Đồng ý','go')+B('no',p.name,'Từ chối'))});if(!inc.length)h+='<p>Không có lời mời nào.</p>'}
+  h+='<div class="fmg">'+esc(msg)+'</div><button class="fb" data-a="rf">Làm mới</button>';
+  c.innerHTML=h}
+ async function load(){const [a,f]=await Promise.all([net('/players'+(q?'?q='+encodeURIComponent(q):'')),net('/friends')]);
+  msg='';if(a.ok)PL=a;else msg=a.error||'';if(f.ok)FR=f;else msg=f.error||msg;
+  const n=$('frn'),k=FR?FR.incoming.length:0;n.textContent=k||'';n.style.display=k?'inline-block':'none';render()}
+ const open=()=>{ov.style.display='flex';msg='';render();if(API&&tok())load()},close=()=>{ov.style.display='none'};
+ b.addEventListener('click',open);
+ ov.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='frq'){q=e.target.value.trim();load()}});
+ ov.addEventListener('click',async e=>{if(e.target===ov)return close();
+  const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-x'))return close();
+  if(t.dataset.t){tab=t.dataset.t;render();return}
+  const a=t.dataset.a,n=t.dataset.n;if(!a)return;
+  if(a=='out'){$('plo').click();return}
+  if(a=='rf'){await load();return}
+  if(a=='find'){q=(($('frq')||{}).value||'').trim();await load();return}
+  t.disabled=true;
+  if(a=='solo'){toast('Đang tải đội hình...');const r=await net('/team?name='+encodeURIComponent(n));t.disabled=false;
+   if(!r.ok){msg=r.error||'Không tải được đội hình.';render();return}close();frStart(r);return}
+  const M={add:['/friend/request','Đã gửi lời mời cho '+n],acc:['/friend/accept','Đã kết bạn với '+n],no:['/friend/decline','Đã từ chối lời mời.'],del:['/friend/remove','Đã xóa khỏi danh sách.']}[a];
+  if(!M){t.disabled=false;return}
+  const r=await net(M[0],{name:n});await load();msg=r.ok?M[1]:(r.error||'Có lỗi xảy ra.');render()});
+ window.frResult=(nm,win)=>{c.innerHTML=head+'<div style="text-align:center"><div style="font-size:34px;font-weight:900;color:'+(win?'#ffd35a':'#ff7a7a')+'">'+(win?'CHIẾN THẮNG!':'THẤT BẠI...')+'</div><p>Solo với <b>'+esc(nm)+'</b></p><button class="fb go" data-a="solo" data-n="'+esc(nm)+'">⚔ Đấu lại</button><button class="fb" data-x>Đóng</button></div>';ov.style.display='flex'};
+})();
 
 // ===== Sự kiện: Boss Imu + Cửa hàng =====
 let BM=0,BOSSU=null;const IMF={"idle":[[0,0,198,242,99,234],[200,0,198,242,99,234],[400,0,198,242,99,234]],"atk":[[600,0,195,200,107,192],[797,0,199,200,117,192],[998,0,286,200,137,192],[1286,0,230,200,99,192],[0,244,282,200,114,192],[284,244,320,200,118,192]],"orb":[[606,244,116,182,58,174],[724,244,155,182,77,174],[881,244,182,182,91,174]],"wave":[[1065,244,190,190,95,95],[1257,244,190,190,95,95],[0,446,190,190,95,95],[192,446,190,190,95,95]],"spk":[[384,446,128,134,64,126],[514,446,137,134,68,126],[653,446,177,134,88,126]]};const IMI=new Image();IMI.onerror=()=>toast('Thiếu file imu-sheet.webp, hãy tải lên cùng thư mục');IMI.src=A+'imu-sheet.webp?v=3';
