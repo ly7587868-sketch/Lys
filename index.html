@@ -510,7 +510,7 @@ async function net(path,body,method){
  }catch(e){return{ok:false,error:'Không kết nối được server (có thể đang khởi động, thử lại sau ~30 giây).'}}finally{clearTimeout(tm)}}
 let ACC=accs().find(a=>a.id===lsg(CK))||null;
 const UID=ACC?ACC.id:'';
-const isAdmin=()=>!!ACC&&nkey(ACC.name)==='lys';
+const isAdmin=()=>!!ACC&&(!!ACC.adm||((!API||!tok())&&nkey(ACC.name)==='lys'));   // có server: admin theo tài khoản (đổi tên không mất)
 const SAVE={gold:0,gems:0,bag:{},q:0,kills:0};try{Object.assign(SAVE,JSON.parse(lsg('sv:'+UID)||'{}'))}catch(e){}SAVE.eq=SAVE.eq||{};SAVE.eqi=SAVE.eqi||{};
 const svv=()=>{if(UID){SAVE.ts=Date.now();lss('sv:'+UID,JSON.stringify(SAVE));CD=1}};
 const PR={name:'LongOi',renamed:0};try{Object.assign(PR,JSON.parse(lsg('prof:'+UID)||'{}'))}catch(e){}if(ACC)PR.name=ACC.name;
@@ -1567,7 +1567,7 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    if(!a){a={id:'s_'+nkey(r.name),name:r.name,ph:''};L.push(a);
     if(L.length==1){const o=lsg('sv');if(o)lss('sv:'+a.id,o);const p=lsg('prof');if(p){try{const q=JSON.parse(p);q.name=r.name;lss('prof:'+a.id,JSON.stringify(q))}catch(e){}}}}
    else a.name=r.name;
-   saveAccs(L);lss(TK,r.token);
+   a.adm=!!r.adm;saveAccs(L);lss(TK,r.token);
    const lr=await net('/load');   // lấy tiến trình đã lưu trên server (nếu mới hơn bản trên máy này)
    if(lr.ok&&lr.save&&typeof lr.save=='object'){let loc=null;try{loc=JSON.parse(lsg('sv:'+a.id)||'null')}catch(e){}
     if(!loc||(lr.save.ts||0)>(loc.ts||0)){lss('sv:'+a.id,JSON.stringify(lr.save));if(lr.profile)lss('prof:'+a.id,JSON.stringify(lr.profile))}}
@@ -1577,9 +1577,10 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
 // ===== KẾT BẠN + SOLO ONLINE =====
 var DUEL=null;
 const frTeam=()=>{const o=[];SAVE.fm.forEach((k,i)=>{if(!k)return;const t=ust(k);o.push({k:ck(k),slot:i,lv:clv(k),hp:Math.round(t.hp),atk:Math.round(t.atk),df:Math.round(t.df),sp:Math.round(t.sp)})});return o};
-async function frPing(){if(!API||!tok()||!UID)return;const r=await net('/ping',{lv:P.lv,power:power(),team:frTeam()});const n=$('frn');if(r.ok&&n){const k=r.inc|0;n.textContent=k||'';n.style.display=k?'inline-block':'none'}}
+function admSync(v){if(v===undefined)return;const L=accs(),a=L.find(x=>x.id===UID);if(a&&!!a.adm!==!!v){a.adm=!!v;saveAccs(L);ACC.adm=!!v;try{hudUp()}catch(e){}}}
+async function frPing(){if(!API||!tok()||!UID)return;const r=await net('/ping',{lv:P.lv,power:power(),team:frTeam()});if(r.ok)admSync(r.adm);const n=$('frn');if(r.ok&&n){const k=r.inc|0;n.textContent=k||'';n.style.display=k?'inline-block':'none'}}
 async function cloudPush(){if(!API||!tok()||!CR||!CD)return;CD=0;const r=await net('/save',{save:SAVE,profile:PR});if(!r.ok)CD=1}
-async function cloudStart(){const t0=SAVE.ts||0;const r=await net('/load');
+async function cloudStart(){const t0=SAVE.ts||0;const r=await net('/load');if(r.ok)admSync(r.adm);
  if(r.ok&&r.save&&typeof r.save=='object'&&(r.save.ts||0)>t0){lss('sv:'+UID,JSON.stringify(r.save));if(r.profile)lss('prof:'+UID,JSON.stringify(r.profile));location.reload();return}
  CR=1;CD=1}
 if(ACC&&API&&tok()){cloudStart();setTimeout(frPing,2500);setInterval(frPing,30000);setInterval(cloudPush,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()})}
