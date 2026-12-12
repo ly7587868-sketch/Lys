@@ -1157,9 +1157,9 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
   c.restore()}
-const BH={katakuri:136,whitebeard:128,law:124};
+const BH={katakuri:152,whitebeard:128,law:124};
 function bdrawBar(u){const c=bx;if(u.k=='imu')return;
-  if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(56,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
+  if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(20,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
    c.fillStyle='#000a';c.fillRect(u.x-bw/2,y+7,bw,5);['#ffd35a','#ff861a','#d3220c'].forEach((col,n)=>{const v=Math.max(0,Math.min(100,u.rage-n*100));if(v){c.fillStyle=col;c.fillRect(u.x-bw/2+1,y+8,(bw-2)*v/100,3)}});
    if(u===bCur){c.fillStyle='#ffd35a';c.beginPath();c.moveTo(u.x-6,y-12);c.lineTo(u.x+6,y-12);c.lineTo(u.x,y-3);c.closePath();c.fill()}c.globalAlpha=1}}
 function bfx(f,ds){const c=bx;
@@ -1529,12 +1529,14 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
   $('ago').addEventListener('click',go);['an','ap','ap2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key=='Enter')go()}))})();
 
 // ===== Sự kiện: Boss Imu + Cửa hàng =====
-let BM=0,BOSSU=null;const IMF={"idle":[[0,0,198,242,99,234],[200,0,198,242,99,234],[400,0,198,242,99,234],[600,0,198,242,99,234],[800,0,198,242,99,234],[1000,0,198,242,99,234]],"atk":[[1200,0,195,200,95,192],[0,244,199,200,97,192],[201,244,286,200,108,192],[489,244,230,200,103,192],[721,244,282,200,115,192],[1005,244,320,200,112,192]],"orb":[[1327,244,116,182,58,174],[0,446,155,182,77,174],[157,446,182,182,91,174]],"spk":[[341,446,128,134,64,126],[471,446,137,134,68,126],[610,446,177,134,88,126]]};const IMI=new Image();IMI.onerror=()=>toast('Thiếu file imu-sheet.webp, hãy tải lên cùng thư mục');IMI.src=A+'imu-sheet.webp';
+let BM=0,BOSSU=null;const IMF={"idle":[[0,0,198,242,99,234],[200,0,198,242,99,234],[400,0,198,242,99,234]],"atk":[[600,0,195,200,107,192],[797,0,199,200,117,192],[998,0,286,200,137,192],[1286,0,230,200,99,192],[0,244,282,200,114,192],[284,244,320,200,118,192]],"orb":[[606,244,116,182,58,174],[724,244,155,182,77,174],[881,244,182,182,91,174]],"spk":[[1065,244,128,134,64,126],[1195,244,137,134,68,126],[1334,244,177,134,88,126]]};const IMI=new Image();IMI.onerror=()=>toast('Thiếu file imu-sheet.webp, hãy tải lên cùng thư mục');IMI.src=A+'imu-sheet.webp?v=2';
 Object.defineProperty(CH,'imu',{value:{sn:'Imu',nm:'Imu',r:0,el:'sk',rar:'SP'},enumerable:false});
 IT.stone={n:'Đá nâng cấp',i:'💠',r:3,g:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13-8-13z" fill="#4ac8ff" stroke="#fff"/></svg>')};
 function imf(k,i,x,y,G){const f=IMF[k][i];if(IMI.complete)bx.drawImage(IMI,f[0],f[1],f[2],f[3],x-f[4]*G,y-f[5]*G,f[2]*G,f[3]*G)}
-function drawImu(u){const t=performance.now()/1000,a=u.act;bx.save();bx.globalAlpha=u.alpha;const k=a?a.row:'idle';imf(k,a?a.i:((t*7)|0)%6,u.x+(u.shake>0?(Math.random()-.5)*6:0),u.y,.95);
- if(u.fx)u.fx.al.forEach(v=>imf(u.fx.k,u.fx.i,v.x,v.y+4,u.fx.k=='orb'?.7:.9));bx.restore()}
+function drawImu(u){const t=performance.now()/1000,a=u.act,G=.95;bx.save();bx.globalAlpha=u.alpha;bx.translate(u.x,u.y);
+ if(a){bx.scale(-1,1);imf(a.row,a.i,0,0,G)}
+ else{const w=Math.sin(t*2.8);[[1,-19,1],[2,21,-1]].forEach(([i,px,d])=>{const X=px*G,Y=-166*G;bx.save();bx.translate(X,Y);bx.rotate(d*w*.11);bx.scale(1+w*.035,1);imf('idle',i,-X,-Y,G);bx.restore()});imf('idle',0,0,0,G)}
+ bx.restore();if(u.fx){bx.save();u.fx.al.forEach(v=>imf(u.fx.k,u.fx.i,v.x,v.y+4,u.fx.k=='orb'?.7:.9));bx.restore()}}
 function drawBossBar(){const u=BOSSU,c=bx,w=Math.min(360,bW*.45),x=bW/2-w/2;c.fillStyle='#000b';c.fillRect(x,54,w,14);c.fillStyle='#8b3fd0';c.fillRect(x+1,55,(w-2)*u.hp/u.mhp,12);
  c.font='bold 10px sans-serif';c.fillStyle='#fff';c.fillText('IMU  '+fmt(u.hp)+' / '+fmt(u.mhp)+' · Sát thương '+fmt(u.mhp-u.hp),bW/2,65)}
 async function aImu(u,f){const id=bId,ok=()=>bOn&&id==bId,rage=u.rage>=100;u.rage=rage?u.rage-100:Math.min(300,u.rage+35);
@@ -1557,7 +1559,7 @@ const evp=document.createElement('div');evp.id='evp';evp.style.cssText='position
 function panel(title,body){evp.innerHTML='<div class="pn" style="width:min(520px,92vw);max-height:92vh;overflow:auto"><h3>'+title+' <button data-x>✕</button></h3>'+body+'</div>';evp.style.display='flex'}
 const BT='style="padding:8px 12px;margin:4px;border:0;border-radius:8px;background:#ffd35a;color:#2a1a00;font-weight:800"';
 function evOpen(res){panel('Sự kiện · Boss Imu',(res||'<p>Máu boss 10.000.000. Gây càng nhiều sát thương, quà càng lớn.<br>Quà: vàng, đá nâng cấp, 30% nhận tướng hạng S.</p>')+'<p>Vé hiện có: <b>'+(SAVE.tk|0)+'</b></p><button '+BT+' data-go>Đánh boss (1 vé)</button><button '+BT+' data-shop>Mua vé</button>')}
-function shopList(){const L=[['Vé đánh boss ×1',10,'gems',()=>SAVE.tk=(SAVE.tk|0)+1],['10.000 vàng',10,'gems',()=>SAVE.gold+=10000],['Linh hồn tướng ×10',5000,'gold',()=>SAVE.bag.soul=(SAVE.bag.soul||0)+10]];
+function shopList(){const L=[['Vé đánh boss ×1',10,'gems',()=>SAVE.tk=(SAVE.tk|0)+1],['10.000 vàng',200,'gems',()=>SAVE.gold+=10000],['Linh hồn tướng ×10',5000,'gold',()=>SAVE.bag.soul=(SAVE.bag.soul||0)+10]];
  [['A',60000],['B',25000]].forEach(([r,p])=>Object.keys(CH).filter(k=>CH[k].rar==r).slice(0,4).forEach(k=>L.push(['Tướng '+r+': '+CH[k].sn,p,'gold',()=>newInst(k)])));return L}
 function shopOpen(){panel('Cửa hàng','<p>🪙 '+fmt(SAVE.gold)+' · 💎 '+fmt(SAVE.gems)+' · Vé '+(SAVE.tk|0)+'</p>'+shopList().map((x,i)=>'<div style="display:flex;justify-content:space-between;align-items:center"><span>'+x[0]+'</span><button '+BT+' data-buy="'+i+'">'+(x[2]=='gems'?'💎 ':'🪙 ')+fmt(x[1])+'</button></div>').join(''))}
 evp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
