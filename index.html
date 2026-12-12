@@ -1540,13 +1540,15 @@ function drawImu(u){const t=performance.now()/1000,a=u.act,G=.95;bx.save();bx.gl
 function drawBossBar(){const u=BOSSU,c=bx,w=Math.min(360,bW*.45),x=bW/2-w/2;c.fillStyle='#000b';c.fillRect(x,54,w,14);c.fillStyle='#8b3fd0';c.fillRect(x+1,55,(w-2)*u.hp/u.mhp,12);
  c.font='bold 10px sans-serif';c.fillStyle='#fff';c.fillText('IMU  '+fmt(u.hp)+' / '+fmt(u.mhp)+' · Sát thương '+fmt(u.mhp-u.hp),bW/2,65)}
 let WV=null;
-function drawWave(){if(!WV)return;const i=((performance.now()/70)|0)%4;bx.save();bx.globalAlpha=.3;imf('wave',i,WV.x+45,WV.y,.6);bx.globalAlpha=1;imf('wave',i,WV.x,WV.y,.75);bx.restore()}
+function drawWave(){if(!WV)return;const i=((performance.now()/70)|0)%4;bx.save();bx.globalAlpha=.3;imf('wave',i,WV.x+80,WV.y,1.3);bx.globalAlpha=1;imf('wave',i,WV.x,WV.y,1.6);bx.restore()}
 async function aImu(u,f){const id=bId,ok=()=>bOn&&id==bId,rage=u.rage>=100;u.rage=rage?u.rage-100:Math.min(300,u.rage+35);
- const al=rage?f.slice():[pickFront(f)],n=f.reduce((a,v)=>a+v.mhp,0)/f.length;
+ const al=f.slice(),n=f.reduce((a,v)=>a+v.mhp,0)/f.length;
  if(rage){say(u,'NỘ! HƯ KHÔNG','#c99bff');for(const k of ['orb','spk']){for(let i=0;i<3&&ok();i++){u.fx={k,i,al};await sleep(150)}}u.fx=null}
- else{const t=al[0];for(let i=0;i<6&&ok();i++){u.act={row:'atk',i};await sleep(95)}
-  if(ok()){const x0=u.x-90,y0=u.y-70;await tween(450,p=>{WV={x:x0+(t.x-x0)*p,y:y0+(t.y-55-y0)*p}});WV=null;u.act=null}}
- if(!ok())return;al.forEach(v=>bHit(v,n*(rage?.22:.3)+(v.df||0)*.5,1));await sleep(250);u.act=null}
+ else{for(let i=0;i<6&&ok();i++){u.act={row:'atk',i};await sleep(95)}
+  if(!ok())return;u.act=null;   // ném liềm xong: Imu về dáng đứng, không còn liềm trên người
+  const x0=u.x-90,x1=Math.min(...al.map(v=>v.x))-90,y=al.reduce((a,v)=>a+v.y,0)/al.length-55,hit=new Set();
+  await tween(650,p=>{const x=x0+(x1-x0)*p;WV={x,y};al.forEach(v=>{if(!hit.has(v)&&x<=v.x){hit.add(v);bHit(v,n*.15+(v.df||0)*.5,1)}})});WV=null;return}
+ if(!ok())return;al.forEach(v=>bHit(v,n*.22+(v.df||0)*.5,1));await sleep(250);u.act=null}
 function startBoss(){if(!SAVE.fm.some(k=>k))return toast('Hãy xếp đội hình trước');if(!(SAVE.tk>0))return toast('Cần vé đánh boss · mua ở Cửa hàng');
  SAVE.tk--;svv();$('evp').style.display='none';BM=1;RUN={gold:0,gems:0,xp:0,vx:0,it:{}};bOpen()}
 async function bossMain(id){const ok=()=>bOn&&id==bId,u=mkU('imu',1,4,1);BOSSU=u;u.hp=u.mhp=1e7;u.df=0;u.sp=14;u.boss=1;u.x=u.hx=bW/2+190;u.y=u.hy=300;BU.push(u);
