@@ -453,7 +453,8 @@ for(const k in ADF){SHD[k]={im:new Image(),F:ADF[k]};SHD[k].im.onerror=()=>{SHD[
 Object.assign(SHH,{kid:100,ace:96,buggy:92,kizaru:100,akainu:104,aokiji:104});Object.assign(IDF,{kid:4,ace:4,buggy:6,kizaru:4,akainu:4,aokiji:4});Object.assign(SHH,{smoker:100,crocodile:104,lucci:100,perona:94,bonclay:98});Object.assign(IDF,{smoker:4,crocodile:4,lucci:4,perona:4,bonclay:4});
 const XF={kid:[[2,20,.75],[1,14,.85]],ace:[[2,14,.95],[1,-10,.7]]};   // hiệu ứng chiêu nộ: [khung fx, lệch y, tỉ lệ]
 const ATKL={crocodile:1};   // nhân vật mới có hàng đánh vốn quay TRÁI -> lật (nếu thấy ai đánh ngược hướng thì thêm/xoá tên ở đây)
-const adFlip=(k,row)=>row=='idle'||row=='run'||(ATKL[k]&&row=='atk');   // hàng đứng + hàng đi của cả 4 tướng trong sheet quay trái -> lật; hàng đánh vốn quay phải   // 1 chu kỳ idle (giây): sóng cos xuôi-ngược, êm 2 đầu
+const IDLN={smoker:1,perona:1};   // khung đứng của các nhân vật này vốn quay PHẢI -> không lật
+const adFlip=(k,row)=>(row=='idle'&&!IDLN[k])||row=='run'||(ATKL[k]&&row=='atk');   // hàng đứng + hàng đi của cả 4 tướng trong sheet quay trái -> lật; hàng đánh vốn quay phải   // 1 chu kỳ idle (giây): sóng cos xuôi-ngược, êm 2 đầu
 function petalPath(len,wid){ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.25,-wid,len*.8,-wid*.85,len,0);ctx.bezierCurveTo(len*.8,wid*.85,len*.25,wid,0,0)}
 function drawBloom(f){const p=1-f.t/f.m,T=performance.now()/1000,r=f.r,ease=1-Math.pow(1-Math.min(1,p*3.2),3),fade=Math.min(1,f.t/.5);
  ctx.translate(f.x,f.y);ctx.globalCompositeOperation='lighter';
@@ -649,7 +650,7 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   else if(k=='katakuri'){const z=ht*1.2/110;c.save();c.scale(z,z);drawKTPowder(c,T,0,.75);c.restore();c.save();c.scale(1-.012*b,1+.022*b);c.imageSmoothingEnabled=true;drawSH(c,'katakuri','idle',0,ht*1.2/264);c.restore();c.save();c.scale(z,z);drawKTPowder(c,T,1,.75);c.restore()}
   else if(k=='marco'){const z=ht/104;c.save();c.scale(z,z);drawMCAura(c,T,.55,0);c.restore();c.save();c.scale(1-.012*b,1+.022*b);c.imageSmoothingEnabled=true;drawSH(c,'marco','idle',0,ht*1.15/SHD.marco.F.idle[0].h);c.restore();c.save();c.scale(z,z);drawMCAura(c,T,.55,1);c.restore()}
   else if(k=='mihawk'){drawMHSmoke(c,ht*1.25,T);c.scale(-1,1);c.scale(1-.012*b,1+.022*b);c.imageSmoothingEnabled=true;drawSH(c,'mihawk','idle',0,ht*1.08/SHD.mihawk.F.idle[0].h)}
-  else if(ADM[k]){c.scale(1-.012*b,1+.022*b);c.scale(-1,1);c.imageSmoothingEnabled=true;drawSH(c,k,'idle',0,ht*1.05/SHD[k].F.idle[0].h)}
+  else if(ADM[k]){c.scale(1-.012*b,1+.022*b);c.scale(IDLN[k]?1:-1,1);c.imageSmoothingEnabled=true;drawSH(c,k,'idle',0,ht*1.05/SHD[k].F.idle[0].h)}
   else if(k=='whitebeard'||k=='zoro'){const n=SHD[k].F.idle.length;c.imageSmoothingEnabled=true;drawSHi(c,k,'idle',k=='marco'?.5-.5*Math.cos(T*2.6):idleSH(k,T,n),ht*(k=='zoro'?.95:k=='marco'?1.15:1.05)/SHD[k].F.idle[0].h)}
    else if(k=='sanji'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawSPi(c,SJS,SJF,'idle',loopPos(5,T/IDP.sanji),ht*.95/258,null,1)}
   else if(k=='arlong'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawSPi(c,ARS,AJF,'idle',loopPos(7,T/IDP.arlong),ht*1.0/198,ARDM,1)}
