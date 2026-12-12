@@ -371,7 +371,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="auth"><div class="pn" id="authp"><h3 style="justify-content:center">Kiếm Hiệp Farm</h3>
 <div id="atab"><button class="on" data-m="in">Đăng nhập</button><button data-m="up">Đăng ký</button></div>
 <input id="an" placeholder="Tên tài khoản" maxlength="14" autocomplete="username"><input id="ap" type="password" placeholder="Mật khẩu" autocomplete="current-password"><input id="ap2" type="password" placeholder="Nhập lại mật khẩu" style="display:none" autocomplete="new-password">
-<button id="ago">Đăng nhập</button><div id="am"></div><small>Mỗi tên được đổi miễn phí 1 lần, những lần sau tốn 150 💎. Tên không được trùng nhau.</small></div></div>
+<button id="ago">Đăng nhập</button><div id="am"></div><small>Tên đăng nhập cố định. Tên hiển thị trong game được đổi miễn phí 1 lần, những lần sau tốn 150 💎. Tên không được trùng nhau.</small></div></div>
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại</div>
 <script>
 const A="";
@@ -510,10 +510,10 @@ async function net(path,body,method){
  }catch(e){return{ok:false,error:'Không kết nối được server (có thể đang khởi động, thử lại sau ~30 giây).'}}finally{clearTimeout(tm)}}
 let ACC=accs().find(a=>a.id===lsg(CK))||null;
 const UID=ACC?ACC.id:'';
-const isAdmin=()=>!!ACC&&(!!ACC.adm||((!API||!tok())&&nkey(ACC.name)==='lys'));   // có server: admin theo tài khoản (đổi tên không mất)
+const isAdmin=()=>!!ACC&&(!!ACC.adm||nkey(ACC.name)==='lys');   // tên ĐĂNG NHẬP là Lys (cố định) hoặc server cấp admin; tên hiển thị trong game không liên quan
 const SAVE={gold:0,gems:0,bag:{},q:0,kills:0};try{Object.assign(SAVE,JSON.parse(lsg('sv:'+UID)||'{}'))}catch(e){}SAVE.eq=SAVE.eq||{};SAVE.eqi=SAVE.eqi||{};
 const svv=()=>{if(UID){SAVE.ts=Date.now();lss('sv:'+UID,JSON.stringify(SAVE));CD=1}};
-const PR={name:'LongOi',renamed:0};try{Object.assign(PR,JSON.parse(lsg('prof:'+UID)||'{}'))}catch(e){}if(ACC)PR.name=ACC.name;
+const PR={name:'LongOi',renamed:0};try{Object.assign(PR,JSON.parse(lsg('prof:'+UID)||'{}'))}catch(e){}if(ACC)PR.name=(API&&tok())?(PR.dn||ACC.dn||ACC.name):ACC.name;
 const P={name:String(PR.name||'LongOi').slice(0,14),lv:Math.max(1,SAVE.lv|0||1),xp:SAVE.xp||0};
 const need=()=>30+P.lv*30;
 // nhân vật: r = hàng sở trường (0 sau, 1 giữa, 2 trước)
@@ -1521,13 +1521,13 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    if(v.length<3){ms.textContent='Tên phải từ 3 ký tự.';return}
    if(v===P.name){ms.textContent='Tên mới trùng tên hiện tại.';return}
    if(!isAdmin()&&(k.includes('admin')||k==='lys')){ms.textContent='Tên này không được dùng.';return}
-   if(accs().some(a=>a.id!==UID&&nkey(a.name)===k)){ms.textContent='Tên đã có người dùng, hãy chọn tên khác.';return}
+   if(!(API&&tok())&&accs().some(a=>a.id!==UID&&nkey(a.name)===k)){ms.textContent='Tên đã có người dùng, hãy chọn tên khác.';return}
    const c=cost();if(c&&SAVE.gems<c){ms.textContent='Không đủ kim cương: cần '+c+' 💎.';return}
    if(!armed){armed=1;bt.textContent='Xác nhận đổi thành “'+v+'”'+(c?' (−'+c+' 💎)':' (miễn phí)')+'?';ms.textContent='Bấm lần nữa để xác nhận.';return}
    if(API&&tok()){const rr=await net('/rename',{name:v});if(!rr.ok){ms.textContent=rr.error||'Không đổi được tên trên server.';armed=0;refresh();return}}
    if(c){SAVE.gems-=c;svv()}
-   const L=accs(),a=L.find(x=>x.id===UID);if(a){a.name=v;saveAccs(L)}ACC.name=v;
-   P.name=v;PR.name=v;PR.renamed=(PR.renamed|0)+1;lss('prof:'+UID,JSON.stringify(PR));curUp();hudUp();refresh();ms.textContent='Đã đổi tên thành công!'});
+   const sm=API&&tok();if(!sm){const L=accs(),a=L.find(x=>x.id===UID);if(a){a.name=v;saveAccs(L)}ACC.name=v}   // có server: chỉ đổi tên hiển thị, tên đăng nhập giữ nguyên
+   P.name=v;PR.name=v;if(sm)PR.dn=v;PR.renamed=(PR.renamed|0)+1;lss('prof:'+UID,JSON.stringify(PR));curUp();hudUp();refresh();ms.textContent='Đã đổi tên thành công!'});
   $('plo').addEventListener('click',async()=>{try{await cloudPush()}catch(e){}try{localStorage.removeItem(CK);localStorage.removeItem(TK)}catch(e){}location.reload()});
   // --- Admin: lấy bất cứ thứ gì ---
   function admBuild(){const sel=$('adt');if(sel.dataset.b)return;sel.dataset.b=1;
@@ -1567,7 +1567,7 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
    if(!a){a={id:'s_'+nkey(r.name),name:r.name,ph:''};L.push(a);
     if(L.length==1){const o=lsg('sv');if(o)lss('sv:'+a.id,o);const p=lsg('prof');if(p){try{const q=JSON.parse(p);q.name=r.name;lss('prof:'+a.id,JSON.stringify(q))}catch(e){}}}}
    else a.name=r.name;
-   a.adm=!!r.adm;saveAccs(L);lss(TK,r.token);
+   a.adm=!!r.adm;a.dn=r.display||r.name;saveAccs(L);lss(TK,r.token);
    const lr=await net('/load');   // lấy tiến trình đã lưu trên server (nếu mới hơn bản trên máy này)
    if(lr.ok&&lr.save&&typeof lr.save=='object'){let loc=null;try{loc=JSON.parse(lsg('sv:'+a.id)||'null')}catch(e){}
     if(!loc||(lr.save.ts||0)>(loc.ts||0)){lss('sv:'+a.id,JSON.stringify(lr.save));if(lr.profile)lss('prof:'+a.id,JSON.stringify(lr.profile))}}
