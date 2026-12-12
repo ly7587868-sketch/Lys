@@ -616,7 +616,7 @@ function award(e){const t=MAP.i||0,bs=1+.6*t;
   DR.forEach(([id,p],k)=>{if(Math.random()<p*(k>=2?bs:1)){RUN.it[id]=(RUN.it[id]||0)+1;const it=IT[id];if(it.r>=3)toast('Rơi '+it.n+' ('+RN[it.r]+') · nhận khi thắng ải')}});
   RUN.kills=(RUN.kills||0)+1;return g}
 // chỉ khi THẮNG ải mới ghi phần thưởng vào tài khoản
-function commitRun(){RUN.gear='';if(Math.random()<.5){const sl=EQS[(Math.random()*6)|0].k;let r=Math.random()*100,t=0;for(const w of [50,25,13,8,4]){if(r<w)break;r-=w;t++}t=Math.min(4,t);SAVE.eqi[sl+'_'+t]=gq(sl,t)+1;RUN.gear=eqN(sl,t)}SAVE.pr[MAP.i]=Math.max(SAVE.pr[MAP.i],MAP.r+1);if(MAP.i==0&&MAP.r==15)SAVE.c1=1;const g=150*(MAP.i+1),d=2*(MAP.i+1);RUN.gold+=g;RUN.gems+=d;RUN.vx+=d;
+function commitRun(){RUN.gear='';if(Math.random()<.5){const sl=EQS[(Math.random()*6)|0].k;let r=Math.random()*100,t=0;for(const w of [50,25,13,8,4]){if(r<w)break;r-=w;t++}t=Math.min(4,t);SAVE.eqi[sl+'_'+t]=gq(sl,t)+1;RUN.gear={sl,t}}SAVE.pr[MAP.i]=Math.max(SAVE.pr[MAP.i],MAP.r+1);if(MAP.i==0&&MAP.r==15)SAVE.c1=1;const g=150*(MAP.i+1),d=2*(MAP.i+1);RUN.gold+=g;RUN.gems+=d;RUN.vx+=d;
   SAVE.q+=RUN.kills||0;while(SAVE.q>=10){SAVE.q-=10;RUN.gold+=300;RUN.gems+=5;RUN.vx+=5;toast('Hoàn thành nhiệm vụ! +300 🪙 +5 💎')}
   SAVE.gold+=RUN.gold;SAVE.gems+=RUN.gems;for(const id in RUN.it)SAVE.bag[id]=(SAVE.bag[id]||0)+RUN.it[id];
   SAVE.kills=(SAVE.kills||0)+(RUN.kills||0);const xp=RUN.xp,o=P.lv;gain(xp);RUN.xp=xp;RUN.up=P.lv-o;addVip(RUN.vx);svv()}
@@ -1193,12 +1193,16 @@ function bfx(f,ds){const c=bx;
   else if(f.k=='pe'){f.x+=f.vx*ds;f.y+=f.vy*ds;f.z=Math.max(0,f.z+f.vz*ds);f.vz-=170*ds;f.vx*=.975;f.vy*=.975;f.rot+=f.vr*ds;
    c.save();c.globalAlpha=Math.min(1,f.t*2);c.translate(f.x,f.y-f.z);c.rotate(f.rot);c.fillStyle=f.c;c.beginPath();c.ellipse(0,0,f.s,f.s*.5*Math.abs(Math.cos(f.rot*2))+1,0,0,7);c.fill();c.restore()}}
 function bloop(){if(!bOn)return;bdraw();requestAnimationFrame(bloop)}
+const SBG=new Image();SBG.src=A+'stage-bg.webp';
 function bdraw(){const now=performance.now(),dt=Math.min(.05,(now-bLast)/1000);bLast=now;const ds=dt*bsp,c=bx,D=bc.width/innerWidth;
   c.setTransform(D*bS,0,0,D*bS,0,0);
   if(bCam>0){bCam-=dt;c.translate((Math.random()-.5)*10,(Math.random()-.5)*10)}
+  if(!BM&&SBG.complete&&SBG.naturalWidth){const h=Math.max(450,(bW+40)*841/1870),w=h*1870/841;c.drawImage(SBG,(bW-w)/2,171-h*.48,w,h)}   // boong tàu khi vượt ải
+  else{
   const g=c.createLinearGradient(0,0,0,400);g.addColorStop(0,'#1d2240');g.addColorStop(.38,'#3a3a52');g.addColorStop(.4,'#5d5a3a');g.addColorStop(1,'#26301f');c.fillStyle=g;c.fillRect(-20,-20,bW+40,440);
   c.strokeStyle='#0003';c.lineWidth=1;for(let y=150;y<=400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(bW,y);c.stroke()}
   c.fillStyle='#ffd98a';for(let i=0;i<Math.ceil(bW/90);i++)c.fillRect(20+i*90,70,30,36);
+    }
   BU.forEach(u=>{if(u.shake>0)u.shake-=dt;if(u.react>0)u.react-=ds;if(u.dg>0)u.dg-=ds;if(u.dead&&u.alpha>0)u.alpha=Math.max(0,u.alpha-ds*1.8)});
   BFX.forEach(f=>{if(f.k=='lotus')drawLotus(f)});BFX.forEach(f=>{if(f.k=='room')drawRoom(f)});
   const ord=BU.slice().sort((a,b)=>a.y-b.y);ord.forEach(u=>{if(u.alpha>0)bdrawU(u)});ord.forEach(u=>{if(u.alpha>0)bdrawBar(u)});
@@ -1216,7 +1220,7 @@ function showRes(win){const k=Object.keys(RUN.it).filter(x=>IT[x]).sort((a,b)=>I
   $('rs').style.display=$('rl').style.display=win?'':'none';
   if(win){$('rs').innerHTML='<span>🪙 +'+RUN.gold.toLocaleString('vi-VN')+'</span><span>💎 +'+RUN.gems+'</span><span>+'+RUN.xp.toLocaleString('vi-VN')+' EXP</span>'+(RUN.vx?'<span>+'+RUN.vx+' VIP EXP</span>':'');
    $('rl').innerHTML=k.length?k.map(x=>'<div class="bi" style="border:1px solid '+RC[IT[x].r]+'"><span>'+ic(x)+'</span><b>x'+RUN.it[x]+'</b><br>'+IT[x].n+'</div>').join(''):'<div style="grid-column:1/5;opacity:.7;padding:10px 0">Chưa nhặt được vật phẩm nào.</div>'}
-  const rn=$('rn');if(win&&RUN.gear)$('rs').insertAdjacentHTML('beforeend','<span>🎁 '+RUN.gear+'</span>');const more=win&&(MAP.r<15||!!nx);rn.style.display=more?'':'none';if(more){rn.disabled=false;rn.textContent=MAP.r<15?'Vòng tiếp ▶':'Ải tiếp ▶'}
+  const rn=$('rn');if(win&&RUN.gear){const g=RUN.gear;if(!k.length)$('rl').innerHTML='';$('rl').insertAdjacentHTML('afterbegin','<div class="bi" style="border:1px solid '+EQT[g.t].c+(g.t>=7?';background:#a3141c':'')+'"><span style="display:flex;justify-content:center">'+gi(g.sl,g.t)+'</span><b>x1</b><br>'+eqN(g.sl,g.t)+'</div>')}const more=win&&(MAP.r<15||!!nx);rn.style.display=more?'':'none';if(more){rn.disabled=false;rn.textContent=MAP.r<15?'Vòng tiếp ▶':'Ải tiếp ▶'}
   $('res').style.display='flex';curUp()}
 $('rc').addEventListener('click',()=>{$('res').style.display='none';startStage()});
 $('rg').addEventListener('click',()=>{$('res').style.display='none'});
@@ -1557,9 +1561,14 @@ function bossEnd(){const d=Math.round(BOSSU.mhp-BOSSU.hp),gold=2000+Math.round(d
 const evp=document.createElement('div');evp.id='evp';evp.style.cssText='position:fixed;inset:0;z-index:40;background:#000c;display:none;align-items:center;justify-content:center';document.body.insertBefore(evp,$('toast'));
 function panel(title,body){evp.innerHTML='<div class="pn" style="width:min(520px,92vw);max-height:92vh;overflow:auto"><h3>'+title+' <button data-x>✕</button></h3>'+body+'</div>';evp.style.display='flex'}
 const BT='style="padding:8px 12px;margin:4px;border:0;border-radius:8px;background:#ffd35a;color:#2a1a00;font-weight:800"';
-function evOpen(res){panel('Sự kiện · Boss Imu',(res||'<p>Máu boss 10.000.000. Gây càng nhiều sát thương, quà càng lớn.<br>Quà: vàng, đá nâng cấp, 30% nhận tướng hạng S.</p>')+'<p><img src="'+A+'ticket.webp" alt="" style="height:36px;vertical-align:middle"> Vé hiện có: <b>'+(SAVE.tk|0)+'</b></p><button '+BT+' data-go>Đánh boss (1 vé)</button><button '+BT+' data-shop>Mua vé</button>')}
+function evOpen(res){panel('Sự kiện · Boss Imu','<div style="display:flex;gap:10px;align-items:center"><canvas id="evc" width="420" height="500" style="width:38%;max-width:180px;flex:none"></canvas><div style="flex:1">'+(res||'<p>Máu boss 10.000.000. Gây càng nhiều sát thương, quà càng lớn.<br>Quà: vàng, đá nâng cấp, 30% nhận tướng hạng S.</p>')+'<p><img src="'+A+'ticket.webp" alt="" style="height:36px;vertical-align:middle"> Vé hiện có: <b>'+(SAVE.tk|0)+'</b></p><button '+BT+' data-go>Đánh boss (1 vé)</button><button '+BT+' data-shop>Mua vé</button></div></div>');imuShow()}
 function shopList(){const L=[['Vé đánh boss ×1',10,'gems',()=>SAVE.tk=(SAVE.tk|0)+1],['10.000 vàng',200,'gems',()=>SAVE.gold+=10000],['Linh hồn tướng ×10',5000,'gold',()=>SAVE.bag.soul=(SAVE.bag.soul||0)+10]];
  [['A',60000],['B',25000]].forEach(([r,p])=>Object.keys(CH).filter(k=>CH[k].rar==r).slice(0,4).forEach(k=>L.push(['Tướng '+r+': '+CH[k].sn,p,'gold',()=>newInst(k)])));return L}
+// Imu đứng vỗ cánh ở bảng sự kiện
+function imuShow(){const cv3=$('evc'),c=cv3.getContext('2d');(function f(){if(!cv3.isConnected||evp.style.display=='none')return;const w=Math.sin(performance.now()/1000*2.8),G=2;c.clearRect(0,0,420,500);
+ const d=(i,x,y)=>{const q=IMF.idle[i];if(IMI.complete&&IMI.naturalWidth)c.drawImage(IMI,q[0],q[1],q[2],q[3],x-q[4]*G,y-q[5]*G,q[2]*G,q[3]*G)};
+ [[1,-19,1],[2,21,-1]].forEach(([i,px,dir])=>{const X=px*G,Y=-166*G;c.save();c.translate(210+X,480+Y);c.rotate(dir*w*.11);c.scale(1+w*.035,1);d(i,-X,-Y);c.restore()});d(0,210,480);
+ requestAnimationFrame(f)})()}
 function shopPic(n){const k=Object.keys(CH).find(k=>n.endsWith(': '+CH[k].sn));
  if(k)return '<img class="h" src="'+CH[k].av+'" onerror="this.onerror=null;this.src=\''+CH[k].art+'\'" alt="">';
  if(n.startsWith('Vé'))return '<img src="'+A+'ticket.webp" alt="">';
