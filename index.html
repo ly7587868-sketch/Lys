@@ -375,7 +375,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại</div>
 <script>
 const A="";
-const API="";   // địa chỉ server tài khoản, vd "https://lys-accounts.onrender.com" (để trống = chỉ chạy trên máy, chưa có kết bạn)   // tiền tố đường dẫn ảnh (để trống = cùng thư mục với index.html)
+const API="https://lys-accounts.onrender.com";   // địa chỉ server tài khoản, vd "https://lys-accounts.onrender.com" (để trống = chỉ chạy trên máy, chưa có kết bạn)   // tiền tố đường dẫn ảnh (để trống = cùng thư mục với index.html)
 const GFACE=-1; // hướng gốc của sprite quái trong ảnh: 1 = quay sang PHẢI, -1 = quay sang TRÁI (ảnh chụp cho thấy sprite gốc quay TRÁI; nếu quái vẫn ngược hướng thì đổi số này)
 const $=id=>document.getElementById(id);
 const cv=$('g');let ctx=cv.getContext('2d');   // ctx là let: các hàm vẽ dùng chung được tráo sang canvas trận đánh
