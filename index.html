@@ -1157,7 +1157,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
   c.restore()}
-const BH={katakuri:152,whitebeard:128,law:124};
+const BH={katakuri:141,whitebeard:128,law:124};
 function bdrawBar(u){const c=bx;if(u.k=='imu')return;
   if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(20,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
    c.fillStyle='#000a';c.fillRect(u.x-bw/2,y+7,bw,5);['#ffd35a','#ff861a','#d3220c'].forEach((col,n)=>{const v=Math.max(0,Math.min(100,u.rage-n*100));if(v){c.fillStyle=col;c.fillRect(u.x-bw/2+1,y+8,(bw-2)*v/100,3)}});
@@ -1207,7 +1207,7 @@ function bdraw(){const now=performance.now(),dt=Math.min(.05,(now-bLast)/1000);b
   BFT=BFT.filter(f=>f.t>0);BFT.forEach(f=>{f.t-=ds;f.y-=30*ds;c.globalAlpha=Math.min(1,f.t*2);c.strokeText(f.s,f.x,f.y);c.fillStyle=f.c;c.fillText(f.s,f.x,f.y)});c.globalAlpha=1;
   c.font='bold 18px sans-serif';c.fillStyle='#fff';c.strokeText('Lượt '+bTurn,bW/2,28);c.fillText('Lượt '+bTurn,bW/2,28);
   c.font='bold 11px sans-serif';const m=MAPS[MAP.i],s2=BM?'Boss Imu · tối đa 10 lượt':m.n+' · Vòng '+(MAP.r+1)+'/16'+(bPend.length?' · Viện binh còn '+bPend.length:'');c.strokeText(s2,bW/2,44);c.fillStyle='#ffe9a8';c.fillText(s2,bW/2,44);
-  if(BM)drawBossBar();
+  if(BM){drawWave();drawBossBar()}
   if(bEnd){c.fillStyle='#000a';c.fillRect(0,150,bW,100);c.font='bold 34px sans-serif';c.fillStyle=bEnd[0]=='C'?'#ffd35a':'#ff7a7a';c.fillText(bEnd,bW/2,205)}}
 // ===== Kết quả =====
 function showRes(win){const k=Object.keys(RUN.it).filter(x=>IT[x]).sort((a,b)=>IT[b].r-IT[a].r),m=MAPS[MAP.i],nx=MAPS[MAP.i+1];
@@ -1529,7 +1529,7 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
   $('ago').addEventListener('click',go);['an','ap','ap2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key=='Enter')go()}))})();
 
 // ===== Sự kiện: Boss Imu + Cửa hàng =====
-let BM=0,BOSSU=null;const IMF={"idle":[[0,0,198,242,99,234],[200,0,198,242,99,234],[400,0,198,242,99,234]],"atk":[[600,0,195,200,107,192],[797,0,199,200,117,192],[998,0,286,200,137,192],[1286,0,230,200,99,192],[0,244,282,200,114,192],[284,244,320,200,118,192]],"orb":[[606,244,116,182,58,174],[724,244,155,182,77,174],[881,244,182,182,91,174]],"spk":[[1065,244,128,134,64,126],[1195,244,137,134,68,126],[1334,244,177,134,88,126]]};const IMI=new Image();IMI.onerror=()=>toast('Thiếu file imu-sheet.webp, hãy tải lên cùng thư mục');IMI.src=A+'imu-sheet.webp?v=2';
+let BM=0,BOSSU=null;const IMF={"idle":[[0,0,198,242,99,234],[200,0,198,242,99,234],[400,0,198,242,99,234]],"atk":[[600,0,195,200,107,192],[797,0,199,200,117,192],[998,0,286,200,137,192],[1286,0,230,200,99,192],[0,244,282,200,114,192],[284,244,320,200,118,192]],"orb":[[606,244,116,182,58,174],[724,244,155,182,77,174],[881,244,182,182,91,174]],"wave":[[1065,244,190,190,95,95],[1257,244,190,190,95,95],[0,446,190,190,95,95],[192,446,190,190,95,95]],"spk":[[384,446,128,134,64,126],[514,446,137,134,68,126],[653,446,177,134,88,126]]};const IMI=new Image();IMI.onerror=()=>toast('Thiếu file imu-sheet.webp, hãy tải lên cùng thư mục');IMI.src=A+'imu-sheet.webp?v=3';
 Object.defineProperty(CH,'imu',{value:{sn:'Imu',nm:'Imu',r:0,el:'sk',rar:'SP'},enumerable:false});
 IT.stone={n:'Đá nâng cấp',i:'💠',r:3,g:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13-8-13z" fill="#4ac8ff" stroke="#fff"/></svg>')};
 function imf(k,i,x,y,G){const f=IMF[k][i];if(IMI.complete)bx.drawImage(IMI,f[0],f[1],f[2],f[3],x-f[4]*G,y-f[5]*G,f[2]*G,f[3]*G)}
@@ -1539,10 +1539,13 @@ function drawImu(u){const t=performance.now()/1000,a=u.act,G=.95;bx.save();bx.gl
  bx.restore();if(u.fx){bx.save();u.fx.al.forEach(v=>imf(u.fx.k,u.fx.i,v.x,v.y+4,u.fx.k=='orb'?.7:.9));bx.restore()}}
 function drawBossBar(){const u=BOSSU,c=bx,w=Math.min(360,bW*.45),x=bW/2-w/2;c.fillStyle='#000b';c.fillRect(x,54,w,14);c.fillStyle='#8b3fd0';c.fillRect(x+1,55,(w-2)*u.hp/u.mhp,12);
  c.font='bold 10px sans-serif';c.fillStyle='#fff';c.fillText('IMU  '+fmt(u.hp)+' / '+fmt(u.mhp)+' · Sát thương '+fmt(u.mhp-u.hp),bW/2,65)}
+let WV=null;
+function drawWave(){if(!WV)return;const i=((performance.now()/70)|0)%4;bx.save();bx.globalAlpha=.3;imf('wave',i,WV.x+45,WV.y,.6);bx.globalAlpha=1;imf('wave',i,WV.x,WV.y,.75);bx.restore()}
 async function aImu(u,f){const id=bId,ok=()=>bOn&&id==bId,rage=u.rage>=100;u.rage=rage?u.rage-100:Math.min(300,u.rage+35);
  const al=rage?f.slice():[pickFront(f)],n=f.reduce((a,v)=>a+v.mhp,0)/f.length;
  if(rage){say(u,'NỘ! HƯ KHÔNG','#c99bff');for(const k of ['orb','spk']){for(let i=0;i<3&&ok();i++){u.fx={k,i,al};await sleep(150)}}u.fx=null}
- else for(let i=0;i<6&&ok();i++){u.act={row:'atk',i};await sleep(95)}
+ else{const t=al[0];for(let i=0;i<6&&ok();i++){u.act={row:'atk',i};await sleep(95)}
+  if(ok()){const x0=u.x-90,y0=u.y-70;await tween(450,p=>{WV={x:x0+(t.x-x0)*p,y:y0+(t.y-55-y0)*p}});WV=null;u.act=null}}
  if(!ok())return;al.forEach(v=>bHit(v,n*(rage?.22:.3)+(v.df||0)*.5,1));await sleep(250);u.act=null}
 function startBoss(){if(!SAVE.fm.some(k=>k))return toast('Hãy xếp đội hình trước');if(!(SAVE.tk>0))return toast('Cần vé đánh boss · mua ở Cửa hàng');
  SAVE.tk--;svv();$('evp').style.display='none';BM=1;RUN={gold:0,gems:0,xp:0,vx:0,it:{}};bOpen()}
