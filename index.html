@@ -1621,7 +1621,7 @@ function zBtns(){[[1,ZC1],[10,ZC10]].forEach(([n,c])=>{const b=$('zq'+n),T=rtk()
 function zRecruit(n,tk){if(zBusy){toast('Hãy chờ chiêu mộ xong');return}const cost=tk?0:n==1?ZC1:ZC10;
   if(tk&&rtk()<n){toast('Không đủ vé (cần '+n+')');return}
   if(SAVE.gems<cost){toast('Không đủ kim cương 💎 (cần '+fmt(cost)+')');return}
-  SAVE.gems-=cost;if(tk)SAVE.rtk=rtk()-n;qc().rec+=n;const ks=[];for(let i=0;i<n;i++)ks.push(zPick(0));
+  SAVE.gems-=cost;if(tk)SAVE.rtk=rtk()-n;qc().rec+=n;if(window.wkAdd)wkAdd('rec',n);const ks=[];for(let i=0;i<n;i++)ks.push(zPick(0));
   if(n>=10&&ks.every(k=>CH[k].rar=='D')){const nk=zPick(1);if(CH[nk].rar!='D')ks[ks.length-1]=nk}   // 10 lần: bảo đảm ít nhất 1 tướng A trở lên
   const R=ks.map(k=>{const id='sh_'+k;SAVE.bag[id]=(SAVE.bag[id]||0)+ZSH(k);return{k,n:SAVE.bag[id]}});   // ra mảnh tướng, cất vào Túi đồ
   ks.forEach(k=>{if(CH[k].rar=='SS')gf().ss[k]=1});
@@ -1982,7 +1982,7 @@ async function bossMain(id){const ok=()=>bOn&&id==bId,u=mkU('imu',1,4,1);BOSSU=u
   if(u.dead||!BU.some(v=>!v.side&&!v.dead))break}
  if(ok())bossEnd()}
 function bossEnd(){const d=Math.round(BOSSU.mhp-BOSSU.hp),gold=2000+Math.round(d*.1),st=1+Math.floor(d/10000);bClose();BM=0;
- SAVE.gold+=gold;SAVE.bag.stone=(SAVE.bag.stone||0)+st;let hero='';
+ SAVE.gold+=gold;SAVE.bag.stone=(SAVE.bag.stone||0)+st;if(d>0&&window.wkAdd)wkAdd('boss',1);let hero='';
  const S=Object.keys(CH).filter(k=>CH[k].rar=='S');if(d>0&&S.length&&Math.random()<.3){const k=S[(Math.random()*S.length)|0];newInst(k);hero=CH[k].sn}
  syncOwn();svv();curUp();hudUp();evOpen('<p>Sát thương: <b>'+fmt(d)+'</b></p><p>🪙 +'+fmt(gold)+' · 💠 Đá nâng cấp ×'+st+'</p><p>'+(hero?'🎉 Nhận tướng hạng S: <b>'+hero+'</b>':'Lần này chưa rơi tướng hạng S (tỉ lệ 30%)')+'</p>')}
 const evp=document.createElement('div');evp.id='evp';evp.style.cssText='position:fixed;inset:0;z-index:40;background:#000c;display:none;align-items:center;justify-content:center';document.body.insertBefore(evp,$('toast'));
@@ -2012,4 +2012,124 @@ function forgeOpen(){const sc=evp.querySelector('.pn'),y=sc&&sc.querySelector('.
 evp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.fs){FS=d.fs;forgeOpen()}else if(d.mg){const t=+d.mg;if(gq(FS,t)<4)return;SAVE.eqi[FS+'_'+t]-=4;SAVE.eqi[FS+'_'+(t+1)]=gq(FS,t+1)+1;qc().merge++;svv();toast('Ghép được '+eqN(FS,t+1));forgeOpen()}});
 document.head.insertAdjacentHTML('beforeend','<style>.gi{display:block;width:44px;height:44px;flex:none;text-decoration:none;background:url('+A+'eq-sheet.webp) 0 0/1000% 600% no-repeat}.eqs{grid-template-columns:repeat(3,1fr)!important}.eqs .plus{font-size:34px!important;line-height:44px!important;height:44px;color:#ffd35a}.gg,.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px}.fg{grid-template-columns:repeat(5,1fr);margin-top:6px}.fg .gc .gi{margin:0 auto}.gc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:2px solid;border-radius:9px;background:#0006;color:#fff;font-size:10px}.gc.red,.eqs button.red{background:#a3141c!important}.fgt{margin:2px;padding:6px 10px;border-radius:7px;border:1px solid #fff4;background:#0006;color:#fff;font-weight:700;font-size:12px}.fgt.on{background:#ffd35a;color:#2a1a00}.mg{border:0;border-radius:6px;background:#ffd35a;color:#2a1a00;font-weight:800;padding:3px 8px}.mg:disabled{opacity:.35}</style>');
+
+// ===== SỰ KIỆN (menu mới): Nhiệm vụ tuần · Vòng quay · Đánh boss =====
+const EV_TZ=7*3600000,DAYMS=86400000;   // ngày server tính theo giờ Việt Nam (UTC+7), tuần bắt đầu thứ Hai 00:00
+let svOff=0;
+(async function(){if(!API)return;try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000),t0=Date.now();const r=await fetch(API.replace(/\/$/,'')+'/',{signal:ctl.signal});clearTimeout(tm);const d=r.headers.get('date');if(d){const t=Date.parse(d);if(t)svOff=t-(t0+Date.now())/2}}catch(e){}})();   // lấy giờ từ server (nếu server cho phép đọc header Date), không được thì dùng giờ máy
+const svNow=()=>Date.now()+svOff,svDay=()=>Math.floor((svNow()+EV_TZ)/DAYMS),wkId=()=>Math.floor((svDay()-4)/7);
+const wkLeft=()=>((wkId()+1)*7+4)*DAYMS-EV_TZ-svNow();
+function wkSync(){const id=wkId(),w=SAVE.wk;if(!w||typeof w!='object'||id>(w.id|0)){SAVE.wk={id,d:[],boss:0,rec:0,got:{}};svv()}const k=SAVE.wk;if(!Array.isArray(k.d))k.d=[];if(!k.got)k.got={};return k}
+function wkTouch(){const w=wkSync(),t=svDay();if(!w.d.includes(t)){w.d.push(t);svv()}}
+window.wkAdd=function(k,n){const w=wkSync();w[k]=(w[k]|0)+n;svv()};
+const WQ=[
+ {id:'login',n:'Đăng nhập 6 ngày',s:'Đăng nhập đủ 6 ngày trong tuần',g:6,v:w=>w.d.length,r:[['rtk',30],['gems',500]]},
+ {id:'boss',n:'Đánh Boss Imu',s:'Đánh Boss Imu đủ 30 lần',g:30,v:w=>w.boss|0,r:[['gold',200000],['stone',200]]},
+ {id:'rec',n:'Chiêu mộ 100 lần',s:'Chiêu mộ tướng đủ 100 lần',g:100,v:w=>w.rec|0,r:[['ssc',1]]}];
+const WALL=[['ssc',2],['rtk',50],['gems',2000],['gold',100000]];
+const RI={rtk:[()=>TKS,'Vé chiêu mộ'],gems:[()=>'💎','Kim cương'],gold:[()=>'🪙','Vàng'],stone:[()=>'💠','Đá nâng cấp'],ssc:[()=>'🎁','Rương tướng SS']};
+function wkGive(L){L.forEach(([k,n])=>{if(k=='rtk')SAVE.rtk=rtk()+n;else if(k=='stone')SAVE.bag.stone=(SAVE.bag.stone||0)+n;else if(k=='ssc')SAVE.ssc=(SAVE.ssc|0)+n;else SAVE[k]=(SAVE[k]|0)+n})}
+const wkDone=w=>WQ.every(q=>q.v(w)>=q.g),wkRdy=w=>WQ.some(q=>!w.got[q.id]&&q.v(w)>=q.g)||(wkDone(w)&&!w.got.all);
+function wkClaim(id){const w=wkSync();
+ if(id=='all'){if(w.got.all||!wkDone(w))return;w.got.all=1;wkGive(WALL)}
+ else{const q=WQ.find(x=>x.id==id);if(!q||w.got[id]||q.v(w)<q.g)return;w.got[id]=1;wkGive(q.r)}
+ svv();curUp();hudUp();toast('Đã nhận thưởng nhiệm vụ tuần')}
+// Rương tướng SS tự chọn
+function ssPick(){if(!(SAVE.ssc>0))return toast('Chưa có Rương tướng SS');
+ const L=GSS();ovl('wss','<b>Chọn 1 tướng SS (còn '+SAVE.ssc+' rương)</b><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:10px 0">'+L.map(k=>'<button data-a="'+k+'" style="display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff1;border:1px solid #ffd98a88;border-radius:8px;color:#fff;padding:4px;font-size:11px"><img src="'+CH[k].av+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 16%;pointer-events:none"><span>'+CH[k].sn+'</span></button>').join('')+'</div>'+obt('x','Đóng'),a=>{
+  const k=a;if(!CH[k])return;
+  ovl('wss','<b>Nhận tướng SS: '+CH[k].sn+'?</b><div style="margin:10px 0"><img src="'+CH[k].av+'" style="width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 16%"></div><div style="display:flex;gap:8px">'+obt('y','Xác nhận',1)+obt('n','Chọn lại')+'</div>',b=>{
+   if(b=='n')return ssPick();
+   if(b!='y'||!(SAVE.ssc>0))return;SAVE.ssc--;newInst(k);syncOwn();svv();curUp();hudUp();$('wss').style.display='none';toast('Nhận tướng SS: '+CH[k].sn);if(evp.style.display!='none')evMenu(EVT)})})}
+// Vòng quay
+const WH=[[1,50],[3,30],[5,17],[10,0],[20,2],[50,1]],WHC=['#4a86e8','#e5a22a','#3ca76d','#9b5bd2','#e35252','#ffc93c'],WHCOST=500;
+let whRot=0,whBusy=0,EVT=0;
+function whSpin(){if(whBusy)return;if((SAVE.gems|0)<WHCOST)return toast('Không đủ kim cương 💎 (cần '+WHCOST+')');
+ let r=Math.random()*100,i=0;for(;i<WH.length;i++){if(r<WH[i][1])break;r-=WH[i][1]}if(i>=WH.length)i=0;
+ SAVE.gems-=WHCOST;SAVE.rtk=rtk()+WH[i][0];svv();curUp();hudUp();whBusy=1;
+ whRot=(Math.floor(whRot/360)+6)*360-i*60+(Math.random()*30-15);
+ const d=$('whd');if(d){d.style.transition='transform 3.6s cubic-bezier(.12,.7,.1,1)';d.style.transform='rotate('+whRot+'deg)'}
+ setTimeout(()=>{whBusy=0;toast('Quay trúng '+WH[i][0]+' vé chiêu mộ!');const a=$('whr'),b=$('whg');if(a)a.innerHTML='Vừa trúng: <b>'+WH[i][0]+'</b> vé chiêu mộ';if(b)b.innerHTML='💎 '+fmt(SAVE.gems)+' &nbsp; '+TKS+' '+rtk()},3700)}
+// ---- giao diện ----
+const U=n=>'calc(var(--u)*'+n+')';
+document.head.insertAdjacentHTML('beforeend','<style>'+`
+#evk{position:relative;width:min(98vw,177.6vh);aspect-ratio:1672/941;background:url(${A}su-kien-frame.webp) center/100% 100% no-repeat;container-type:size;color:#fff;font-family:system-ui,sans-serif}
+#evk .in{position:absolute;inset:0;--u:calc(100cqw/1672)}
+#evk .in>*{position:absolute;box-sizing:border-box}
+#evk button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#evk .x{left:${U(1518)};top:${U(45)};width:${U(118)};height:${U(135)};background:none;border:0}
+#evk .evtb{left:${U(86)};width:${U(306)};height:${U(100)};display:flex;align-items:center;justify-content:center;border-radius:${U(14)};border:${U(3)} solid #d6a03c;background:linear-gradient(#4a3a30,#2f241d);color:#ecd18c;font-weight:900;font-size:${U(29)};text-shadow:0 ${U(2)} ${U(3)} #000;box-shadow:inset 0 0 ${U(14)} #0008}
+#evk .evtb.evon{border-color:#ffd85a;background:linear-gradient(#f0522a,#b81d10);color:#fff;box-shadow:0 0 ${U(22)} #ff6a2acc,inset 0 0 ${U(12)} #ffb06a88}
+#evk .evtb.dim{color:#8f7d66;font-size:${U(26)}}
+#evk .evtb i{position:absolute;right:${U(8)};top:${U(8)};width:${U(22)};height:${U(22)};border-radius:50%;background:#f33;border:${U(2)} solid #fff}
+#evk .ttl{left:${U(480)};top:${U(176)};font-size:${U(40)};font-weight:900;color:#ffeaaa;text-shadow:0 0 ${U(4)} #6a2c00,0 ${U(3)} 0 #6a2c00;white-space:nowrap}
+#evk .sub{left:${U(480)};top:${U(226)};font-size:${U(17)};color:#aac3f0;white-space:nowrap}
+#evk .pill{height:${U(50)};border-radius:${U(14)};background:#0a183e;border:${U(2)} solid #d6a03c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${U(20)};color:#ffeaaa;padding:0 ${U(8)}}
+#evk .evcd{left:${U(470)};width:${U(1115)};height:${U(110)};border-radius:${U(16)};background:#122a5c;border:${U(3)} solid #d6a03c;display:flex;align-items:center;gap:${U(16)};padding:0 ${U(16)}}
+#evk .ico{flex:none;width:${U(90)};height:${U(82)};border-radius:${U(14)};background:#0a183e;border:${U(2)} solid #d6a03c;display:flex;align-items:center;justify-content:center;font-size:${U(40)}}
+#evk .tt{flex:1;min-width:0}#evk .tt b{display:block;font-size:${U(25)};color:#ffeaaa;text-shadow:0 ${U(2)} 0 #5a2800}#evk .tt small{display:block;font-size:${U(17)};color:#bcd0f5;margin:${U(2)} 0 ${U(6)}}
+#evk .pb{position:relative;height:${U(22)};border-radius:${U(11)};background:#060f2a;border:${U(2)} solid #d6a03c;overflow:hidden}#evk .pb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#58d27a,#2a9a4e)}#evk .pb span{position:absolute;inset:0;text-align:center;font-size:${U(15)};font-weight:900;line-height:${U(18)};text-shadow:0 0 ${U(3)} #000}
+#evk .rw{flex:none;display:flex;gap:${U(10)}}
+#evk .ch{width:${U(130)};height:${U(72)};border-radius:${U(12)};background:#0a183e;border:${U(2)} solid #d6a03c;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+#evk .ch b{white-space:nowrap;font-size:${U(20)};color:#ffeaaa;text-shadow:0 ${U(2)} 0 #5a2800;display:flex;align-items:center;gap:${U(4)};font-weight:900}#evk .ch small{font-size:${U(13)};color:#bcd0f5}#evk .ch .tki{height:${U(22)};width:auto}
+#evk .cb{flex:none;width:${U(136)};height:${U(66)};border-radius:${U(14)};border:${U(3)} solid #ffd85a;background:#3c5fb0;color:#fff;font-weight:900;font-size:${U(24)};text-shadow:0 ${U(2)} 0 #2a1000}
+#evk .cb.r{background:linear-gradient(#f0522a,#b81d10);box-shadow:0 0 ${U(14)} #ff6a2a}#evk .cb.d{background:#5a5a5a;border-color:#999;color:#ccc}
+#evk .bn{left:${U(470)};top:${U(634)};width:${U(1115)};height:${U(214)};border-radius:${U(18)};background:#481616;border:${U(4)} solid #ffc93c}
+#evk .bn>*{position:absolute}
+#evk .bn .ch{width:${U(190)};height:${U(100)};top:${U(96)}}#evk .bn .ch b{font-size:${U(26)}}#evk .bn .ch small{font-size:${U(15)}}
+#evk .wd{left:${U(585)};top:${U(290)};width:${U(410)};height:${U(410)};border-radius:50%;border:${U(14)} solid #7a3c0a;box-shadow:0 0 0 ${U(5)} #ffd85a,0 0 ${U(30)} #000a;background:conic-gradient(from -30deg,${WHC[0]} 0 60deg,${WHC[1]} 60deg 120deg,${WHC[2]} 120deg 180deg,${WHC[3]} 180deg 240deg,${WHC[4]} 240deg 300deg,${WHC[5]} 300deg 360deg)}
+#evk .wd i{position:absolute;left:50%;top:50%;width:0;height:0}#evk .wd i b{position:absolute;left:${U(-60)};top:${U(-190)};width:${U(120)};text-align:center;font-size:${U(50)};color:#fff;font-weight:900;text-shadow:0 0 ${U(4)} #321400,0 ${U(3)} 0 #321400;line-height:1}#evk .wd i b small{display:block;font-size:${U(19)}}
+#evk .wc{left:${U(738)};top:${U(443)};width:${U(104)};height:${U(104)};border-radius:50%;background:#c8231a;border:${U(6)} solid #ffd85a;font-weight:900;font-size:${U(24)};color:#fff;z-index:2}
+#evk .wp{left:${U(764)};top:${U(256)};width:0;height:0;border-left:${U(26)} solid transparent;border-right:${U(26)} solid transparent;border-top:${U(54)} solid #ff4a2a;z-index:3;filter:drop-shadow(0 0 ${U(4)} #000)}
+#evk .wr{left:${U(1130)};top:${U(262)};width:${U(455)};height:${U(586)};border-radius:${U(18)};background:#122a5c;border:${U(3)} solid #d6a03c}
+#evk .wr>*{position:absolute}
+#evk .wr .row{left:${U(20)};right:${U(20)};height:${U(66)};border-radius:${U(12)};background:#0a183e;border:${U(2)} solid #d6a03c;display:flex;align-items:center;padding:0 ${U(16)};gap:${U(14)};font-weight:900;font-size:${U(26)};color:#ffeaaa}
+#evk .wr .row u{width:${U(32)};height:${U(32)};border-radius:50%;border:${U(3)} solid #fff}#evk .wr .row em{margin-left:auto;font-style:normal;font-size:${U(28)};color:#7ee69a}
+#evk .evgo{height:${U(66)};border-radius:${U(18)};border:${U(4)} solid #ffd85a;background:linear-gradient(#f0522a,#b81d10);color:#fff;font-weight:900;font-size:${U(28)};text-shadow:0 ${U(2)} 0 #2a1000}
+#evk .bs{left:${U(830)};top:${U(290)};width:${U(740)};font-size:${U(22)};line-height:1.5;color:#dbe6ff}#evk .bs b{color:#ffe27a}
+`+'</style>');
+let EVRT=0;
+function evMenu(t,res){EVT=t;wkTouch();const w=wkSync(),tabs=[['Nhiệm Vụ Tuần',wkRdy(w)],['Vòng Quay',0],['Sắp ra mắt',0,1],['Sắp ra mắt',0,1],['Đánh Boss',0]];
+ let h='<div id="evk"><div class="in"><button class="x" data-x aria-label="Đóng"></button>';
+ h+=tabs.map((x,i)=>'<button class="evtb'+(i==t?' evon':'')+(x[2]?' dim':'')+'" data-wt="'+i+'" style="top:'+U(232+i*112)+'">'+x[0]+(x[1]?'<i></i>':'')+'</button>').join('');
+ h+='<button class="pill" data-wss style="left:'+U(1250)+';top:'+U(182)+';width:'+U(335)+';white-space:nowrap">🎁 Rương SS tự chọn: '+(SAVE.ssc|0)+(SAVE.ssc>0?' · Mở':'')+'</button>';
+ if(t==0){
+  const L=wkLeft(),dd=Math.floor(L/DAYMS),hh=Math.floor(L%DAYMS/3600000),mm=Math.floor(L%3600000/60000);
+  h+='<div class="ttl">NHIỆM VỤ TUẦN</div><div class="pill" id="wkl" style="left:'+U(880)+';top:'+U(182)+';width:'+U(350)+';font-size:'+U(18)+'">Reset sau: '+dd+' ngày '+hh+' giờ '+mm+' phút</div>';
+  h+='<div class="sub">Reset 00:00 thứ Hai theo giờ server · Làm xong thì không làm lại được cho tới khi sang tuần mới</div>';
+  const chips=(L,big)=>L.map(([k,n])=>'<span class="ch"><b>'+RI[k][0]()+' '+fmt(n)+'</b><small>'+RI[k][1]+(k=='ssc'&&big?' tự chọn':'')+'</small></span>').join('');
+  const btn=(id,ok,got)=>'<button class="cb '+(got?'d':ok?'r':'')+'" data-wc="'+id+'">'+(got?'Đã nhận':ok?'Nhận':'Chưa đạt')+'</button>';
+  WQ.forEach((q,i)=>{const v=Math.min(q.g,q.v(w)),ok=v>=q.g,got=w.got[q.id];
+   h+='<div class="evcd" style="top:'+U(262+i*122)+'"><div class="ico">'+['📅','☠️','🎫'][i]+'</div><div class="tt"><b>'+q.n+'</b><small>'+q.s+'</small><div class="pb"><i style="width:'+(v/q.g*100)+'%"></i><span>'+v+'/'+q.g+'</span></div></div><div class="rw">'+chips(q.r)+'</div>'+btn(q.id,ok,got)+'</div>'});
+  const ok=wkDone(w),got=w.got.all;
+  h+='<div class="bn"><b style="left:'+U(24)+';top:'+U(14)+';font-size:'+U(28)+';color:#ffeaaa">THƯỞNG HOÀN THÀNH TẤT CẢ</b><small style="left:'+U(24)+';top:'+U(56)+';font-size:'+U(18)+';color:#ffd2c0">Hoàn thành cả 3 nhiệm vụ để nhận thêm:</small>'
+   +'<div style="left:'+U(24)+';top:'+U(96)+';display:flex;gap:'+U(14)+'">'+chips(WALL,1)+'</div><button class="cb '+(got?'d':ok?'r':'')+'" data-wc="all" style="right:'+U(24)+';top:'+U(74)+';width:'+U(180)+';height:'+U(76)+'">'+(got?'Đã nhận':ok?'Nhận':'Chưa đạt')+'</button></div>';
+ }
+ else if(t==1){
+  h+='<div class="ttl">VÒNG QUAY CHIÊU MỘ</div><div class="sub">Dùng kim cương quay ngẫu nhiên vé chiêu mộ · '+WHCOST+' 💎 mỗi lần</div>';
+  h+='<div class="wd" id="whd" style="transform:rotate('+whRot+'deg)">'+WH.map((x,i)=>'<i style="transform:rotate('+i*60+'deg)"><b style="transform:rotate('+(-i*60)+'deg)">'+x[0]+'<small>VÉ</small></b></i>').join('')+'</div><div class="wp"></div><div class="wc pill" style="border-radius:50%;padding:0">QUAY</div>';
+  h+='<div class="pill" id="whg" style="left:'+U(520)+';top:'+U(712)+';width:'+U(260)+';font-size:'+U(20)+'">💎 '+fmt(SAVE.gems)+' &nbsp; '+TKS+' '+rtk()+'</div><div class="pill" id="whr" style="left:'+U(800)+';top:'+U(712)+';width:'+U(270)+';font-size:'+U(19)+'">Chúc may mắn!</div>';
+  h+='<button class="evgo" data-wsp style="left:'+U(598)+';top:'+U(776)+';width:'+U(384)+'">QUAY · '+WHCOST+' 💎 / lần</button>';
+  h+='<div class="wr"><div style="left:0;right:0;top:'+U(16)+';text-align:center;font-weight:900;font-size:'+U(28)+';color:#ffeaaa">TỈ LỆ TRÚNG</div>'+WH.map((x,i)=>'<div class="row" style="top:'+U(70+i*78)+'"><u style="background:'+WHC[i]+'"></u>'+x[0]+' vé<em'+(x[1]?'':' style="color:#999"')+'>'+x[1]+'%</em></div>').join('')+'<div style="left:0;right:0;top:'+U(548)+';text-align:center;font-size:'+U(16)+';color:#aac3f0">Tổng 100%</div></div>';
+ }
+ else if(t==4){
+  h+='<div class="ttl">ĐÁNH BOSS IMU</div>';
+  h+='<canvas id="evc" width="420" height="500" style="left:'+U(500)+';top:'+U(262)+';width:'+U(300)+';height:'+U(357)+'"></canvas>';
+  h+='<div class="bs">'+(res||'<p style="margin:0 0 '+U(10)+'">Máu boss <b>10.000.000</b>. Gây càng nhiều sát thương, quà càng lớn.<br>Quà: vàng, đá nâng cấp, 30% nhận tướng hạng S.</p>')+'<p style="margin:'+U(10)+' 0">Vé đánh boss: <b>'+(SAVE.tk|0)+'</b> · Tuần này đã đánh: <b>'+(w.boss|0)+'/30</b></p></div>';
+  h+='<button class="evgo" data-go style="left:'+U(830)+';top:'+U(640)+';width:'+U(330)+'">Đánh boss (1 vé)</button><button class="evgo" data-shop style="left:'+U(1180)+';top:'+U(640)+';width:'+U(300)+';background:linear-gradient(#4a86e8,#274f9c)">Mua vé</button>';
+ }
+ else{h+='<div class="ttl">SẮP RA MẮT</div><div class="sub">Sự kiện mới sẽ sớm được cập nhật</div>'}
+ h+='</div></div>';
+ evp.innerHTML=h;evp.style.display='flex';if(t==4)imuShow();
+ clearInterval(EVRT);if(t==0)EVRT=setInterval(()=>{const e=$('wkl');if(!e||evp.style.display=='none'){clearInterval(EVRT);return}const L=wkLeft();if(L<=0)return evMenu(0);e.textContent='Reset sau: '+Math.floor(L/DAYMS)+' ngày '+Math.floor(L%DAYMS/3600000)+' giờ '+Math.floor(L%3600000/60000)+' phút'},20000)}
+evOpen=function(res){evMenu(res?4:0,res)};
+evp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#evk'))return;const d=b.dataset;
+ if(d.wt!==undefined){if(whBusy)return;const t=+d.wt;if(t==2||t==3)return toast('Sắp ra mắt');evMenu(t)}
+ else if(d.wc){wkClaim(d.wc);evMenu(EVT)}
+ else if('wss' in d)ssPick();
+ else if('wsp' in d)whSpin();
+ else if(b.classList.contains('wc'))whSpin()});
+evp.addEventListener('click',e=>{if(e.target.closest('.wc'))whSpin()});
+document.querySelector('#lobby [data-s="Vòng quay"]').addEventListener('click',e=>{e.stopImmediatePropagation();evMenu(1)},true);
+wkTouch();
 </script></body></html>
