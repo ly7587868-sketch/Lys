@@ -1476,12 +1476,10 @@ function bfx(f,ds){const c=bx;
    c.save();c.globalAlpha=Math.min(1,f.t*2);c.translate(f.x,f.y-f.z);c.rotate(f.rot);c.fillStyle=f.c;c.beginPath();c.ellipse(0,0,f.s,f.s*.5*Math.abs(Math.cos(f.rot*2))+1,0,0,7);c.fill();c.restore()}}
 function bloop(){if(!bOn)return;bdraw();requestAnimationFrame(bloop)}
 const SBG=new Image();SBG.src=A+'stage-bg.webp';
-const ABG=new Image();ABG.src=A+'arena-bg.webp';ABG.onerror=()=>setTimeout(()=>toast('Thiếu file arena-bg.webp, hãy tải lên cùng thư mục với index.html'),700);
 function bdraw(){const now=performance.now(),dt=Math.min(.05,(now-bLast)/1000);bLast=now;const ds=dt*bsp,c=bx,D=bc.width/innerWidth;
   c.setTransform(D*bS,0,0,D*bS,0,0);
   if(bCam>0){bCam-=dt;c.translate((Math.random()-.5)*10,(Math.random()-.5)*10)}
-  if(DUEL&&ABG.complete&&ABG.naturalWidth){const h=Math.max(520,(bW+40)*9/16),w=h*16/9;c.drawImage(ABG,(bW-w)/2,400-h,w,h)}   // đấu trường khi Đánh / Solo bạn bè
-  else if(!BM&&SBG.complete&&SBG.naturalWidth){const h=Math.max(450,(bW+40)*841/1870),w=h*1870/841;c.drawImage(SBG,(bW-w)/2,171-h*.48,w,h)}   // boong tàu khi vượt ải
+  if(!BM&&SBG.complete&&SBG.naturalWidth){const h=Math.max(450,(bW+40)*841/1870),w=h*1870/841;c.drawImage(SBG,(bW-w)/2,171-h*.48,w,h)}   // boong tàu khi vượt ải
   else{
   const g=c.createLinearGradient(0,0,0,400);g.addColorStop(0,'#1d2240');g.addColorStop(.38,'#3a3a52');g.addColorStop(.4,'#5d5a3a');g.addColorStop(1,'#26301f');c.fillStyle=g;c.fillRect(-20,-20,bW+40,440);
   c.strokeStyle='#0003';c.lineWidth=1;for(let y=150;y<=400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(bW,y);c.stroke()}
