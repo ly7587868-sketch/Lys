@@ -671,8 +671,8 @@ function commitRun(){RUN.gear=[];const cleared=SAVE.pr[MAP.i]>=16;{const G={},ro
   SAVE.kills=(SAVE.kills||0)+(RUN.kills||0);const xp=RUN.xp,o=P.lv;gain(xp);RUN.xp=xp;RUN.up=P.lv-o;addVip(RUN.vx);svv()}
 function gain(x){RUN.xp+=x;P.xp+=x;let up=0;while(P.xp>=need()){P.xp-=need();P.lv++;up++}SAVE.lv=P.lv;SAVE.xp=P.xp;svv();return up}
 function renderMaps(){const box=$('ml');
-  if(SEL<0){box.innerHTML=MAPS.map((m,i)=>{const ok=mapOk(i),kc=300+200*i,got=(SAVE.gift||{})[i],can=SAVE.pr[i]>=16&&!got;return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'':'<span>🔒</span>')+'<div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+m.dr+'</small><em'+(can?' data-g="'+i+'"':'')+' style="display:inline-block;margin-top:6px;padding:6px 12px;border-radius:8px;font-style:normal;font-weight:700;'+(can?'background:#ffb43a;color:#3a1c00':'background:#0006;color:#ffe9b0')+'">'+(got?'✓ Đã nhận quà':can?'🎁 Bấm nhận '+kc+' 💎':'🎁 Phá ải nhận '+kc+' 💎')+'</em></div><i>'+(ok?SAVE.pr[i]+'/16':'Thắng '+MAPS[i-1].n.split(' · ')[0])+'</i></button>'}).join('')}
-  else{const m=MAPS[SEL],done=SAVE.pr[SEL];box.innerHTML='<button class="mc" data-back="1"><span>‹</span><div><b>'+m.n+'</b><small>'+m.d+'</small></div></button><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'
+  if(SEL<0){box.innerHTML=MAPS.map((m,i)=>{const ok=mapOk(i);return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'':'<span>🔒</span>')+'<div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+m.dr+'</small></div><i>'+(ok?SAVE.pr[i]+'/16':'Thắng '+MAPS[i-1].n.split(' · ')[0])+'</i></button>'}).join('')}
+  else{const m=MAPS[SEL],done=SAVE.pr[SEL],kc=300+200*SEL,got=(SAVE.gift||{})[SEL],can=done>=16&&!got;box.innerHTML='<button class="mc" data-back="1"><span>‹</span><div><b>'+m.n+'</b><small>'+m.d+'</small></div><em'+(can?' data-g="'+SEL+'"':'')+' style="margin-left:auto;flex:none;padding:8px 12px;border-radius:8px;font-style:normal;font-weight:700;font-size:13px;white-space:nowrap;'+(can?'background:#ffb43a;color:#3a1c00':'background:#0006;color:#ffe9b0')+'">'+(got?'✓ Đã nhận':can?'Nhận '+kc+' 💎':'Phá ải nhận '+kc+' 💎')+'</em></button><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'
     +m.w.map((n,r)=>{const ok=r<=done,boss=r==15;return '<button class="mc'+(ok?'':' lk')+'" data-r="'+r+'"'+(ok?'':' disabled')+' style="justify-content:center;margin:0;'+(boss?'outline:2px solid #ff5a5a':'')+'"><b>'+(r<done?'✓ ':'')+(r+1)+(boss?' Boss':'')+'</b></button>'}).join('')+'</div>'}
   box.querySelectorAll('button:not([disabled])').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const d=b.dataset,q=e.target.closest('[data-g]');
     if(q){const i=+q.dataset.g,G=SAVE.gift||(SAVE.gift={});if(!G[i]&&SAVE.pr[i]>=16){G[i]=1;SAVE.gems+=300+200*i;svv();curUp();toast('Nhận '+(300+200*i)+' 💎')}renderMaps();return}
@@ -727,13 +727,13 @@ function fmDraw(){const c=fmx,w=fmW,h=fmH,T=performance.now()/1000,s=fsc(),top=f
       c.fillStyle='#fff';c.font='bold '+Math.max(9,Math.round(21*s))+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(ROLEN[SROLE[i]],x,ly+1);c.textBaseline='alphabetic'}}}
 function fmClick(e){const r=fmc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=fsc(),ty=tileY();
   let b=-1;for(let i=0;i<6;i++)if(Math.abs(x-tileX(i))<128*s&&y>ty-200*s&&y<ty+60*s)b=i;
-  if(b<0){fSel=-1;fOpen=0}else if(fSel==b){if(SAVE.fm[b]){SAVE.fm[b]='';svv()}fSel=-1;fOpen=0}else{fSel=b;fOpen=1}
+  if(b<0)fSel=-1;else if(fSel==b){if(SAVE.fm[b]){SAVE.fm[b]='';svv()}fSel=-1}else fSel=b;
   fmRender()}
 fmc.addEventListener('pointerdown',fmClick);
 function place(k){if(!OWN.includes(k)){toast('Chưa sở hữu '+CH[k].sn+' · vào Chiêu mộ để tuyển');return}const ix=SAVE.fm.indexOf(k);
   if(ix>=0){SAVE.fm[ix]='';fSel=-1}
   else{let s=fSel;if(s<0){s=FPR(k).find(i=>!SAVE.fm[i]);if(s===undefined){toast('Đội hình đã đầy, hãy bỏ bớt 1 nhân vật');return}}
-   SAVE.fm[s]=k;fSel=-1;fOpen=0}
+   SAVE.fm[s]=k;fSel=-1}
   svv();fmRender()}
 function fmRender(){$('fm').classList.toggle('open',!!fOpen);const L=HEROI('').filter(k=>fTab<0||(fTab==2?CH[k].r==2:CH[k].r<2));
   $('fgrid').innerHTML=L.length?L.map(k=>{const c=CH[k],own=OWN.includes(k),on=SAVE.fm.includes(k);return '<div class="cd r'+c.rar+(own?'':' lkd')+(on?' on':'')+'" data-k="'+k+'"><img src="'+c.av+'" alt=""><i class="rr">'+c.rar+'</i>'+(own?'<b>'+clv(k)+'</b>':'')+'<s>'+(own?phIcon(mg(k)):'★'.repeat(c.star))+'</s>'+(on?'<u>✓</u>':'')+'</div>'}).join(''):'<div style="color:#5a3512;opacity:.8;padding:8px">Chưa có nhân vật ở hàng này.</div>';
@@ -741,7 +741,7 @@ function fmRender(){$('fm').classList.toggle('open',!!fOpen);const L=HEROI('').f
   document.querySelectorAll('#ftab .tb').forEach(b=>b.classList.toggle('on',+b.dataset.r==fTab))}
 $('fgrid').addEventListener('click',e=>{const d=e.target.closest('.cd');if(d)place(d.dataset.k)});
 document.querySelectorAll('#ftab .tb').forEach(b=>b.addEventListener('click',()=>{fTab=+b.dataset.r;fOpen=1;fmRender()}));
-function openFm(){fSel=-1;fOpen=0;fmOn=1;fmSize();fmRender();$('fm').style.display='flex'}
+function openFm(){fSel=-1;fOpen=1;fmOn=1;fmSize();fmRender();$('fm').style.display='flex'}
 function closeFm(){fmOn=0;$('fm').style.display='none'}
 $('fx').addEventListener('click',closeFm);$('chr').addEventListener('click',openFm);
 $('fgo').addEventListener('click',()=>{closeFm();startStage()});
