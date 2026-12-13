@@ -40,7 +40,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .ib img{width:100%;display:block;pointer-events:none}.ib:active{transform:scale(.92)}
 .ib em{position:absolute;right:-2px;top:-3px;min-width:16px;height:16px;border-radius:8px;background:#e33;font-style:normal;font-size:10px;line-height:16px;display:none;text-align:center}
 #bar{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:4px}
-#qs{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(100px + env(safe-area-inset-top,0px));width:158px;background:#0a1424b0;border:1px solid #ffd98a88;border-radius:8px;padding:6px 8px;font-size:11px;line-height:1.5;pointer-events:auto;cursor:pointer}
+#qs{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(100px + env(safe-area-inset-top,0px));width:132px;background:#0a1424b0;border:1px solid #ffd98a88;border-radius:8px;padding:5px 6px;font-size:10px;line-height:1.45;pointer-events:auto;cursor:pointer}
 #pick{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));width:96px;background:none;border:0;padding:0;filter:drop-shadow(0 0 10px #ff8a2a99);animation:pu 1.8s infinite ease-in-out}
 #pick img{width:100%;display:block;pointer-events:none}
 #pick:active{transform:scale(.94)}
@@ -694,7 +694,7 @@ function renderBag(){const k=Object.keys(SAVE.bag).filter(x=>SAVE.bag[x]>0&&IT[x
 // ===== Vẽ nhân vật dùng chung (sảnh, màn xếp hình) =====
 function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha!==undefined)c.globalAlpha=alpha;const b=Math.sin(T*3.2);
   if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
-  else if(k=='stussy'){stSway(c,'idle',T,ht/STF.idle[0].h)}
+  else if(k=='stussy'){c.scale(1-.012*b,1+.022*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
   else if(k=='nami'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawNM(c,'idle',nmIdle(T),ht*.9/206)}
@@ -1122,20 +1122,21 @@ const stIdlePos=T=>{const n=STF.idle.length,p=2*n-2,k=((T*5.5)%p+p)%p;return k<n
 function stAura(c,T,al){const n=STF.sm.length,pos=((T*9)%n+n)%n,a=pos|0,b=(a+1)%n,f=pos-a,G=.8;c.save();c.globalAlpha*=al;stFrame(c,'sm',a,G);if(f>.03)stFrame(c,'sm',b,G,f);c.restore()}   // khói tím dưới chân khi đủ nộ
 // Đứng/chạy: dùng 1 khung cố định (thân không đổi), chỉ uốn nhẹ phần tà áo bằng sóng sin -> không giật
 const STW=document.createElement('canvas'),STWX=STW.getContext('2d');
-function stSway(c,row,T,G){if(!(STI.complete&&STI.naturalWidth))return;const f=STF[row][0],P=8,W=f.w+P*2,H=f.h+P*2;
+function stSway(c,row,T,G){if(!(STI.complete&&STI.naturalWidth))return;const f=STF[row][0],P=12,W=f.w+P*2,H=f.h+P*2;
   if(STW.width!=W||STW.height!=H){STW.width=W;STW.height=H}const x=STWX;x.clearRect(0,0,W,H);
   const put=(sx,sy,sw,sh,dx,dy,dw)=>x.drawImage(STI,f.x+sx,f.y+sy,sw,sh,P+dx,P+dy,dw,sh);
   if(row=='idle'){const L=Math.round(f.ax-19),R=Math.round(f.ax+29);
-    for(let y=0;y<f.h;y+=2){const h=Math.min(2,f.h-y),k=Math.max(0,Math.min(1,(y-45)/110)),d=4.8*k*Math.sin(T*2.1-y*.025),e=4.8*k*Math.sin(T*2.1-y*.025-1.3);
+    for(let y=0;y<f.h;y+=2){const h=Math.min(2,f.h-y),k=Math.max(0,Math.min(1,(y-45)/110)),d=8*k*Math.sin(T*2.1-y*.025),e=8*k*Math.sin(T*2.1-y*.025-1.3);
       put(0,y,L,h,d,y,L-d);put(L,y,R-L,h,L,y,R-L);put(R,y,f.w-R,h,R,y,f.w-R+e)}}
   else{const B=Math.round(f.ax-3),Y=134;put(B,0,f.w-B,Y,B,0,f.w-B);put(0,Y,f.w,f.h-Y,0,Y,f.w);
-    for(let i=0;i<B;i+=2){const w=Math.min(2,B-i),k=1-i/B;put(i,0,w,Y,i,5*k*Math.sin(T*6+i*.07),w)}}
+    for(let i=0;i<B;i+=2){const w=Math.min(2,B-i),k=1-i/B;put(i,0,w,Y,i,8*k*Math.sin(T*6+i*.07),w)}}
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(STW,-(f.ax+P)*G,-(f.ay+P)*G,W*G,H*G);c.restore()}
 function drawStussyU(c,u,T){const G=stG(),aT=T/1000+u.t0,a=u.act;let row='idle',pos=0,ox=0;
   if(a){row=a.row;pos=a.pos}else if(u.react>0)ox=-7;else if(u.mv)row='run';
   const flip=row=='atk'||row=='rg'?-1:1;   // hàng đánh thường và nộ vẽ ngược hướng -> lật lại
   c.translate(ox*u.face,0);c.scale(u.face*flip,1);
   if(!a&&!u.mv&&u.rage>=100)stAura(c,aT,.55);
+  if(!a&&row=='idle'){const b=Math.sin(T/300+u.t0*7);c.scale(1-.012*b,1+.022*b)}
   if(!a)stSway(c,row,aT,G);else stFrame(c,row,Math.round(row=='atk'?Math.min(5,pos):pos),G)}   // không hòa 2 khung để khỏi bóng mờ, giật
 function stSmoke(f){if(!(STI.complete&&STI.naturalWidth))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),n=STF.sm.length,v=p*(n-1),i=v|0,fr=v-i,al=p<.12?p/.12:p>.7?Math.max(0,(1-p)/.3):1;
   c.save();c.translate(f.x,f.y);c.globalAlpha*=al;stFrame(c,'sm',i,f.s);if(fr>.03&&i<n-1)stFrame(c,'sm',i+1,f.s,fr);c.restore()}   // khói tím mọc lên rồi tan biến
@@ -1584,7 +1585,7 @@ function qVal(k){const Q=qc();if(k=='pw')return power();if(k=='up')Q.up=Math.max
 const qReady=()=>QS.filter(([k,,T])=>{const t=qc().got[k]|0;return t<T.length&&qVal(k)>=T[t]}).length,qDone=()=>Object.values(qc().got).reduce((a,b)=>a+b,0);
 function qHud(){if(P.lv>=3&&!SAVE.tkg){SAVE.tkg=1;SAVE.tk=(SAVE.tk|0)+10;svv();toast('Mở Chiêu mộ · tặng 10 vé 🎟')}try{const box=$('qs'),top=box.scrollTop,rdy=([k,,T])=>{const t=qc().got[k]|0;return t<T.length&&qVal(k)>=T[t]};
   $('qt').innerHTML='<small>Đã xong '+qDone()+'/'+QN+'</small>'+[...QS].sort((a,b)=>rdy(b)-rdy(a)).map(q=>{const[k,n,T]=q,t=qc().got[k]|0;if(t>=T.length)return'';const ok=rdy(q);
-    return '<div data-q="'+k+'" style="border-top:1px solid #fff2;padding:4px 0'+(ok?';color:#ffd34a':'')+'"><b>'+n+' '+fmt(T[t])+'</b><br>'+(ok?'<span style="display:inline-block;background:#ffb43a;color:#3a1c00;border-radius:6px;padding:2px 10px;font-weight:700">Nhận thưởng</span>':fmt(Math.min(qVal(k),T[t]))+'/'+fmt(T[t]))+' <small>+'+fmt(QXP*(t+1))+' EXP · '+20*(t+1)+' 💎'+(t>=2?' · 1 🎟':'')+'</small></div>'}).join('');box.scrollTop=top}catch(e){}}
+    return '<div data-q="'+k+'" style="border-top:1px solid #fff2;padding:4px 0'+(ok?';color:#ffd34a':'')+'"><b>'+n+' '+fmt(T[t])+'</b><br>'+(ok?'<span style="display:inline-block;background:#ffb43a;color:#3a1c00;border-radius:6px;padding:1px 8px;font-weight:700">Nhận</span>':fmt(Math.min(qVal(k),T[t]))+'/'+fmt(T[t]))+' <small>+'+fmt(QXP*(t+1))+' EXP · '+20*(t+1)+' 💎'+(t>=2?' · 1 🎟':'')+'</small></div>'}).join('');box.scrollTop=top}catch(e){}}
 function ovl(id,html,fn){let o=document.getElementById(id);if(!o){o=document.createElement('div');o.id=id;o.style.cssText='position:fixed;inset:0;z-index:90;background:#000b;display:flex;align-items:center;justify-content:center';document.body.appendChild(o);o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target===o||b&&b.dataset.a=='x')o.style.display='none';else if(b)o.f(b.dataset.a)})}
   o.f=fn;const sc=o.firstChild&&o.firstChild.scrollTop;o.innerHTML='<div style="background:#0f1b30;border:2px solid #ffd98a88;border-radius:12px;padding:12px;width:min(92vw,460px);max-height:86vh;overflow:auto;color:#fff;font:13px system-ui,sans-serif">'+html+'</div>';if(sc)o.firstChild.scrollTop=sc;o.style.display='flex'}
 const obt=(a,t,on)=>'<button data-a="'+a+'" style="border:0;border-radius:8px;padding:8px 12px;font-weight:700;background:'+(on?'#ffb43a':'#3a465e')+';color:'+(on?'#3a1c00':'#cfd6e6')+'">'+t+'</button>';
