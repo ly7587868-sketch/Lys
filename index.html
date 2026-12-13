@@ -1109,10 +1109,10 @@ async function aLawRage(u,f){u.rage-=100;say(u,'NỘ! ROOM','#7fe0ff');
   await tween(1800,p=>{u.act={row:'idle',i:6};o.loop=1;o.lp=p*2*L});
   // 3) Tua ngược đóng Room (cùng cỡ, chạy frame từ cuối về đầu)
   await tween(1000,p=>{o.loop=0;const e=p*p*(3-2*p);o.fi=(G-1)*(1-e);o.a=p>.88?(1-p)/.12:1});o.t=0;u.act=null}
-// ===== STUSSY (hạng SS) — sheet: stussy-sheet.png (đứng 9 · chạy 7 · tà áo 7 · nộ 5 · khói 10) =====
+// ===== STUSSY (hạng SS) — sheet: stussy-sheet.png (đứng 9 · chạy 7 · tà áo 7 · nộ 5 · khói 11) =====
 // Đứng im: thân đứng yên, chỉ tà áo bay mượt (chuyển khung có mờ dần) · Đánh thường: chạy tới quất tà áo, hút 30 nộ của địch dame cao nhất
 // Nộ: hóa cánh dơi, hoa sen (của Law) nở dưới chân đồng đội, mỗi người +50 nộ
-const STF={"idle":[{"x":0,"y":0,"w":115,"h":210,"ax":64.2,"ay":210.0},{"x":118,"y":0,"w":88,"h":210,"ax":44.9,"ay":210.0},{"x":209,"y":0,"w":73,"h":210,"ax":48.8,"ay":210.0},{"x":285,"y":0,"w":120,"h":210,"ax":70.6,"ay":210.0},{"x":408,"y":0,"w":85,"h":210,"ax":57.0,"ay":210.0},{"x":496,"y":0,"w":113,"h":210,"ax":61.6,"ay":210.0},{"x":612,"y":0,"w":104,"h":210,"ax":62.9,"ay":210.0},{"x":719,"y":0,"w":101,"h":210,"ax":58.9,"ay":210.0},{"x":823,"y":0,"w":111,"h":210,"ax":48.0,"ay":210.0}],"run":[{"x":937,"y":0,"w":135,"h":186,"ax":91.4,"ay":226.4},{"x":1075,"y":0,"w":108,"h":185,"ax":84.0,"ay":200.6},{"x":1186,"y":0,"w":110,"h":185,"ax":86.0,"ay":200.6},{"x":1299,"y":0,"w":98,"h":185,"ax":82.0,"ay":200.6},{"x":1400,"y":0,"w":93,"h":182,"ax":76.0,"ay":197.6},{"x":1496,"y":0,"w":107,"h":181,"ax":85.0,"ay":197.6},{"x":1606,"y":0,"w":181,"h":174,"ax":117.0,"ay":192.6}],"atk":[{"x":1790,"y":0,"w":96,"h":213,"ax":56.5,"ay":213.0},{"x":1889,"y":0,"w":140,"h":213,"ax":70.1,"ay":213.0},{"x":0,"y":216,"w":132,"h":212,"ax":59.1,"ay":212.0},{"x":135,"y":216,"w":122,"h":216,"ax":26.7,"ay":216.0},{"x":260,"y":216,"w":123,"h":217,"ax":56.8,"ay":217.0},{"x":386,"y":216,"w":120,"h":216,"ax":27.6,"ay":216.0},{"x":509,"y":216,"w":222,"h":215,"ax":50.5,"ay":215.0}],"rg":[{"x":734,"y":216,"w":123,"h":208,"ax":39.4,"ay":211.7},{"x":860,"y":216,"w":115,"h":216,"ax":20.1,"ay":223.9},{"x":978,"y":216,"w":120,"h":212,"ax":37.4,"ay":220.7},{"x":1101,"y":216,"w":176,"h":224,"ax":78.1,"ay":237.7},{"x":1280,"y":216,"w":191,"h":226,"ax":83.6,"ay":233.2}],"sm":[{"x":1474,"y":216,"w":126,"h":131,"ax":63.0,"ay":81.2},{"x":1603,"y":216,"w":149,"h":129,"ax":74.5,"ay":80.0},{"x":1755,"y":216,"w":129,"h":120,"ax":64.5,"ay":74.4},{"x":1887,"y":216,"w":127,"h":124,"ax":63.5,"ay":76.9},{"x":0,"y":445,"w":190,"h":145,"ax":95.0,"ay":89.9},{"x":193,"y":445,"w":133,"h":120,"ax":66.5,"ay":74.4},{"x":329,"y":445,"w":128,"h":125,"ax":64.0,"ay":77.5},{"x":460,"y":445,"w":181,"h":132,"ax":90.5,"ay":81.8},{"x":644,"y":445,"w":153,"h":128,"ax":76.5,"ay":79.4},{"x":800,"y":445,"w":140,"h":128,"ax":70.0,"ay":79.4}]};
+const STF={"idle":[{"x":0,"y":0,"w":114,"h":210,"ax":55.1,"ay":207.8},{"x":118,"y":0,"w":88,"h":210,"ax":37.3,"ay":207.8},{"x":210,"y":0,"w":93,"h":209,"ax":44.4,"ay":207.8},{"x":307,"y":0,"w":105,"h":210,"ax":48.8,"ay":207.8},{"x":416,"y":0,"w":95,"h":210,"ax":48.1,"ay":207.8},{"x":515,"y":0,"w":105,"h":211,"ax":49.2,"ay":207.8},{"x":624,"y":0,"w":111,"h":209,"ax":55.2,"ay":207.8},{"x":739,"y":0,"w":111,"h":210,"ax":50.2,"ay":207.8},{"x":854,"y":0,"w":116,"h":210,"ax":40.2,"ay":207.8}],"run":[{"x":974,"y":0,"w":135,"h":187,"ax":72.0,"ay":187.3},{"x":1113,"y":0,"w":104,"h":185,"ax":65.4,"ay":185.1},{"x":1221,"y":0,"w":101,"h":185,"ax":65.1,"ay":185.1},{"x":1326,"y":0,"w":102,"h":184,"ax":61.3,"ay":184.0},{"x":1432,"y":0,"w":100,"h":181,"ax":58.7,"ay":180.8},{"x":1536,"y":0,"w":108,"h":181,"ax":67.3,"ay":180.8},{"x":1648,"y":0,"w":171,"h":175,"ax":95.8,"ay":175.4}],"atk":[{"x":1823,"y":0,"w":131,"h":213,"ax":66.3,"ay":207.8},{"x":0,"y":217,"w":115,"h":214,"ax":50.7,"ay":207.8},{"x":119,"y":217,"w":128,"h":215,"ax":62.8,"ay":210.0},{"x":251,"y":217,"w":128,"h":220,"ax":32.6,"ay":210.0},{"x":383,"y":217,"w":133,"h":216,"ax":71.5,"ay":207.8},{"x":520,"y":217,"w":128,"h":218,"ax":33.5,"ay":208.9},{"x":652,"y":217,"w":222,"h":218,"ax":54.9,"ay":210.0}],"rg":[{"x":878,"y":217,"w":123,"h":210,"ax":55.4,"ay":208.9},{"x":1005,"y":217,"w":152,"h":218,"ax":51.5,"ay":217.6},{"x":1161,"y":217,"w":199,"h":198,"ax":63.5,"ay":198.1},{"x":1364,"y":217,"w":226,"h":214,"ax":134.0,"ay":214.3},{"x":1594,"y":217,"w":199,"h":228,"ax":93.3,"ay":228.4}],"sm":[{"x":1797,"y":217,"w":147,"h":132,"ax":73.6,"ay":83.2},{"x":0,"y":449,"w":130,"h":129,"ax":64.9,"ay":81.2},{"x":134,"y":449,"w":132,"h":121,"ax":66.0,"ay":76.4},{"x":270,"y":449,"w":115,"h":126,"ax":57.4,"ay":79.1},{"x":389,"y":449,"w":126,"h":147,"ax":62.8,"ay":92.7},{"x":519,"y":449,"w":115,"h":144,"ax":57.4,"ay":90.7},{"x":638,"y":449,"w":134,"h":127,"ax":67.1,"ay":79.8},{"x":776,"y":449,"w":123,"h":132,"ax":61.7,"ay":83.2},{"x":903,"y":449,"w":143,"h":130,"ax":71.4,"ay":81.8},{"x":1050,"y":449,"w":129,"h":130,"ax":64.4,"ay":81.8},{"x":1183,"y":449,"w":136,"h":130,"ax":68.2,"ay":81.8}]};
 const STI=new Image();STI.onerror=()=>setTimeout(()=>toast('Thiếu file stussy-sheet.png, hãy tải lên cùng thư mục với index.html'),600);STI.src=A+'stussy-sheet.png';
 const STH=112,stG=()=>STH/STF.idle[0].h;
 function stFrame(c,row,i,G,al){const R=STF[row],f=R[Math.max(0,Math.min(R.length-1,i|0))];if(!(STI.complete&&STI.naturalWidth))return;c.save();if(al!=null)c.globalAlpha*=al;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(STI,f.x,f.y,f.w,f.h,-f.ax*G,-f.ay*G,f.w*G,f.h*G);c.restore()}
@@ -1129,16 +1129,20 @@ function stSmoke(f){if(!(STI.complete&&STI.naturalWidth))return;const c=bx,p=Mat
   c.save();c.translate(f.x,f.y);c.globalAlpha*=al;stFrame(c,'sm',i,f.s);if(fr>.03&&i<n-1)stFrame(c,'sm',i+1,f.s,fr);c.restore()}   // khói tím mọc lên rồi tan biến
 // vị trí khung (số thực) theo danh sách thời lượng D (giây): mỗi khung giữ rồi hòa sang khung kế
 function stSeq(D,s){let i=0,q=s;while(i<D.length-1&&q>=D[i]){q-=D[i];i++}const e=Math.min(1,q/D[i]);return i+(i<D.length-1?e*e*(3-2*e):0)}
+// mục tiêu: địch còn sống có sát thương (công) cao nhất toàn đội, chạy thẳng tới đó
+const stTop=f=>{const l=f.filter(v=>!v.dead&&v.hp>0);return (l.length?l:f).slice().sort((a,b)=>b.atk-a.atk)[0]};
 async function aSt(u,t,f){u.rage=Math.min(300,u.rage+30);const dr=eF(u);
   await moveTo(u,t.x-95*dr,t.y);
   const D=[.1,.1,.11,.12,.14,.2,.26],tot=D.reduce((a,b)=>a+b,0);let d=0;
   await tween(tot*1000,(p,s)=>{const pos=stSeq(D,s);u.act={row:'atk',pos};
-    if(!d&&pos>=4.8){d=1;bHit(t,u.atk*1.35);ring(t.x,t.y,10,95,'#d9b8ff',.45);
-      // hút 30 nộ của tướng có sát thương cao nhất đội địch
-      const foes=f.filter(v=>!v.dead&&v.hp>0).sort((a,b)=>b.atk-a.atk),h=foes[0]||t,n=Math.min(30,Math.max(0,Math.round(h.rage)));h.rage-=n;
-      BFT.push({x:h.x,y:h.y-132,s:n>0?'-'+n+' nộ':'Hết nộ',c:'#c58bff',t:1.5});
-      BFX.push({k:'stsm',x:h.x,y:h.y+6,s:.9,t:1.2,tm:1.2});ring(h.x,h.y,8,110,'#a56bff',.7);
-      for(let q=0;q<8;q++)BFX.push({k:'pe',x:h.x,y:h.y-30,z:20,vx:(Math.random()-.5)*120,vy:(Math.random()-.5)*40,vz:70+Math.random()*120,rot:Math.random()*6,vr:(Math.random()-.5)*8,t:.8+Math.random()*.6,c:q%2?'#b98bff':'#ffffff',s:3+Math.random()*3})}});
+    if(!d&&pos>=4.8){d=1;
+      // hút 30 nộ của chính mục tiêu (địch dame cao nhất), rồi đánh
+      const r0=t.rage,n=Math.min(30,Math.max(0,Math.round(r0)));
+      bHit(t,u.atk*1.35);t.rage=Math.max(0,r0-n);   // bHit cộng 10 nộ khi trúng đòn: đặt lại để nộ địch giảm đúng n
+      ring(t.x,t.y,10,95,'#d9b8ff',.45);
+      BFT.push({x:t.x,y:t.y-132,s:n>0?'-'+n+' nộ':'Hết nộ',c:'#c58bff',t:1.5});
+      BFX.push({k:'stsm',x:t.x,y:t.y+4,s:.55,t:1.2,tm:1.2});ring(t.x,t.y,8,100,'#a56bff',.7);
+      for(let q=0;q<8;q++)BFX.push({k:'pe',x:t.x,y:t.y-30,z:20,vx:(Math.random()-.5)*120,vy:(Math.random()-.5)*40,vz:70+Math.random()*120,rot:Math.random()*6,vr:(Math.random()-.5)*8,t:.8+Math.random()*.6,c:q%2?'#b98bff':'#ffffff',s:3+Math.random()*3})}});
   await sleep(120);u.act=null;await back(u)}
 async function aStRage(u,f){u.rage-=100;say(u,'NỘ! HOA SEN CÁNH DƠI','#c58bff');
   // biến hình cánh dơi (5 khung) · khói tím bốc lên dưới chân
@@ -1232,7 +1236,7 @@ async function act(u,f){bRageAct=u.rage>=100;
   if(u.k=='hawkins')return u.rage>=100?aHKRage(u,f):aHK(u,pickFront(f));
   if(u.k=='lucciawa')return u.rage>=100?aLARage(u,f):aLA(u,f);
   if(u.k=='law')return u.rage>=100?aLawRage(u,f):aLaw(u,pickFront(f));
-  if(u.k=='stussy')return u.rage>=100?aStRage(u,f):aSt(u,pickFront(f),f);
+  if(u.k=='stussy')return u.rage>=100?aStRage(u,f):aSt(u,stTop(f),f);
   if(MOB[u.k])return aMob(u,pickFront(f));
   if(u.k=='katakuri')return u.rage>=100?aKTRage(u,f):aKT(u,pickFront(f));
   if(u.k=='whitebeard')return u.rage>=100?aWBRage(u,f):aWB(u,pickFront(f));
