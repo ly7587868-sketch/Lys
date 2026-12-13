@@ -325,6 +325,10 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .php span{display:flex;flex-direction:column;align-items:center;font-size:10px;opacity:.95;line-height:1.2}.php span b{font-size:13px;color:#ffe9a8}
 .phq{background:#0005;border:1px solid #fff3;border-radius:8px;padding:6px 8px;font-size:11.5px;line-height:1.6;display:flex;flex-direction:column}
 .phq div{display:flex;justify-content:space-between;gap:8px}.phq .ok{color:#7dff8a}.phq .bad{color:#ff8a8a}
+/* nhiệm vụ cuộn ngoài sảnh, Kết bạn nằm dưới */
+#qs{bottom:calc(122px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#qs *{touch-action:pan-y}
+#frb{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 /* màn xếp đội trên nền bến tàu */
 #fmc{position:absolute;inset:0}
 #fx{width:36px;height:36px;background:#5a3418;border:2px solid #b07a3c;color:#ffe2a0;font-size:20px}
@@ -385,7 +389,7 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <div id="auth"><div class="pn" id="authp"><h3 style="justify-content:center">One Piece Đại Chiến</h3>
 <div id="atab"><button class="on" data-m="in">Đăng nhập</button><button data-m="up">Đăng ký</button></div>
 <input id="an" placeholder="Tên tài khoản" maxlength="14" autocomplete="username"><input id="ap" type="password" placeholder="Mật khẩu" autocomplete="current-password"><input id="ap2" type="password" placeholder="Nhập lại mật khẩu" style="display:none" autocomplete="new-password">
-<button id="ago">Đăng nhập</button><div id="am"></div><small>Tên đăng nhập cố định. Tên hiển thị trong game được đổi miễn phí 1 lần, những lần sau tốn 150 💎. Tên không được trùng nhau.</small></div></div>
+<button id="ago">Đăng nhập</button><div id="am"></div><small></small></div></div>
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại</div>
 <script>
 const A="";
@@ -531,8 +535,8 @@ const isAdmin=()=>!!ACC&&(!!ACC.adm||nkey(ACC.name)==='lys');   // tên ĐĂNG N
 const SAVE={gold:0,gems:0,bag:{},q:0,kills:0};try{Object.assign(SAVE,JSON.parse(lsg('sv:'+UID)||'{}'))}catch(e){}SAVE.eq=SAVE.eq||{};SAVE.eqi=SAVE.eqi||{};
 const svv=()=>{if(UID){SAVE.ts=Date.now();lss('sv:'+UID,JSON.stringify(SAVE));CD=1}};
 const PR={name:'LongOi',renamed:0};try{Object.assign(PR,JSON.parse(lsg('prof:'+UID)||'{}'))}catch(e){}if(ACC)PR.name=(API&&tok())?(PR.dn||ACC.dn||ACC.name):ACC.name;
-const P={name:String(PR.name||'LongOi').slice(0,14),lv:Math.min(50,Math.max(1,SAVE.lv|0||1)),xp:SAVE.xp||0};
-const need=()=>30+P.lv*30;
+const P={name:String(PR.name||'LongOi').slice(0,14),lv:Math.max(1,SAVE.lv|0||1),xp:SAVE.xp||0};
+const needAt=L=>L<15?30+L*30:L<50?30+L*30+(L-14)*60:5000+(L-50)*500,need=()=>needAt(P.lv);
 // nhân vật: r = hàng sở trường (0 sau, 1 giữa, 2 trước)
 const CH={
  luffy:{n:'Luffy Mũ Rơm',sn:'Luffy',r:2,rar:'A',hp:1200,atk:130,star:3,av:A+'luffy-avatar.jpg',art:'luffy-art.jpg',z:'width:220%;left:-77%;top:-2%',el:'nn',
@@ -669,7 +673,7 @@ function commitRun(){RUN.gear=[];const cleared=MAP.r<SAVE.pr[MAP.i];{const G={},
   RUN.vx=0;{const Q=qc();Q.kill+=RUN.kills||0;Q.win++;if(MAP.r==15)Q.boss++}
   SAVE.gold+=RUN.gold;SAVE.gems+=RUN.gems;for(const id in RUN.it)SAVE.bag[id]=(SAVE.bag[id]||0)+RUN.it[id];
   SAVE.kills=(SAVE.kills||0)+(RUN.kills||0);const xp=RUN.xp,o=P.lv;gain(xp);RUN.xp=xp;RUN.up=P.lv-o;svv()}
-function gain(x){RUN.xp+=x;P.xp+=x;let up=0;while(P.lv<50&&P.xp>=need()){P.xp-=need();P.lv++;up++}if(P.lv>=50)P.xp=0;SAVE.lv=P.lv;SAVE.xp=P.xp;svv();return up}
+function gain(x){RUN.xp+=x;P.xp+=x;let up=0;while(P.xp>=need()){P.xp-=need();P.lv++;up++}SAVE.lv=P.lv;SAVE.xp=P.xp;svv();return up}
 function renderMaps(){const box=$('ml');
   if(SEL<0){box.innerHTML=MAPS.map((m,i)=>{const ok=mapOk(i);return '<button class="mc'+(ok?'':' lk')+'" data-i="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'':'<span>🔒</span>')+'<div><b>'+m.n+'</b><small>'+m.d+' · Rơi: '+m.dr+'</small></div><i>'+(ok?SAVE.pr[i]+'/16':'Thắng '+MAPS[i-1].n.split(' · ')[0])+'</i></button>'}).join('')}
   else{const m=MAPS[SEL],done=SAVE.pr[SEL],kc=300+200*SEL,got=(SAVE.gift||{})[SEL],can=done>=16&&!got;box.innerHTML='<button class="mc" data-back="1"><span>‹</span><div><b>'+m.n+'</b><small>'+m.d+'</small></div><em'+(can?' data-g="'+SEL+'"':'')+' style="margin-left:auto;flex:none;padding:8px 12px;border-radius:8px;font-style:normal;font-weight:700;font-size:13px;white-space:nowrap;'+(can?'background:#ffb43a;color:#3a1c00':'background:#0006;color:#ffe9b0')+'">'+(got?'✓ Đã nhận':can?'Nhận '+kc+' 💎':'Phá ải nhận '+kc+' 💎')+'</em></button><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'
@@ -769,7 +773,7 @@ function bHit(t,d,big){let dg=0;   // Katakuri: 12% né. Đòn thường: trư�
   if(t.k=='luffy'&&!t.side){d=Math.max(1,Math.round(d*.25));t.react=.8;tag=' (x0,25)';t.rage=Math.min(300,t.rage+20)}else{t.rage=Math.min(300,t.rage+10);if(t.k=='chopper'||t.k=='whitebeard'||t.k=='zoro'||t.k=='marco'||t.k=='mihawk'||t.k=='katakuri'||t.k=='hawkins'||ADM[t.k])t.react=.3}
   t.hp=Math.max(0,t.hp-d);t.shake=.25;if(big)bCam=.35;BFT.push({x:t.x,y:t.y-105,s:'-'+d+tag,c:t.k=='luffy'?'#9fe3ff':t.side?'#fff':'#ff9a9a',t:1});
   if(!t.hp&&!t.dead&&t.k=='hawkins'&&hkSwap(t))return;
-  if(!t.hp&&!t.dead){t.dead=1;t.dt=bTurn;if(t.side){const g=award(t),ex=Math.max(1,Math.round(t.xp/10));RUN.xp+=ex;BFT.push({x:t.x,y:t.y-128,s:'+'+g+' vàng  +'+ex+' EXP',c:'#ffd34a',t:1.5})}}}
+  if(!t.hp&&!t.dead){t.dead=1;t.dt=bTurn;if(t.side){const g=award(t),ex=Math.max(1,Math.round(t.xp/(P.lv<15?10:25)));RUN.xp+=ex;BFT.push({x:t.x,y:t.y-128,s:'+'+g+' vàng  +'+ex+' EXP',c:'#ffd34a',t:1.5})}}}
 const moveTo=async(u,x,y)=>{const x0=u.x,y0=u.y,d=Math.hypot(x-x0,y-y0);if(d<2)return;u.face=Math.abs(x-x0)>4?Math.sign(x-x0):eF(u);u.mv=1;await tween(Math.max(280,d*1.1),p=>{u.x=x0+(x-x0)*p;u.y=y0+(y-y0)*p;u.mp=p*d/36});u.mv=null;u.face=eF(u)};
 const back=u=>moveTo(u,u.hx,u.hy);
 // --- Luffy: thường = Súng cao su; nộ = Gear 3 ---
@@ -1511,17 +1515,18 @@ $('zq1').addEventListener('click',()=>zAsk(1));$('zq10').addEventListener('click
 // ===== NHIỆM VỤ + MỞ KHOÁ =====
 const spMax=()=>vipLv()>=5&&P.lv>=5?3:P.lv>=5?2:1;
 const QS=[['kill','Hạ quái (thắng trận)',[10,30,80,150,300,500]],['win','Thắng vòng ải',[3,10,25,50,100]],['boss','Thắng Boss ải',[1,3,6,12]],['merge','Ghép trang bị',[1,3,8,15,30]],['up','Nâng cấp tướng (lần)',[5,20,60,150,300]],['pro','Nâng phẩm tướng',[1,3,6,10]],['rec','Chiêu mộ',[1,10,30,60,100]],['ult','Dùng nộ',[3,10,30,60,100]],['pw','Đạt lực chiến',[20000,50000,100000,160000,250000]]];
-const QN=QS.reduce((a,q)=>a+q[2].length,0),QXP=Math.ceil(38220/QS.reduce((a,q)=>a+q[2].length*(q[2].length+1)/2,0));   // làm hết = Lv50
+const QN=QS.reduce((a,q)=>a+q[2].length,0),QXP=Math.ceil(Array.from({length:49},(_,i)=>needAt(i+1)).reduce((a,b)=>a+b,0)/QS.reduce((a,q)=>a+q[2].length*(q[2].length+1)/2,0));   // làm hết = Lv50
 function qc(){return SAVE.qc||(SAVE.qc={kill:SAVE.kills||0,win:(SAVE.pr||[]).reduce((a,b)=>a+b,0),boss:(SAVE.pr||[]).filter(v=>v>=16).length,merge:0,up:0,pro:0,rec:0,ult:0,got:{}})}
 function qVal(k){const Q=qc();if(k=='pw')return power();if(k=='up')Q.up=Math.max(Q.up,Object.values(SAVE.up||{}).reduce((a,b)=>a+(b|0),0));return Q[k]|0}
 const qReady=()=>QS.filter(([k,,T])=>{const t=qc().got[k]|0;return t<T.length&&qVal(k)>=T[t]}).length,qDone=()=>Object.values(qc().got).reduce((a,b)=>a+b,0);
-function qHud(){if(P.lv>=3&&!SAVE.tkg){SAVE.tkg=1;SAVE.tk=(SAVE.tk|0)+10;svv();toast('Mở Chiêu mộ · tặng 10 vé 🎟')}try{const r=qReady();$('qt').textContent='Đã xong '+qDone()+'/'+QN+(r?' · '+r+' quà chờ nhận':'')}catch(e){}}
+function qHud(){if(P.lv>=3&&!SAVE.tkg){SAVE.tkg=1;SAVE.tk=(SAVE.tk|0)+10;svv();toast('Mở Chiêu mộ · tặng 10 vé 🎟')}try{const box=$('qs'),top=box.scrollTop,rdy=([k,,T])=>{const t=qc().got[k]|0;return t<T.length&&qVal(k)>=T[t]};
+  $('qt').innerHTML='<small>Đã xong '+qDone()+'/'+QN+'</small>'+[...QS].sort((a,b)=>rdy(b)-rdy(a)).map(q=>{const[k,n,T]=q,t=qc().got[k]|0;if(t>=T.length)return'';const ok=rdy(q);
+    return '<div data-q="'+k+'" style="border-top:1px solid #fff2;padding:4px 0'+(ok?';color:#ffd34a':'')+'"><b>'+n+' '+fmt(T[t])+'</b><br>'+(ok?'<span style="display:inline-block;background:#ffb43a;color:#3a1c00;border-radius:6px;padding:2px 10px;font-weight:700">Nhận thưởng</span>':fmt(Math.min(qVal(k),T[t]))+'/'+fmt(T[t]))+' <small>+'+fmt(QXP*(t+1))+' EXP · '+20*(t+1)+' 💎'+(t>=2?' · 1 🎟':'')+'</small></div>'}).join('');box.scrollTop=top}catch(e){}}
 function ovl(id,html,fn){let o=document.getElementById(id);if(!o){o=document.createElement('div');o.id=id;o.style.cssText='position:fixed;inset:0;z-index:90;background:#000b;display:flex;align-items:center;justify-content:center';document.body.appendChild(o);o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target===o||b&&b.dataset.a=='x')o.style.display='none';else if(b)o.f(b.dataset.a)})}
   o.f=fn;const sc=o.firstChild&&o.firstChild.scrollTop;o.innerHTML='<div style="background:#0f1b30;border:2px solid #ffd98a88;border-radius:12px;padding:12px;width:min(92vw,460px);max-height:86vh;overflow:auto;color:#fff;font:13px system-ui,sans-serif">'+html+'</div>';if(sc)o.firstChild.scrollTop=sc;o.style.display='flex'}
 const obt=(a,t,on)=>'<button data-a="'+a+'" style="border:0;border-radius:8px;padding:8px 12px;font-weight:700;background:'+(on?'#ffb43a':'#3a465e')+';color:'+(on?'#3a1c00':'#cfd6e6')+'">'+t+'</button>';
-function qOpen(){ovl('qm','<div style="display:flex;justify-content:space-between;align-items:center"><b>Nhiệm vụ '+qDone()+'/'+QN+'</b>'+obt('x','✕')+'</div>'+QS.map(([k,n,T])=>{const t=qc().got[k]|0,end=t>=T.length,i=Math.min(t,T.length-1),v=Math.min(qVal(k),T[i]),ok=!end&&v>=T[i];return '<div style="display:flex;gap:8px;align-items:center;border-top:1px solid #fff2;padding:7px 0"><div style="flex:1"><b>'+n+' '+fmt(T[i])+'</b> <small>(bậc '+(i+1)+'/'+T.length+')</small><br><small>'+fmt(v)+'/'+fmt(T[i])+' · +'+QXP*(i+1)+' EXP · +'+20*(i+1)+' 💎 · +'+500*(i+1)+' 🪙'+(i>=2?' · +1 🎟':'')+'</small></div>'+(end?'✓':obt(k,ok?'Nhận':'Chưa đạt',ok))+'</div>'}).join(''),
-  k=>{const q=QS.find(a=>a[0]==k),t=qc().got[k]|0;if(!q||t>=q[2].length||qVal(k)<q[2][t])return;qc().got[k]=t+1;SAVE.gems+=20*(t+1);SAVE.gold+=500*(t+1);if(t>=2)SAVE.tk=(SAVE.tk|0)+1;const o=P.lv;gain(QXP*(t+1));if(P.lv>o)toast('Lên cấp '+P.lv+'!');svv();curUp();hudUp();qOpen()})}
-$('qs').addEventListener('click',qOpen);
+function qClaim(k){const q=QS.find(a=>a[0]==k),t=qc().got[k]|0;if(!q||t>=q[2].length||qVal(k)<q[2][t])return;qc().got[k]=t+1;SAVE.gems+=20*(t+1);SAVE.gold+=500*(t+1);if(t>=2)SAVE.tk=(SAVE.tk|0)+1;const o=P.lv;gain(QXP*(t+1));toast(P.lv>o?'Lên cấp '+P.lv+'!':'Đã nhận thưởng');svv();curUp();hudUp()}
+$('qs').addEventListener('click',e=>{const d=e.target.closest('[data-q]');if(d)qClaim(d.dataset.q)});
 function zAsk(n){const c=n==1?ZC1:ZC10,h=SAVE.tk|0;ovl('za','<b>Chiêu mộ x'+n+'</b><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'+obt('t','Dùng '+n+' vé 🎟 (có '+h+')',h>=n)+obt('k','Dùng '+fmt(c)+' 💎',SAVE.gems>=c)+obt('x','Huỷ')+'</div>',a=>{$('za').style.display='none';zRecruit(n,a=='t')})}
 qHud();
 // ===== Sảnh =====
