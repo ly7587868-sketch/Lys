@@ -206,15 +206,28 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 .cd .lki{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:18px}
 #nmw{display:flex;align-items:center;gap:4px;min-width:0}
 #adm{display:none;font:900 9px/13px system-ui,sans-serif;color:#fff;padding:0 5px;border-radius:8px;border:1px solid #ffd35a;background:linear-gradient(#ff6a3a,#b0102a);text-shadow:0 1px 1px #000;letter-spacing:.3px}
-#auth{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 0,#1b2a4a,#0a0e1b 75%);padding:10px}
-#auth *{touch-action:auto;-webkit-user-select:auto;user-select:auto}
-#authp{width:min(360px,94vw);padding:14px}
-#atab{display:flex;gap:6px;margin:4px 0 8px}
-#atab button{flex:1;padding:8px;border-radius:10px;border:2px solid #7b4d22;background:#f3d9a4;color:#5a3512;font:800 13px system-ui,sans-serif}
-#atab button.on{background:#ffcf4a;color:#3d2300}
-#auth input{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #fff6;background:#0007;color:#fff;font-size:14px;margin:4px 0}
-#ago{width:100%;padding:10px;margin-top:6px;border-radius:10px;border:0;background:#e0a030;color:#201000;font-weight:800;font-size:14px}
-#am{min-height:16px;margin-top:6px;font-size:12px;color:#ffb0a0}#auth small{display:block;margin-top:6px;opacity:.7;font-size:11px;line-height:1.4}
+#auth{position:fixed;inset:0;z-index:200;display:none;overflow:auto;background:#0b0a1c}
+#auth *{touch-action:auto;-webkit-user-select:auto;user-select:auto;box-sizing:border-box}
+#authp{--w:min(max(100vw,222.47vh),200vw);--w:min(max(100vw,222.47lvh),200vw);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.4495);transform:translate(-50%,-50%);background:url(dang-nhap.jpg) center/100% 100% no-repeat;font-family:system-ui,sans-serif}
+#authp.up{background-image:url(dang-ky.jpg)}
+#authp>*,#atab button{position:absolute;margin:0}
+#authp>#atab{position:static}
+#atab button{display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:99px;border:2px solid #b9831f;background:linear-gradient(#2c2622,#141110);color:#fff;font:800 calc(var(--w)*.0165) system-ui,sans-serif;padding:0}
+#atab button.on{border-color:#fff3a0;background:linear-gradient(#fff27a,#ffc414);color:#241400;box-shadow:0 0 14px #ffc933aa}
+#atab svg{width:1.25em;height:1.25em;fill:currentColor}
+#atab button[data-m=in]{left:30.46%;top:29.61%;width:19.45%;height:9.27%}
+#atab button[data-m=up]{left:50.45%;top:29.61%;width:19.03%;height:9.27%}
+#auth input{border:0;outline:0;background:transparent;color:#fff;padding:0;border-radius:8px;font-size:calc(var(--w)*.0155)}
+#auth input::placeholder{color:#9b948c}
+#an{left:34.85%;top:42.57%;width:33.14%;height:8.56%}
+#ap{left:34.85%;top:54.10%;width:33.14%;height:8.56%}
+#ap2{left:34.85%;top:65.76%;width:33.14%;height:8.56%}
+#ago{left:32.71%;top:65.64%;width:31.53%;height:11.30%;border:0;border-radius:99px;background:transparent;color:#1c0f00;font:900 calc(var(--w)*.0205) system-ui,sans-serif;padding:0 0 0 8%}
+#ago:active{background:#fff4}#ago:disabled{opacity:.6}
+#authp.up #ago{top:77.29%}
+#am{left:30.46%;top:77.88%;width:39.02%;height:4.99%;text-align:center;color:#ffb0a0;font-size:calc(var(--w)*.012);text-shadow:0 1px 3px #000}
+#authp.up #am{top:89.54%}
+#authp>small{display:none}
 #adp{display:none;margin-top:12px;padding:10px;border:2px solid #ff6a3a;border-radius:10px;background:#2a1010}
 #adp b.t{color:#ffd35a}#adp select,#adp input{width:100%;padding:8px;border-radius:8px;border:1px solid #fff6;background:#0007;color:#fff;font-size:13px;margin:4px 0}
 #adp .ar{display:flex;gap:6px;margin-top:4px}#adp button{flex:1;padding:8px 4px;border-radius:8px;border:0;background:#ff8a3a;color:#200;font-weight:800;font-size:12px}
@@ -386,8 +399,8 @@ canvas#g{position:fixed;inset:0;width:100%;height:100%}
 <select id="adt"></select><input id="adn" type="number" value="100" inputmode="numeric">
 <div class="ar"><button id="adg">Nhận</button><button id="adh">Mở hết tướng</button><button id="adi">Vật phẩm +99</button></div></div>
 <button id="plo">Đăng xuất</button></div></div>
-<div id="auth"><div class="pn" id="authp"><h3 style="justify-content:center">One Piece Đại Chiến</h3>
-<div id="atab"><button class="on" data-m="in">Đăng nhập</button><button data-m="up">Đăng ký</button></div>
+<div id="auth"><div id="authp">
+<div id="atab"><button class="on" data-m="in"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-6 4-9 10-9s10 3 10 9z"/></svg>Đăng nhập</button><button data-m="up"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="5"/><path d="M0 22c0-6 3-9 9-9s9 3 9 9zM18 6h2v3h3v2h-3v3h-2v-3h-3V9h3z"/></svg>Đăng ký</button></div>
 <input id="an" placeholder="Tên tài khoản" maxlength="14" autocomplete="username"><input id="ap" type="password" placeholder="Mật khẩu" autocomplete="current-password"><input id="ap2" type="password" placeholder="Nhập lại mật khẩu" style="display:none" autocomplete="new-password">
 <button id="ago">Đăng nhập</button><div id="am"></div><small></small></div></div>
 <div id="msg"></div><div id="rot" style="position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;z-index:99">Hãy xoay ngang điện thoại</div>
@@ -694,7 +707,7 @@ function renderBag(){const k=Object.keys(SAVE.bag).filter(x=>SAVE.bag[x]>0&&IT[x
 // ===== Vẽ nhân vật dùng chung (sảnh, màn xếp hình) =====
 function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha!==undefined)c.globalAlpha=alpha;const b=Math.sin(T*3.2);
   if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
-  else if(k=='stussy'){c.scale(1-.012*b,1+.022*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
+  else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
   else if(k=='nami'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawNM(c,'idle',nmIdle(T),ht*.9/206)}
@@ -1122,21 +1135,21 @@ const stIdlePos=T=>{const n=STF.idle.length,p=2*n-2,k=((T*5.5)%p+p)%p;return k<n
 function stAura(c,T,al){const n=STF.sm.length,pos=((T*9)%n+n)%n,a=pos|0,b=(a+1)%n,f=pos-a,G=.8;c.save();c.globalAlpha*=al;stFrame(c,'sm',a,G);if(f>.03)stFrame(c,'sm',b,G,f);c.restore()}   // khói tím dưới chân khi đủ nộ
 // Đứng/chạy: dùng 1 khung cố định (thân không đổi), chỉ uốn nhẹ phần tà áo bằng sóng sin -> không giật
 const STW=document.createElement('canvas'),STWX=STW.getContext('2d');
-function stSway(c,row,T,G){if(!(STI.complete&&STI.naturalWidth))return;const f=STF[row][0],P=12,W=f.w+P*2,H=f.h+P*2;
+function stSway(c,row,T,G){if(!(STI.complete&&STI.naturalWidth))return;const f=STF[row][0],P=16,W=f.w+P*2,H=f.h+P*2;
   if(STW.width!=W||STW.height!=H){STW.width=W;STW.height=H}const x=STWX;x.clearRect(0,0,W,H);
   const put=(sx,sy,sw,sh,dx,dy,dw)=>x.drawImage(STI,f.x+sx,f.y+sy,sw,sh,P+dx,P+dy,dw,sh);
   if(row=='idle'){const L=Math.round(f.ax-19),R=Math.round(f.ax+29);
-    for(let y=0;y<f.h;y+=2){const h=Math.min(2,f.h-y),k=Math.max(0,Math.min(1,(y-45)/110)),d=8*k*Math.sin(T*2.1-y*.025),e=8*k*Math.sin(T*2.1-y*.025-1.3);
+    for(let y=0;y<f.h;y+=2){const h=Math.min(2,f.h-y),k=Math.max(0,Math.min(1,(y-45)/110)),d=12*k*Math.sin(T*2.1-y*.025),e=12*k*Math.sin(T*2.1-y*.025-1.3);
       put(0,y,L,h,d,y,L-d);put(L,y,R-L,h,L,y,R-L);put(R,y,f.w-R,h,R,y,f.w-R+e)}}
   else{const B=Math.round(f.ax-3),Y=134;put(B,0,f.w-B,Y,B,0,f.w-B);put(0,Y,f.w,f.h-Y,0,Y,f.w);
-    for(let i=0;i<B;i+=2){const w=Math.min(2,B-i),k=1-i/B;put(i,0,w,Y,i,8*k*Math.sin(T*6+i*.07),w)}}
+    for(let i=0;i<B;i+=2){const w=Math.min(2,B-i),k=1-i/B;put(i,0,w,Y,i,11*k*Math.sin(T*6+i*.07),w)}}
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(STW,-(f.ax+P)*G,-(f.ay+P)*G,W*G,H*G);c.restore()}
 function drawStussyU(c,u,T){const G=stG(),aT=T/1000+u.t0,a=u.act;let row='idle',pos=0,ox=0;
   if(a){row=a.row;pos=a.pos}else if(u.react>0)ox=-7;else if(u.mv)row='run';
   const flip=row=='atk'||row=='rg'?-1:1;   // hàng đánh thường và nộ vẽ ngược hướng -> lật lại
   c.translate(ox*u.face,0);c.scale(u.face*flip,1);
   if(!a&&!u.mv&&u.rage>=100)stAura(c,aT,.55);
-  if(!a&&row=='idle'){const b=Math.sin(T/300+u.t0*7);c.scale(1-.012*b,1+.022*b)}
+  if(!a&&row=='idle'){const b=Math.sin(T/300+u.t0*7);c.scale(1-.005*b,1+.009*b)}
   if(!a)stSway(c,row,aT,G);else stFrame(c,row,Math.round(row=='atk'?Math.min(5,pos):pos),G)}   // không hòa 2 khung để khỏi bóng mờ, giật
 function stSmoke(f){if(!(STI.complete&&STI.naturalWidth))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),n=STF.sm.length,v=p*(n-1),i=v|0,fr=v-i,al=p<.12?p/.12:p>.7?Math.max(0,(1-p)/.3):1;
   c.save();c.translate(f.x,f.y);c.globalAlpha*=al;stFrame(c,'sm',i,f.s);if(fr>.03&&i<n-1)stFrame(c,'sm',i+1,f.s,fr);c.restore()}   // khói tím mọc lên rồi tan biến
@@ -1752,7 +1765,7 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
 // ===== Đăng nhập / đăng ký =====
 (function(){const au=$('auth');if(ACC)return;au.style.display='flex';let mode='in';const am=$('am'),msg=t=>am.textContent=t;
   document.querySelectorAll('#atab button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#atab button').forEach(x=>x.classList.toggle('on',x===b));
-   $('ap2').style.display=mode=='up'?'block':'none';$('ago').textContent=mode=='up'?'Tạo tài khoản':'Đăng nhập';$('ap').autocomplete=mode=='up'?'new-password':'current-password';msg('')}));
+   $('ap2').style.display=mode=='up'?'block':'none';$('authp').classList.toggle('up',mode=='up');$('ago').textContent=mode=='up'?'Tạo tài khoản':'Đăng nhập';$('ap').autocomplete=mode=='up'?'new-password':'current-password';msg('')}));
   function go(){const nm=$('an').value.trim().replace(/\s+/g,' '),pw=$('ap').value,k=nkey(nm);
    if(nm.length<3||nm.length>14)return msg('Tên phải từ 3 đến 14 ký tự.');
    if(API)return srvGo(nm,pw,k);
