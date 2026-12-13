@@ -1476,10 +1476,12 @@ function bfx(f,ds){const c=bx;
    c.save();c.globalAlpha=Math.min(1,f.t*2);c.translate(f.x,f.y-f.z);c.rotate(f.rot);c.fillStyle=f.c;c.beginPath();c.ellipse(0,0,f.s,f.s*.5*Math.abs(Math.cos(f.rot*2))+1,0,0,7);c.fill();c.restore()}}
 function bloop(){if(!bOn)return;bdraw();requestAnimationFrame(bloop)}
 const SBG=new Image();SBG.src=A+'stage-bg.webp';
+const ABG=new Image();ABG.src=A+'arena-bg.webp';ABG.onerror=()=>setTimeout(()=>toast('Thiếu file arena-bg.webp, hãy tải lên cùng thư mục với index.html'),700);
 function bdraw(){const now=performance.now(),dt=Math.min(.05,(now-bLast)/1000);bLast=now;const ds=dt*bsp,c=bx,D=bc.width/innerWidth;
   c.setTransform(D*bS,0,0,D*bS,0,0);
   if(bCam>0){bCam-=dt;c.translate((Math.random()-.5)*10,(Math.random()-.5)*10)}
-  if(!BM&&SBG.complete&&SBG.naturalWidth){const h=Math.max(450,(bW+40)*841/1870),w=h*1870/841;c.drawImage(SBG,(bW-w)/2,171-h*.48,w,h)}   // boong tàu khi vượt ải
+  if(DUEL&&ABG.complete&&ABG.naturalWidth){const h=Math.max(520,(bW+40)*9/16),w=h*16/9;c.drawImage(ABG,(bW-w)/2,400-h,w,h)}   // đấu trường khi Đánh / Solo bạn bè
+  else if(!BM&&SBG.complete&&SBG.naturalWidth){const h=Math.max(450,(bW+40)*841/1870),w=h*1870/841;c.drawImage(SBG,(bW-w)/2,171-h*.48,w,h)}   // boong tàu khi vượt ải
   else{
   const g=c.createLinearGradient(0,0,0,400);g.addColorStop(0,'#1d2240');g.addColorStop(.38,'#3a3a52');g.addColorStop(.4,'#5d5a3a');g.addColorStop(1,'#26301f');c.fillStyle=g;c.fillRect(-20,-20,bW+40,440);
   c.strokeStyle='#0003';c.lineWidth=1;for(let y=150;y<=400;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(bW,y);c.stroke()}
@@ -1943,7 +1945,7 @@ async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
   if(tab=='pl'){h+='<div class="fq"><input id="frq" placeholder="Tìm theo tên" value="'+esc(q)+'" maxlength="14"><button class="frbtn go" data-a="find">Tìm</button></div>';
    (PL?PL.list:[]).forEach(p=>{h+=row(p,p.rel=='friend'?'<small>Bạn bè</small>':p.rel=='sent'?'<small>Đã gửi</small>':p.rel=='received'?B('acc',p.name,'Đồng ý','go'):B('add',p.name,'Kết bạn','go'))});
    if(PL&&!PL.list.length)h+='<p>Không có ai.</p>'}
-  else if(tab=='fr'){fl.forEach(p=>{h+=row(p,B('fight',p.name,'⚔ Đánh','go')+B('duel',p.name,'🤝 Solo','go')+B('del',p.name,'Xóa'))});if(!fl.length)h+='<p>Chưa có bạn bè. Qua tab Người chơi để kết bạn.</p>'}
+  else if(tab=='fr'){fl.forEach(p=>{h+=row(p,B('fight',p.name,'⚔ Đánh','go')+B('duel',p.name,'⚔ Solo','go')+B('del',p.name,'Xóa'))});if(!fl.length)h+='<p>Chưa có bạn bè. Qua tab Người chơi để kết bạn.</p>'}
   else{inc.forEach(p=>{h+=row(p,B('acc',p.name,'Đồng ý','go')+B('no',p.name,'Từ chối'))});if(!inc.length)h+='<p>Không có lời mời nào.</p>'}
   h+='<div class="fmg">'+esc(msg)+'</div><button class="frbtn" data-a="rf">Làm mới</button>';
   c.innerHTML=h}
@@ -1968,7 +1970,7 @@ async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
   const M={add:['/friend/request','Đã gửi lời mời cho '+n],acc:['/friend/accept','Đã kết bạn với '+n],no:['/friend/decline','Đã từ chối lời mời.'],del:['/friend/remove','Đã xóa khỏi danh sách.']}[a];
   if(!M){t.disabled=false;return}
   const r=await net(M[0],{name:n});await load();msg=r.ok?M[1]:(r.error||'Có lỗi xảy ra.');render()});
- window.frResult=(nm,win,sy)=>{c.innerHTML=head+'<div style="text-align:center"><div style="font-size:34px;font-weight:900;color:'+(win?'#ffd35a':'#ff7a7a')+'">'+(win?'CHIẾN THẮNG!':'THẤT BẠI...')+'</div><p>'+(sy?'Solo':'Đánh')+' với <b>'+esc(nm)+'</b></p><button class="frbtn go" data-a="'+(sy?'duel':'fight')+'" data-n="'+esc(nm)+'">'+(sy?'🤝 Mời solo lại':'⚔ Đấu lại')+'</button><button class="frbtn" data-x>Đóng</button></div>';ov.style.display='flex'};
+ window.frResult=(nm,win,sy)=>{c.innerHTML=head+'<div style="text-align:center"><div style="font-size:34px;font-weight:900;color:'+(win?'#ffd35a':'#ff7a7a')+'">'+(win?'CHIẾN THẮNG!':'THẤT BẠI...')+'</div><p>'+(sy?'Solo':'Đánh')+' với <b>'+esc(nm)+'</b></p><button class="frbtn go" data-a="'+(sy?'duel':'fight')+'" data-n="'+esc(nm)+'">'+(sy?'⚔ Mời solo lại':'⚔ Đấu lại')+'</button><button class="frbtn" data-x>Đóng</button></div>';ov.style.display='flex'};
 })();
 
 // ===== SOLO ONLINE: gửi lời mời -> đối thủ đồng ý -> cả 2 cùng đánh (cùng seed) =====
@@ -1980,11 +1982,11 @@ async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
  const begin=(d,role)=>{if(!d||started[d.id])return;started[d.id]=1;wait=null;hide();duelStart(d,role)};
  window.duelInvite=async function(name){
   if(!API||!tok())return toast('Cần đăng nhập bằng server để solo');
-  show('<h3>🤝 Solo với '+esc(name)+'</h3><p>Đang gửi lời mời...</p>');
+  show('<h3>⚔ Solo với '+esc(name)+'</h3><p>Đang gửi lời mời...</p>');
   const r=await net('/duel/invite',{name,team:frTeam()});
-  if(!r.ok){show('<h3>🤝 Solo</h3><p>'+esc(r.error||'Không gửi được lời mời (server chưa hỗ trợ solo?).')+'</p><button class="frbtn" data-d="x">Đóng</button>');return}
+  if(!r.ok){show('<h3>⚔ Solo</h3><p>'+esc(r.error||'Không gửi được lời mời (server chưa hỗ trợ solo?).')+'</p><button class="frbtn" data-d="x">Đóng</button>');return}
   wait={id:r.id,name,t:Date.now()};wait.n=0;
-  show('<h3>🤝 Solo với '+esc(name)+'</h3><p>⏳ Đã gửi lời mời. Đang chờ <b>'+esc(name)+'</b> đồng ý...</p><button class="frbtn" data-d="cancel">Hủy lời mời</button>');
+  show('<h3>⚔ Solo với '+esc(name)+'</h3><p>⏳ Đã gửi lời mời. Đang chờ <b>'+esc(name)+'</b> đồng ý...</p><button class="frbtn" data-d="cancel">Hủy lời mời</button>');
   fail=0;poll()};
  ov.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.d;
   if(a=='x')return hide();
@@ -1993,7 +1995,7 @@ async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
   if(a=='yes'&&shown){const id=shown;b.disabled=true;
    if(!SAVE.fm.some(Boolean)){toast('Hãy xếp ít nhất 1 nhân vật vào đội hình');b.disabled=false;return}
    const r=await net('/duel/accept',{id,team:frTeam()});
-   if(!r.ok||!r.duel){show('<h3>🤝 Solo</h3><p>'+esc(r.error||'Lời mời đã hết hạn.')+'</p><button class="frbtn" data-d="x">Đóng</button>');return}
+   if(!r.ok||!r.duel){show('<h3>⚔ Solo</h3><p>'+esc(r.error||'Lời mời đã hết hạn.')+'</p><button class="frbtn" data-d="x">Đóng</button>');return}
    begin(r.duel,'b')}});
  async function poll(){if(busy||!API||!tok()||!UID||bOn||document.hidden)return;busy=1;
   try{const r=await net('/duel/poll');
@@ -2001,9 +2003,9 @@ async function duelMain(id){const ok=()=>bOn&&id==bId,D=DUEL;
    const o=r.out;
    if(wait&&o&&o.id==wait.id){
     if(o.status=='accepted'&&o.duel)return begin(o.duel,'a');
-    if(o.status=='declined'){const n=wait.name;wait=null;show('<h3>🤝 Solo</h3><p><b>'+esc(n)+'</b> đã từ chối lời mời.</p><button class="frbtn" data-d="x">Đóng</button>');return}
-    if(o.status=='expired'||o.status=='cancelled'){wait=null;show('<h3>🤝 Solo</h3><p>Lời mời đã hết hạn.</p><button class="frbtn" data-d="x">Đóng</button>');return}}
-   if(wait&&Date.now()-wait.t>90000){const w=wait;wait=null;net('/duel/cancel',{id:w.id});show('<h3>🤝 Solo</h3><p>Không có phản hồi từ <b>'+esc(w.name)+'</b>.</p><button class="frbtn" data-d="x">Đóng</button>');return}
+    if(o.status=='declined'){const n=wait.name;wait=null;show('<h3>⚔ Solo</h3><p><b>'+esc(n)+'</b> đã từ chối lời mời.</p><button class="frbtn" data-d="x">Đóng</button>');return}
+    if(o.status=='expired'||o.status=='cancelled'){wait=null;show('<h3>⚔ Solo</h3><p>Lời mời đã hết hạn.</p><button class="frbtn" data-d="x">Đóng</button>');return}}
+   if(wait&&Date.now()-wait.t>90000){const w=wait;wait=null;net('/duel/cancel',{id:w.id});show('<h3>⚔ Solo</h3><p>Không có phản hồi từ <b>'+esc(w.name)+'</b>.</p><button class="frbtn" data-d="x">Đóng</button>');return}
    const inc=(r.incoming||[])[0];
    if(!wait&&inc&&shown!=inc.id&&!started[inc.id]){shown=inc.id;show('<h3>⚔ Lời mời solo</h3><p><b>'+esc(inc.from)+'</b> mời bạn solo!</p><button class="frbtn go" data-d="yes">Đồng ý</button><button class="frbtn" data-d="no">Từ chối</button>')}
    else if(shown&&!inc&&!wait){hide()}   // người mời đã hủy
