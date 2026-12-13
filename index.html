@@ -1840,8 +1840,8 @@ addEventListener('resize',rs);rs();hudUp();requestAnimationFrame(tick);
   $('plo').addEventListener('click',async()=>{try{await cloudPush()}catch(e){}try{localStorage.removeItem(CK);localStorage.removeItem(TK)}catch(e){}location.reload()});
   // --- Admin: lấy bất cứ thứ gì ---
   function admBuild(){const sel=$('adt');if(sel.dataset.b)return;sel.dataset.b=1;
-   let h='<option value="gold">🪙 Vàng</option><option value="gems">💎 Kim cương</option><option value="vx">👑 VIP EXP</option><option value="xp">✨ EXP</option>';
-   Object.keys(IT).forEach(k=>h+='<option value="i:'+k+'">'+IT[k].i+' '+IT[k].n+'</option>');
+   let h='<option value="i:ssc">🎁 Rương SS tự chọn</option><option value="gold">🪙 Vàng</option><option value="gems">💎 Kim cương</option><option value="vx">👑 VIP EXP</option><option value="xp">✨ EXP</option>';
+   Object.keys(IT).filter(k=>k!='ssc').forEach(k=>h+='<option value="i:'+k+'">'+IT[k].i+' '+IT[k].n+'</option>');
    Object.keys(CH).forEach(k=>h+='<option value="h:'+k+'">Tướng: '+CH[k].n+'</option>');sel.innerHTML=h}
   const adDone=m=>{svv();curUp();hudUp();stats();ms.textContent=m;toast(m)};
   $('adg').addEventListener('click',()=>{if(!isAdmin())return;const t=$('adt').value,n=Math.floor(+$('adn').value)||0;
@@ -2039,7 +2039,7 @@ function wkClaim(id){const w=wkSync();
  else{const q=WQ.find(x=>x.id==id);if(!q||w.got[id]||q.v(w)<q.g)return;w.got[id]=1;wkGive(q.r)}
  svv();curUp();hudUp();toast('Đã nhận thưởng · Rương SS (nếu có) nằm trong Túi đồ')}
 // Rương SS tự chọn: vật phẩm trong Túi đồ (bag.ssc)
-IT.ssc={n:'Rương SS tự chọn',i:'',r:4,g:'images/item-ruong-ss.png'};
+IT.ssc={n:'Rương SS tự chọn',i:'🎁',r:4,g:'images/item-ruong-ss.png'};
 if(SAVE.ssc>0){SAVE.bag.ssc=(SAVE.bag.ssc|0)+SAVE.ssc;delete SAVE.ssc;svv()}
 function gfIco(k,a,b){const D='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#TOP"/><stop offset="1" stop-color="#BOT"/></linearGradient></defs>',T='font-family="system-ui,sans-serif" font-weight="900" text-anchor="middle"';let v;
  if(k=='lv')v='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+D.replace('#TOP','#6fb4ff').replace('#BOT','#2858b8')+'<circle cx="32" cy="32" r="29" fill="url(#g)" stroke="#ffd35a" stroke-width="4"/><text x="32" y="25" '+T+' font-size="12" fill="#ffe9a8">LV</text><text x="32" y="48" '+T+' font-size="22" fill="#fff" stroke="#1a2f6a" stroke-width="1" paint-order="stroke">'+a+'</text></svg>';
