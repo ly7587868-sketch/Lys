@@ -791,10 +791,12 @@ function drawL5(c,i,G){const f=L5F[i];if(L5I.complete&&L5I.naturalWidth)c.drawIm
 function l5Spr(c,i,x,y,w,al){c.save();c.globalAlpha*=Math.max(0,Math.min(1,al));c.translate(x,y);drawL5(c,23+i,w/L5F[23+i][2]);c.restore()}
 const l5E=(i,x,y,w,t)=>BFX.push({k:'l5e',i,x,y,w,t,m:t});
 function l5Idle(c,t,G){for(let n=0;n<5;n++){const q=(t*.2+n/5)%1,d=n%2?1:-1;l5Spr(c,5,(d*(60+25*(n%3))+Math.sin(t*2.4+n*1.7+q*6)*20)*G,(-30-q*250)*G,(55+35*Math.sin(q*3.14))*G,Math.sin(q*3.14))}drawL5(c,((t*10)|0)%12,G)}
+function l5Aura(c,p,front){for(let n=0;n<12;n++){const q=(p*1.7-n*.06),an=n*2.1+p*8;if(q<=0||q>=1||(Math.sin(an)>0)!=front)continue;
+  l5Spr(c,5,Math.cos(an)*(44-18*q),-q*(front?70:125)+Math.sin(an)*9,22+16*(1-q),Math.sin(q*3.1416)*(front?.9:1))}}
 function l5Fist(c,f){const p=1-f.t/f.m,d=p<.22?1-(p/.22)**2:p>.75?((p-.75)/.25)**2:0,a=L5F[29],s=L5F[30],k=210/a[3];
   if(!(L5I.complete&&L5I.naturalWidth))return;c.save();c.translate(f.x,f.y-d*650);c.rotate(Math.PI/2);c.globalAlpha=p>.9?(1-p)*10:1;
   c.drawImage(L5I,s[0],s[1],s[2],s[3],-a[2]*k-1500,-s[5]*k,1502,s[3]*k);drawL5(c,29,k);c.restore()}
-async function aL5(u){u.rage=Math.min(300,u.rage+30);l5E(2,u.x,u.y-70,150,.9);l5E(4,u.x,u.y,150,.7);say(u,'Khói Nika','#fff');await tween(850,p=>{u.act={i:((p*12)|0)%12}});u.atk=Math.round(u.atk*1.1);say(u,'Công +10%','#ffd35a');u.act=null}
+async function aL5(u){u.rage=Math.min(300,u.rage+30);l5E(4,u.x,u.y,120,.6);say(u,'Khói Nika','#fff');await tween(1000,p=>{u.au=p;u.act={i:((p*12)|0)%12}});u.au=0;l5E(4,u.x,u.y,150,.45);u.atk=Math.round(u.atk*1.1);say(u,'Công +10%','#ffd35a');u.act=null}
 async function aL5Rage(u,f){u.rage-=100;say(u,'NỘ! BAJRANG PUNCH','#ffd35a');const t=pickFront(f),dr=eF(u);await moveTo(u,t.x-170*dr,t.y);u.face=dr;
   await tween(320,p=>{u.act={i:p<.5?18:19}});l5E(4,u.x,u.y,170,.5);l5E(3,u.x,u.y-20,140,.4);
   const x0=u.x,y0=u.y;u.air=1;await tween(450,p=>{u.act={i:p<.3?20:p<.65?21:22};u.x=x0+60*dr*p;u.y=y0-(y0+250)*p*p});u.alpha=0;
@@ -807,7 +809,7 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
   else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
-  else if(k=='luffy5'){c.imageSmoothingEnabled=true;l5Idle(c,T,ht/L5H)}
+  else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);l5Idle(c,T,ht/L5H)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
   else if(k=='nami'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawNM(c,'idle',0,ht*.9/206)}
   else if(k=='katakuri'){const z=ht*1.2/110;c.save();c.scale(z,z);drawKTPowder(c,T,0,.75);c.restore();c.save();c.scale(1-.012*b,1+.022*b);c.imageSmoothingEnabled=true;drawSH(c,'katakuri','idle',0,ht*1.2/264);c.restore();c.save();c.scale(z,z);drawKTPowder(c,T,1,.75);c.restore()}
@@ -1450,7 +1452,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else if(u.k=='law'){const a=u.act;c.save();c.scale(-u.face,1);if(a)drawLW(c,a.row,a.i,LWG);else if(u.mv)drawLW(c,'run',(u.mp|0)%7,LWG);else{c.scale(1,1+.015*Math.sin(T/300+u.t0*7));drawLW(c,'idle',0,LWG)}c.restore();
     if(a&&a.arc>=0){c.save();c.translate(u.face*22,-52);c.scale(u.face,.85);drawLW(c,'arc',a.arc,.62);c.restore()}
 }
-  else if(u.k=='luffy5'){const G=112/L5H;c.scale(-u.face,1);c.imageSmoothingEnabled=true;if(u.act)drawL5(c,u.act.i,G);else if(u.mv)drawL5(c,12+((u.mp|0)%6),G);else l5Idle(c,T/1000+u.t0,G)}
+  else if(u.k=='luffy5'){const G=112/L5H;c.scale(-u.face,1);c.imageSmoothingEnabled=true;if(u.au){c.save();c.scale(-u.face,1);l5Aura(c,u.au,false);c.restore()}if(u.act)drawL5(c,u.act.i,G);else if(u.mv)drawL5(c,12+((u.mp|0)%6),G);else l5Idle(c,T/1000+u.t0,G);if(u.au)l5Aura(c,u.au,true)}
   else if(u.k=='stussy')drawStussyU(c,u,T);
   else if(u.k=='katakuri'){const aT=T/1000+u.t0,G=shG('katakuri');let row='idle',i=0,sx=1,sy=1,ox=0,oy=0;
    if(u.act){row=u.act.row;i=u.act.i||0}else if(u.mv){row='run';i=((u.mp*1.2)|0)%7}
