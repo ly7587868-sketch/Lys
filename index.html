@@ -789,7 +789,8 @@ const L5F=[[0,996,194,328,87,312],[196,996,194,328,87,312],[392,996,194,328,87,3
 // đứng im vẽ sống: tóc và đuôi đai uốn bằng sin theo thời gian thực (không dùng frame)
 function l5Live(c,G){if(!(L5I.complete&&L5I.naturalWidth))return;const t=performance.now()/1000,[x,y,w,h,ax,ay]=L5F[0],T=L5F[1],HY=57,CUT=105,END=163;
   c.drawImage(L5I,x,y+HY,w,h-HY,-ax*G,(HY-ay)*G,w*G,(h-HY)*G);
-  for(let r=0;r<HY;r+=3){const n=Math.min(3,HY-r),dx=4*(1-r/HY)*Math.sin(t*2.6-r*.09);c.drawImage(L5I,x,y+r,w,n,(dx-ax)*G,(r-ay)*G,w*G,(n+.5)*G)}
+  for(let r=0;r<HY;r+=3){const n=Math.min(3,HY-r),dx=10*Math.min(1,(HY-r)/(HY*.5))*Math.sin(t*3-r*.09);c.drawImage(L5I,x,y+r,w,n,(dx-ax)*G,(r-ay)*G,w*G,(n+.5)*G)}
+  const R0=57,R1=107,M=L5F[2];for(let r=R0;r<R1;r+=3){const m=Math.sin(3.1416*(r-R0)/(R1-R0)),dx=10*m*Math.sin(t*3-r*.09),dy=3*m*Math.sin(t*2.4);c.drawImage(L5I,M[0],M[1]+r,w,3,(dx-ax)*G,(r+dy-ay)*G,w*G,3.5*G)}
   for(let p=CUT;p<w;p+=2){const n=Math.min(2,w-p),m=Math.min(1,(p-CUT)/(END-CUT)),dy=7*m*Math.sin(t*3.2-p*.07);c.drawImage(L5I,T[0]+p,T[1],n,h,(p-ax)*G,(dy-ay)*G,(n+.5)*G,h*G)}}
 function drawL5(c,i,G){if(i<12)return l5Live(c,G);const f=L5F[i];if(L5I.complete&&L5I.naturalWidth)c.drawImage(L5I,f[0],f[1],f[2],f[3],-f[4]*G,-f[5]*G,f[2]*G,f[3]*G)}
 // hiệu ứng: 0 nổ đất, 1 nổ tia, 2 cột khói, 3 vòng nổ, 4 vòng dẹt, 5 cụm khói xoắn
