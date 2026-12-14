@@ -2349,7 +2349,8 @@ document.head.insertAdjacentHTML('beforeend','<style>'+`
 #hgk .lt{left:${U(185)};width:${U(322)};border:0;background:none}
 #hgk .ct{top:${U(188)};width:${U(222)};height:${U(66)};border-radius:${U(14)};border:${U(3)} solid #d6a03c;background:linear-gradient(#4a3a30,#2f241d);color:#ecd18c;font-weight:900;font-size:${U(25)};text-shadow:0 ${U(2)} ${U(3)} #000;padding:0}
 #hgk .ct.on{border-color:#ffd85a;background:linear-gradient(#f0522a,#b81d10);color:#fff;box-shadow:0 0 ${U(18)} #ff6a2acc}
-#hgk .hl{left:${U(580)};top:${U(272)};width:${U(920)};height:${U(548)};overflow-y:auto;display:flex;flex-direction:column;gap:${U(8)};padding-right:${U(6)};touch-action:pan-y}
+#hgk .hl{left:${U(580)};top:${U(272)};width:${U(920)};height:${U(548)};overflow-y:auto;display:flex;flex-direction:column;gap:${U(8)};padding-right:${U(6)};touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#hgk .hl *{touch-action:pan-y}
 #hgk .hr{flex:none;border-radius:${U(16)};background:#122a5c;border:${U(3)} solid #d6a03c;padding:0 ${U(16)}}
 #hgk .hr.me{border-color:#ffd85a;box-shadow:0 0 ${U(12)} #ffb43a}
 #hgk .l1{height:${U(70)};display:flex;align-items:center;gap:${U(16)}}
