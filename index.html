@@ -785,7 +785,7 @@ function renderBag(){const k=Object.keys(SAVE.bag).filter(x=>SAVE.bag[x]>0&&IT[x
    SAVE.bag[id]-=nd;if(!SAVE.bag[id])delete SAVE.bag[id];SAVE.bagSeen=Object.values(SAVE.bag).reduce((a,b)=>a+b,0);newInst(h);syncOwn();svv();curUp();hudUp();renderBag();toast('Nhận tướng '+CH[h].n+'!')}))}
 
 // ===== LUFFY GEAR 5 (SS) =====
-const L5F=[[0,0,118,346,48,334],[120,0,118,346,48,334],[240,0,118,346,48,334],[360,0,118,346,48,334],[480,0,118,346,48,334],[600,0,118,346,48,334],[720,0,118,346,48,334],[840,0,118,346,48,334],[960,0,118,346,48,334],[1080,0,118,346,48,334],[1200,0,118,346,48,334],[1320,0,118,346,48,334],[1440,0,205,322,124,312],[1647,0,269,303,160,293],[0,348,225,314,139,304],[227,348,230,312,133,302],[459,348,256,311,150,301],[717,348,206,317,135,307],[925,348,179,311,109,301],[1106,348,177,280,121,270],[1285,348,207,319,130,309],[1494,348,208,284,111,274],[1704,348,220,311,119,301],[0,669,344,327,172,163],[346,669,323,282,161,141],[671,669,295,324,147,162],[968,669,140,132,70,66],[1110,669,142,66,71,33],[1254,669,128,87,64,43],[1384,669,318,186,318,82],[1704,669,4,186,0,82]],L5I=new Image(),L5H=322;L5I.src=A+'luffy5-sheet.webp';
+const L5F=[[0,996,194,328,116,312],[196,996,194,328,116,312],[392,996,194,328,116,312],[588,996,194,328,116,312],[784,996,194,328,116,312],[980,996,194,328,116,312],[1176,996,194,328,116,312],[1372,996,194,328,116,312],[1568,996,194,328,116,312],[1764,996,194,328,116,312],[0,1326,194,328,116,312],[196,1326,194,328,116,312],[1440,0,205,322,124,312],[1647,0,269,303,160,293],[0,348,225,314,139,304],[227,348,230,312,133,302],[459,348,256,311,150,301],[717,348,206,317,135,307],[925,348,179,311,109,301],[1106,348,177,280,121,270],[1285,348,207,319,130,309],[1494,348,208,284,111,274],[1704,348,220,311,119,301],[0,669,344,327,172,163],[346,669,323,282,161,141],[671,669,295,324,147,162],[968,669,140,132,70,66],[1110,669,142,66,71,33],[1254,669,128,87,64,43],[1384,669,318,186,318,82],[1704,669,4,186,0,82]],L5I=new Image(),L5H=322;L5I.src=A+'luffy5-sheet.webp';
 function drawL5(c,i,G){const f=L5F[i];if(L5I.complete&&L5I.naturalWidth)c.drawImage(L5I,f[0],f[1],f[2],f[3],-f[4]*G,-f[5]*G,f[2]*G,f[3]*G)}
 // hiệu ứng: 0 nổ đất, 1 nổ tia, 2 cột khói, 3 vòng nổ, 4 vòng dẹt, 5 cụm khói xoắn
 function l5Spr(c,i,x,y,w,al){c.save();c.globalAlpha*=Math.max(0,Math.min(1,al));c.translate(x,y);drawL5(c,23+i,w/L5F[23+i][2]);c.restore()}
@@ -809,7 +809,7 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
   else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
-  else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);l5Idle(c,T,ht/L5H)}
+  else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);c.scale(1-.006*b,1+.012*b);l5Idle(c,T,ht/L5H)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
   else if(k=='nami'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawNM(c,'idle',0,ht*.9/206)}
   else if(k=='katakuri'){const z=ht*1.2/110;c.save();c.scale(z,z);drawKTPowder(c,T,0,.75);c.restore();c.save();c.scale(1-.012*b,1+.022*b);c.imageSmoothingEnabled=true;drawSH(c,'katakuri','idle',0,ht*1.2/264);c.restore();c.save();c.scale(z,z);drawKTPowder(c,T,1,.75);c.restore()}
@@ -1452,7 +1452,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else if(u.k=='law'){const a=u.act;c.save();c.scale(-u.face,1);if(a)drawLW(c,a.row,a.i,LWG);else if(u.mv)drawLW(c,'run',(u.mp|0)%7,LWG);else{c.scale(1,1+.015*Math.sin(T/300+u.t0*7));drawLW(c,'idle',0,LWG)}c.restore();
     if(a&&a.arc>=0){c.save();c.translate(u.face*22,-52);c.scale(u.face,.85);drawLW(c,'arc',a.arc,.62);c.restore()}
 }
-  else if(u.k=='luffy5'){const G=112/L5H;c.scale(-u.face,1);c.imageSmoothingEnabled=true;if(u.au){c.save();c.scale(-u.face,1);l5Aura(c,u.au,false);c.restore()}if(u.act)drawL5(c,u.act.i,G);else if(u.mv)drawL5(c,12+((u.mp|0)%6),G);else l5Idle(c,T/1000+u.t0,G);if(u.au)l5Aura(c,u.au,true)}
+  else if(u.k=='luffy5'){const G=112/L5H;c.scale(-u.face,1);c.imageSmoothingEnabled=true;if(u.au){c.save();c.scale(-u.face,1);l5Aura(c,u.au,false);c.restore()}if(u.act)drawL5(c,u.act.i,G);else if(u.mv)drawL5(c,12+((u.mp|0)%6),G);else{const b=Math.sin(T/300+u.t0*7);c.save();c.scale(1-.006*b,1+.012*b);l5Idle(c,T/1000+u.t0,G);c.restore()}if(u.au)l5Aura(c,u.au,true)}
   else if(u.k=='stussy')drawStussyU(c,u,T);
   else if(u.k=='katakuri'){const aT=T/1000+u.t0,G=shG('katakuri');let row='idle',i=0,sx=1,sy=1,ox=0,oy=0;
    if(u.act){row=u.act.row;i=u.act.i||0}else if(u.mv){row='run';i=((u.mp*1.2)|0)%7}
