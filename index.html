@@ -2282,7 +2282,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+`
 `+'</style>');
 const EVI=['<svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="8" fill="#1d3f8f" stroke="#ffd35a" stroke-width="4"/><rect x="8" y="12" width="48" height="14" rx="6" fill="#e0452a" stroke="#ffd35a" stroke-width="4"/><path d="M20 40l8 8 16-17" fill="none" stroke="#7ee69a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>','<img src="'+A+'ticket.webp" alt="">',TKS];
 let EVRT=0;
-function evMenu(t,res){EVT=t;wkTouch();const w=wkSync(),tabs=[['Nhiệm Vụ Tuần',wkRdy(w)],['Vòng Quay',0],['Sắp ra mắt',0,1],['Sắp ra mắt',0,1],['Đánh Boss',0]];
+function evMenu(t,res){EVT=t;wkTouch();const w=wkSync(),tabs=[['Nhiệm Vụ Tuần',wkRdy(w)],['Vòng Quay',0],['Giftcode',0],['Sắp ra mắt',0,1],['Đánh Boss',0]];
  let h='<div id="evk"><div class="in"><button class="x" data-x aria-label="Đóng"></button>';
  h+=tabs.map((x,i)=>'<button class="evtb'+(i==t?' evon':'')+(x[2]?' dim':'')+'" data-wt="'+i+'" style="top:'+U(232+i*112)+'">'+x[0]+(x[1]?'<i></i>':'')+'</button>').join('');
   if(t==0){
@@ -2304,6 +2304,13 @@ function evMenu(t,res){EVT=t;wkTouch();const w=wkSync(),tabs=[['Nhiệm Vụ Tu�
   h+='<button class="evgo" data-wsp style="left:'+U(565)+';top:'+U(776)+';width:'+U(450)+';font-size:'+U(25)+'">QUAY · '+WHCOST+' kim cương / lần</button>';
   h+='<div class="wr"><div style="left:0;right:0;top:'+U(16)+';text-align:center;font-weight:900;font-size:'+U(28)+';color:#ffeaaa">TỈ LỆ TRÚNG</div>'+WH.map((x,i)=>'<div class="row" style="top:'+U(70+i*78)+'"><u style="background:'+WHC[i]+'"></u>'+x[0]+' vé<em'+(x[1]?'':' style="color:#999"')+'>'+x[1]+'%</em></div>').join('')+'<div style="left:0;right:0;top:'+U(548)+';text-align:center;font-size:'+U(16)+';color:#aac3f0">Tổng 100%</div></div>';
  }
+ else if(t==2){
+  h+='<div class="ttl">GIFTCODE</div><div class="sub">Nhập mã quà tặng để nhận phần thưởng · mỗi mã chỉ nhập được 1 lần</div>';
+  h+='<div class="pill" style="left:'+U(480)+';top:'+U(296)+';width:'+U(560)+';font-size:'+U(22)+'">'+TKS+'&nbsp;Vé chiêu mộ hiện có: '+rtk()+'</div>';
+  h+='<input id="gci" type="text" maxlength="24" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Nhập giftcode..." style="left:'+U(480)+';top:'+U(386)+';width:'+U(760)+';height:'+U(84)+';border-radius:'+U(16)+';border:'+U(4)+' solid #d6a03c;background:#0a183e;color:#ffeaaa;font:800 max(16px,'+U(30)+') system-ui,sans-serif;padding:0 '+U(24)+';outline:0;text-align:center;letter-spacing:.04em">';
+  h+='<button class="evgo" data-gcg style="left:'+U(1270)+';top:'+U(386)+';width:'+U(300)+';height:'+U(84)+'">NHẬN QUÀ</button>';
+  h+='<div style="left:'+U(480)+';top:'+U(510)+';width:'+U(1090)+';font-size:'+U(21)+';line-height:1.6;color:#dbe6ff">Theo dõi các sự kiện và thông báo của game để tìm giftcode.<br>Phần thưởng được cộng thẳng vào tài khoản của bạn.</div>';
+ }
  else if(t==4){
   h+='<div class="ttl">ĐÁNH BOSS IMU</div>';
   h+='<canvas id="evc" width="420" height="500" style="left:'+U(500)+';top:'+U(262)+';width:'+U(300)+';height:'+U(357)+'"></canvas>';
@@ -2314,10 +2321,18 @@ function evMenu(t,res){EVT=t;wkTouch();const w=wkSync(),tabs=[['Nhiệm Vụ Tu�
  h+='</div></div>';
  evp.innerHTML=h;evp.style.display='flex';if(t==4)imuShow();
  clearInterval(EVRT);if(t==0)EVRT=setInterval(()=>{const e=$('wkl');if(!e||evp.style.display=='none'){clearInterval(EVRT);return}const L=wkLeft();if(L<=0)return evMenu(0);e.textContent='Reset sau: '+Math.floor(L/DAYMS)+' ngày '+Math.floor(L%DAYMS/3600000)+' giờ '+Math.floor(L%3600000/60000)+' phút'},20000)}
+const GC={lys:[100,'vé chiêu mộ']};   // giftcode (viết thường) -> [số lượng, tên quà]; mã ẩn: Lys
+function gcRedeem(){const i=$('gci'),v=(i&&i.value||'').replace(/\s+/g,'').toLowerCase();
+ if(!v)return toast('Hãy nhập giftcode');
+ const g=GC[v];if(!g)return toast('Giftcode không hợp lệ');
+ const D=SAVE.gc||(SAVE.gc={});if(D[v])return toast('Bạn đã nhập mã này rồi');
+ D[v]=1;SAVE.rtk=rtk()+g[0];svv();curUp();hudUp();toast('Nhận '+g[0]+' '+g[1]+'!');evMenu(2)}
+evp.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.id=='gci')gcRedeem()});
 evOpen=function(res){evMenu(res?4:0,res)};
 evp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#evk'))return;const d=b.dataset;
- if(d.wt!==undefined){if(whBusy)return;const t=+d.wt;if(t==2||t==3)return toast('Sắp ra mắt');evMenu(t)}
+ if(d.wt!==undefined){if(whBusy)return;const t=+d.wt;if(t==3)return toast('Sắp ra mắt');evMenu(t)}
  else if(d.wc){wkClaim(d.wc);evMenu(EVT)}
+ else if('gcg' in d)gcRedeem();
  else if('wss' in d)ssPick();
  else if('wsp' in d)whSpin();
  else if(b.classList.contains('wc'))whSpin()});
