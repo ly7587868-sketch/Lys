@@ -466,7 +466,7 @@ const GA={idle:{f:[0,1,2,3],fps:6},run:{f:[4,5,6,7,8,9],fps:13},slash:{f:[10,11,
 function gst(e,s){if(e.st!==s){e.st=s;e.at=0;e.dm=0}}
 function gfr(e){const a=GA[e.st||'idle'];if(a.d){let t=e.at||0,i=0;while(i<a.d.length-1&&t>=a.d[i]){t-=a.d[i];i++}return a.f[i]}return a.f[(((e.at||0)*a.fps)|0)%a.f.length]}
 // ===== LUFFY (ảnh nằm ở luffy.png, không còn nhúng base64) =====
-const LF={"walkL":[{"x":0,"y":0,"w":97,"h":133,"ax":34.4,"ay":133.0},{"x":99,"y":0,"w":96,"h":129,"ax":32.9,"ay":129.0},{"x":197,"y":0,"w":80,"h":137,"ax":34.3,"ay":137.0},{"x":279,"y":0,"w":77,"h":137,"ax":34.0,"ay":137.0},{"x":358,"y":0,"w":101,"h":133,"ax":33.9,"ay":133.0}],"walkR":[{"x":461,"y":0,"w":86,"h":133,"ax":46.2,"ay":133.0},{"x":549,"y":0,"w":78,"h":132,"ax":43.6,"ay":132.0},{"x":629,"y":0,"w":73,"h":133,"ax":42.1,"ay":133.0},{"x":704,"y":0,"w":71,"h":131,"ax":41.7,"ay":131.0},{"x":777,"y":0,"w":78,"h":129,"ax":43.9,"ay":129.0},{"x":857,"y":0,"w":73,"h":130,"ax":42.1,"ay":130.0}],"punch":[{"x":932,"y":0,"w":80,"h":130,"ax":39.8,"ay":130.0},{"x":0,"y":139,"w":93,"h":130,"ax":46.1,"ay":130.0},{"x":95,"y":139,"w":99,"h":125,"ax":50.5,"ay":125.0},{"x":196,"y":139,"w":131,"h":123,"ax":50.7,"ay":123.0},{"x":329,"y":139,"w":95,"h":123,"ax":47.3,"ay":123.0}],"s1":[{"x":426,"y":139,"w":102,"h":108,"ax":49.8,"ay":108.0},{"x":530,"y":139,"w":100,"h":115,"ax":50.6,"ay":115.0},{"x":632,"y":139,"w":144,"h":122,"ax":45.6,"ay":122.0,"s0":98,"s1":125},{"x":778,"y":139,"w":99,"h":120,"ax":47.3,"ay":120.0},{"x":879,"y":139,"w":98,"h":117,"ax":49.2,"ay":117.0}],"s2":[{"x":0,"y":271,"w":92,"h":140,"ax":46.3,"ay":140.0},{"x":94,"y":271,"w":87,"h":138,"ax":46.0,"ay":138.0},{"x":183,"y":271,"w":106,"h":137,"ax":67.4,"ay":137.0},{"x":291,"y":271,"w":109,"h":133,"ax":35.6,"ay":133.0},{"x":402,"y":271,"w":139,"h":131,"ax":53.5,"ay":131.0},{"x":543,"y":271,"w":84,"h":134,"ax":37.3,"ay":134.0}],"s3":[{"x":629,"y":271,"w":86,"h":134,"ax":42.3,"ay":134.0},{"x":717,"y":271,"w":84,"h":134,"ax":42.0,"ay":134.0},{"x":803,"y":271,"w":131,"h":142,"ax":70.1,"ay":142.0},{"x":0,"y":415,"w":181,"h":162,"ax":105.5,"ay":162.0},{"x":183,"y":415,"w":91,"h":136,"ax":42.4,"ay":136.0}],"s4":[{"x":276,"y":415,"w":108,"h":125,"ax":54.1,"ay":125.0},{"x":386,"y":415,"w":116,"h":123,"ax":51.7,"ay":123.0},{"x":504,"y":415,"w":127,"h":134,"ax":50.2,"ay":134.0},{"x":633,"y":415,"w":235,"h":141,"ax":59.4,"ay":141.0,"s0":130,"s1":143},{"x":0,"y":579,"w":311,"h":147,"ax":52.2,"ay":147.0,"s0":119,"s1":155},{"x":313,"y":579,"w":199,"h":127,"ax":115.6,"ay":127.0}]};
+const LF={"walkL":[{"x":0,"y":0,"w":120,"h":187,"ax":42.6,"ay":187},{"x":122,"y":0,"w":118,"h":199,"ax":40.4,"ay":199},{"x":242,"y":0,"w":134,"h":203,"ax":57.5,"ay":203},{"x":378,"y":0,"w":147,"h":202,"ax":64.9,"ay":202},{"x":527,"y":0,"w":158,"h":205,"ax":53.0,"ay":205}],"walkR":[{"x":687,"y":0,"w":158,"h":205,"ax":84.9,"ay":205},{"x":847,"y":0,"w":151,"h":202,"ax":84.4,"ay":202},{"x":1000,"y":0,"w":146,"h":199,"ax":84.2,"ay":199},{"x":1148,"y":0,"w":139,"h":196,"ax":81.6,"ay":196},{"x":1289,"y":0,"w":141,"h":196,"ax":79.4,"ay":196},{"x":1432,"y":0,"w":141,"h":196,"ax":81.3,"ay":196}],"punch":[{"x":1575,"y":0,"w":117,"h":187,"ax":55.0,"ay":187},{"x":1694,"y":0,"w":141,"h":185,"ax":69.9,"ay":185},{"x":1837,"y":0,"w":141,"h":172,"ax":71.9,"ay":172},{"x":0,"y":207,"w":184,"h":180,"ax":71.2,"ay":180},{"x":186,"y":207,"w":144,"h":171,"ax":71.7,"ay":171}],"s1":[{"x":332,"y":207,"w":153,"h":163,"ax":74.7,"ay":163},{"x":487,"y":207,"w":138,"h":167,"ax":69.8,"ay":167},{"x":627,"y":207,"w":222,"h":173,"ax":70.3,"ay":173,"s0":151,"s1":193},{"x":851,"y":207,"w":157,"h":173,"ax":75.0,"ay":173},{"x":1010,"y":207,"w":151,"h":173,"ax":75.8,"ay":173}],"s2":[{"x":1163,"y":207,"w":134,"h":188,"ax":67.4,"ay":188},{"x":1299,"y":207,"w":117,"h":187,"ax":61.9,"ay":187},{"x":1418,"y":207,"w":151,"h":191,"ax":96.0,"ay":191},{"x":1571,"y":207,"w":164,"h":191,"ax":53.6,"ay":191},{"x":1737,"y":207,"w":215,"h":187,"ax":82.8,"ay":187},{"x":0,"y":400,"w":124,"h":182,"ax":55.1,"ay":182}],"s3":[{"x":126,"y":400,"w":140,"h":180,"ax":68.9,"ay":180},{"x":268,"y":400,"w":139,"h":181,"ax":69.5,"ay":181},{"x":409,"y":400,"w":182,"h":191,"ax":97.4,"ay":191},{"x":593,"y":400,"w":224,"h":200,"ax":130.6,"ay":200},{"x":819,"y":400,"w":151,"h":189,"ax":70.4,"ay":189}],"s4":[{"x":972,"y":400,"w":170,"h":183,"ax":85.2,"ay":183},{"x":1144,"y":400,"w":183,"h":175,"ax":81.6,"ay":175},{"x":1329,"y":400,"w":194,"h":184,"ax":76.7,"ay":184},{"x":1525,"y":400,"w":372,"h":192,"ax":94.0,"ay":192,"s0":206,"s1":226},{"x":0,"y":602,"w":490,"h":165,"ax":82.2,"ay":165,"s0":187,"s1":244},{"x":492,"y":602,"w":190,"h":156,"ax":110.4,"ay":156}]};
 const LAT=new Image();LAT.src=A+'luffy.png';
 const LSEQ={
  punch:[[0,.06],[1,.06],[2,.07],[3,.09],[4,.08]],
@@ -477,7 +477,7 @@ const LSEQ={
 const LD={};for(const k in LSEQ)LD[k]=LSEQ[k].reduce((a,b)=>a+b[1],0);
 function lfi(q,t){let a=0;for(const e of q){a+=e[1];if(t<a)return e[0]}return q[q.length-1][0]}
 // vẽ 1 khung Luffy lên canvas c (BUG cũ: hàm này vẽ lên canvas sảnh nên trong trận Luffy vô hình)
-function drawLF(c,row,i,ext,G){G=G||.6;if(!(LAT.complete&&LAT.naturalWidth))return;const f=LF[row][i],y=-f.ay*G;
+function drawLF(c,row,i,ext,G){G=(G||.6)*.665;if(!(LAT.complete&&LAT.naturalWidth))return;const f=LF[row][i],y=-f.ay*G;
   if(ext>.5&&f.s0!==undefined){const s0=f.s0,s1=f.s1,mw=s1-s0;
    c.drawImage(LAT,f.x,f.y,s0,f.h,-f.ax*G,y,s0*G+.6,f.h*G);
    c.drawImage(LAT,f.x+s0,f.y,mw,f.h,(s0-f.ax)*G,y,(mw+ext)*G+.6,f.h*G);
@@ -902,12 +902,12 @@ function bHit(t,d,big){let dg=0;   // Katakuri: 12% né. Đòn thường: trư�
 const moveTo=async(u,x,y)=>{const x0=u.x,y0=u.y,d=Math.hypot(x-x0,y-y0);if(d<2)return;u.face=Math.abs(x-x0)>4?Math.sign(x-x0):eF(u);u.mv=1;await tween(Math.max(280,d*1.1),p=>{u.x=x0+(x-x0)*p;u.y=y0+(y-y0)*p;u.mp=p*d/36});u.mv=null;u.face=eF(u)};
 const back=u=>moveTo(u,u.hx,u.hy);
 // --- Luffy: thường = Súng cao su; nộ = Gear 3 ---
-async function aLuffy(u,t){const ult=u.rage>=100,k=ult?'giant':'pistol',row=ult?'s4':'s1',G=.6,sq=LSEQ[k];
+async function aLuffy(u,t){const ult=u.rage>=100,k=ult?'giant':'pistol',row=ult?'s4':'s1',G=.6*.665,sq=LSEQ[k];
   if(ult){u.rage-=100;say(u,'NỘ! GEAR 3','#ffd35a')}else u.rage=Math.min(300,u.rage+30);
   const dr=u.side?-1:1;await moveTo(u,t.x-dr*(ult?175:150),t.y);let done=0;
   await tween(LD[k]*1000,(p,s)=>{const i=lfi(sq,s),f=LF[row][i],gap=Math.max(0,(dr*(t.x-u.x)-30)/G-(f.w-f.ax));let ext=0;
    if(!ult&&i==2){const tt=s-.24;ext=gap*(tt<.06?tt/.06:tt>.17?Math.max(0,1-(tt-.17)/.07):1)}
-   if(ult&&i==3)ext=22*Math.min(1,(s-.44)/.14);
+   if(ult&&i==3)ext=33*Math.min(1,(s-.44)/.14);
    if(ult&&i==4){const tt=s-.58;ext=gap*(tt<.07?tt/.07:tt>.2?Math.max(0,1-(tt-.2)/.06):1)}
    u.act={row,i,ext};if(!done&&s>=(ult?.62:.28)){done=1;bHit(t,u.atk*(ult?4.5:1.6),ult);if(ult){ring(t.x,t.y,12,130,'#ffd9a0')}}});
   u.act=null;await back(u)}
@@ -1505,7 +1505,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
    if(u.act){row=u.act.row;i=u.act.i;ext=u.act.ext}
    else if(u.react>0){const s=.8-u.react;row='s3';i=s<.45?2:3;sx=sy=(s<.45?.78+.27*Math.min(1,s/.1):1.04-.1*Math.min(1,(s-.45)/.35))}
    else if(u.mv){row='walkR';i=(u.mp|0)%LF[row].length}
-   else{const b=Math.sin(T/320+u.t0);sy=1+.014*b;sx=1-.008*b}
+   else{const b=Math.sin(T/300+u.t0*7);sy=1+.022*b;sx=1-.012*b}
    c.scale(u.face,1);c.scale(sx,sy);c.imageSmoothingEnabled=true;drawLF(c,row,i,ext,.6)}
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
