@@ -653,7 +653,7 @@ const CH={
    sk:['Đấm Chấn Động / Bóng Tối: lao tới đấm luân phiên Gura Gura và Yami Yami, sát thương x1,4','Nộ – Bóng Tối Chấn Động: khói đen lan dưới sàn rồi tung cú đấm chấn động, bóng tối nuốt cả đội địch (mục tiêu chính x3,4, còn lại x2,2). Dùng HẾT thanh nộ: 100 nộ = x1 · 125 nộ = x1,31 · 300 nộ = x3,5 (phần nộ vượt 100 được nhân 1,25)','Bền bỉ: máu và thủ cực cao, chịu đòn hàng trước']},
   luffy5:{n:'Luffy Gear 5 – Thần Mặt Trời Nika',sn:'Luffy G5',r:2,rar:'SS',hp:1900,atk:180,star:5,av:'luffy5-avatar.jpg',art:'luffy5-art.jpg',z:'',el:'nn',cost:90000,
   sk:['Khói Nika: đứng tại chỗ tạo khói, công tăng 10% (cộng dồn trong trận)','Nộ – Bajrang Punch: nhảy lên giáng nắm đấm khổng lồ x4,5 vào 1 địch; các địch còn lại bị trừ 20 nộ']},
-  shanks:{adm:1,n:'Shanks Tóc Đỏ – Tứ Hoàng',sn:'Shanks',r:2,rar:'SS',hp:1900,atk:188,df:75,sp:22,star:5,av:'shanks-avatar.jpg',art:'shanks-art.jpg',z:'',el:'cx',cost:90000,
+  shanks:{n:'Shanks Tóc Đỏ – Tứ Hoàng',sn:'Shanks',r:2,rar:'SS',hp:1900,atk:188,df:75,sp:22,star:5,av:'shanks-avatar.jpg',art:'shanks-art.jpg',z:'',el:'cx',cost:90000,
    sk:['Xích Kiếm: lao vào giữa đội địch chém, tổng x1,5 chia đều số địch còn sống. Đến lượt mình: 70% đánh tiếp, tối đa 4 đòn','Nộ – Thần Tị: sóng chém Haki x2,75 lên cả đội địch (chỉ dùng ở đòn đầu lượt của Shanks)','Phối hợp: sau mỗi lượt đồng đội, 40% đánh thêm 1 đòn thường, không mất lượt của mình']},
   chopper:{n:'Tony Tony Chopper',sn:'Chopper',r:1,rar:'D',hp:700,atk:80,star:1,av:'chopper-avatar.png',art:'chopper-art.jpg',z:'',el:'sk',cost:1000,
   sk:['Đấm Hươu: sát thương x1,15','Nộ – Kung Fu Point: đấm xa x3,2 lên 1 địch + hồi 20% sinh lực cho đồng đội yếu nhất']}};
@@ -1376,14 +1376,14 @@ const skImg=f=>{const i=new Image();i.onerror=()=>setTimeout(()=>toast('Thiếu 
 const SKI=skImg('shanks-sheet.webp'),SKH=skImg('shanks-haki3.webp'),SKE=skImg('shanks-fx.webp'),SKID=skImg('shanks-idle3.webp'),SKC=skImg('shanks-cape3.webp');
 const SKS={idle:235,walk:162,run:165,atk:200};
 function skFrame(c,row,i,ht){const f=SKF[row][i];if(!(SKI.complete&&SKI.naturalWidth))return;const g=ht/SKS[row];c.drawImage(SKI,f[0],f[1],f[2],f[3],-f[4]*g,-f[5]*g,f[2]*g,f[3]*g)}
-function skHaki(c,T,ht){if(!(SKH.complete&&SKH.naturalWidth))return;const i=((T*10)|0)%8,w=ht*1.5;c.drawImage(SKH,(i%4)*360,(i/4|0)*360,360,360,-w/2,-ht*.54-w/2,w,w)}
+function skHaki(c,T,ht){if(!(SKH.complete&&SKH.naturalWidth))return;const i=((T*10)|0)%8,w=ht*1.36;c.drawImage(SKH,(i%4)*360,(i/4|0)*360,360,360,-w/2,-ht*.49-w/2,w,w)}
 // Áo choàng bay: cắt lớp áo thành dải ngang, mỗi dải lệch theo sóng sin (vai đứng yên, gấu áo bay mạnh nhất)
 function skCape(c,T,g){if(!(SKC.complete&&SKC.naturalWidth))return;const W=SKC.naturalWidth;
   for(let y=0;y<480;y+=3){const k=Math.max(0,(y-110)/370),dx=(Math.sin(y*.032-T*4.2)*10+Math.sin(y*.071-T*6.5)*3)*k;
     c.drawImage(SKC,0,y,W,3,(dx-178)*g,(y-480)*g,W*g,3*g+.6)}}
-function skStand(c,T,ht){const b=Math.sin(T*3.2);skHaki(c,T,ht);c.save();c.scale(-(1-.008*b),1+.014*b);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(SKID.complete&&SKID.naturalWidth){const g=ht*1.04/480;skCape(c,T,g);c.drawImage(SKID,-178*g,-480*g,SKID.naturalWidth*g,480*g)}c.restore()}
+function skStand(c,T,ht){const b=Math.sin(T*3.2);skHaki(c,T,ht);c.save();c.scale(-(1-.008*b),1+.014*b);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(SKID.complete&&SKID.naturalWidth){const g=ht*.94/480;skCape(c,T,g);c.drawImage(SKID,-178*g,-480*g,SKID.naturalWidth*g,480*g)}c.restore()}
 function skU(c,u,T){const t=T/1000+u.t0;c.save();c.scale(u.face||1,1);
-  if(u.act&&u.act.sk!==undefined)skFrame(c,'atk',u.act.sk,122);else if(u.mv)skFrame(c,'run',(u.mp*1.6|0)%5,122);else skStand(c,t,122);c.restore()}
+  if(u.act&&u.act.sk!==undefined)skFrame(c,'atk',u.act.sk,110);else if(u.mv)skFrame(c,'run',(u.mp*1.6|0)%5,110);else skStand(c,t,110);c.restore()}
 const skFx=(i,x,y,w,t,o)=>BFX.push(Object.assign({k:'sk',i,x,y,w,t,m:t,dx:0,fl:1},o));
 function skDrawFx(f){if(!(SKE.complete&&SKE.naturalWidth))return;const c=bx,p=1-f.t/f.m,r=SKX[f.i],h=f.w*r[3]/r[2];c.save();c.globalAlpha=Math.min(1,f.t/f.m*3);c.translate(f.x+f.dx*p,f.y);c.scale(f.fl,1);c.drawImage(SKE,r[0],r[1],r[2],r[3],-f.w/2,-h/2,f.w,h);c.restore()}
 async function skPose(u,list,ms){for(const i of list){u.act={sk:i};await sleep(ms)}}
@@ -1554,7 +1554,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
   c.restore()}
-const BH={shanks:136,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128};
+const BH={shanks:124,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128};
 function bdrawBar(u){const c=bx;if(u.k=='imu')return;
   if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(20,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
    c.fillStyle='#000a';c.fillRect(u.x-bw/2,y+7,bw,5);['#ffd35a','#ff861a','#d3220c'].forEach((col,n)=>{const v=Math.max(0,Math.min(100,u.rage-n*100));if(v){c.fillStyle=col;c.fillRect(u.x-bw/2+1,y+8,(bw-2)*v/100,3)}});
