@@ -830,6 +830,8 @@ function mhWarp(){
   const W=MHM.W,H=MHM.H,{ax,kw,sp,y0,y1,cx,ext,P}=MHW,t=k*.025;
   if(!MHT){MHT=document.createElement('canvas');MHT.width=W+2*P;MHT.height=H}
   const u=MHT.getContext('2d');u.clearRect(0,0,MHT.width,H);u.imageSmoothingEnabled=true;
+  // lớp áo tĩnh nằm sau vùng quanh ủng: áo lắc đi đâu thì phía sau cũng không bị lộ khoảng trống
+  u.drawImage(MHC,30,250,42,H-250,P+30,250,42,H-250);u.drawImage(MHC,94,250,58,H-250,P+94,250,58,H-250);
   for(let y=y0-8;y<H;y++){
     const q=Math.max(0,Math.min(1,(y-y0)/(y1-y0))),ph=y*kw-t*sp,h2=Math.sin(y*.07-t*3.2)*.3,
       dl=ax*q*(Math.sin(ph)+h2),dr=ax*q*(Math.sin(ph-1.1)+h2);
