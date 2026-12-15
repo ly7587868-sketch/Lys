@@ -810,7 +810,7 @@ function drawLUI(c,G){
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   c.drawImage(f,X,Y,M.W*g,M.H*g);c.drawImage(LUB,X,Y,M.W*g,M.H*g);c.restore()}
 // ===== MIHAWK: thân đứng vẽ từ ảnh mới (1 khung, nhún thở do code ngoài lo) =====
-const MHM={"W":177,"H":345,"ox":99.1,"oy":340.3,"upx":2.065},MHI=new Image();MHI.src=A+'mihawk-idle.webp';
+const MHM={"W":177,"H":345,"ox":77.5,"oy":340.3,"upx":2.065},MHI=new Image();MHI.src=A+'mihawk-idle.webp';
 function drawMHI(c,G){if(!(MHI.complete&&MHI.naturalWidth))return drawSH(c,'mihawk','idle',0,G);
   const g=G/MHM.upx;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(MHI,-MHM.ox*g,-MHM.oy*g,MHM.W*g,MHM.H*g);c.restore()}
 // ===== LUFFY GEAR 5 (SS) =====
