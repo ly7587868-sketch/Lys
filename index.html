@@ -1597,7 +1597,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
     const mcA=u.k=='marco'&&row!='bird',mcW=u.k=='marco'&&((u.act&&u.act.w>0)||(!u.act&&!u.mv&&!(u.react>0)&&u.rage>=100)),aK=mcW?1:u.rage>=100?.9:.4,aT=T/1000+u.t0;
     if(mcA)drawMCAura(c,aT,aK,0);
     if(row=='bird')drawMCBird(c,u.act,T/1000);
-    else if(mcW){drawMCWings(c,u.act&&u.act.w>0?u.act.w:.5+.04*Math.sin(aT*3),T/1000+u.t0);drawSH(c,'marco','fire',0,shG('marco'))}
+    else if(mcW){drawMCWings(c,u.act&&u.act.w>0?u.act.w:.5+.04*Math.sin(aT*3),T/1000+u.t0);c.imageSmoothingEnabled=true;drawMCI(c,shG('marco'))}
     else{c.save();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0);c.save();c.scale(sx,sy);row=='idle'&&u.k=='lucciawa'?drawLUI(c,shG(u.k)):row=='idle'&&u.k=='mihawk'?drawMHI(c,shG(u.k)):row=='idle'&&u.k=='marco'?drawMCI(c,shG(u.k)):drawSHi(c,u.k,row,i,shG(u.k));c.restore();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0,1);c.restore()}
     if(mcA)drawMCAura(c,aT,aK,1)}
    else if(u.k=='nami'){let row='idle',i=0,by=0,sx=1,sy=1;
