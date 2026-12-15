@@ -763,8 +763,8 @@ function commitRun(){RUN.gear=[];RUN.sh={};const E=MAP.e,cleared=MAP.r<prog()[MA
 function eliteLoot(cleared){const i=MAP.i,add=(id,n)=>{SAVE.bag[id]=(SAVE.bag[id]||0)+n};
   const soul=20+5*i;RUN.it.soul=(RUN.it.soul||0)+soul;
   const shard=(h,n)=>{add('sh_'+h,n);RUN.sh[h]=(RUN.sh[h]||0)+n};
-  if(MAP.r==EW-1){shard(MAPS[i].boss,cleared?5:20);if(ESS[i])shard(ESS[i],cleared?2:10)}
-  else if(Math.random()<.3)shard(MAPS[i].boss,Math.random()<.3?2:1)}
+  if(MAP.r==EW-1){if(CH[MAPS[i].boss].rar!='SS')shard(MAPS[i].boss,cleared?5:20)}   // mảnh SS chỉ nhận ở Chiêu mộ
+  else if(Math.random()<.3&&CH[MAPS[i].boss].rar!='SS')shard(MAPS[i].boss,Math.random()<.3?2:1)}
 function gain(x){RUN.xp+=x;P.xp+=x;let up=0;while(P.xp>=need()){P.xp-=need();P.lv++;up++}SAVE.lv=P.lv;SAVE.xp=P.xp;svv();return up}
 function renderMaps(){const box=$('ml'),E=TAB,N=E?EW:16,P_=E?SAVE.pe:SAVE.pr;
   const chest=i=>E?1000+300*i:300+200*i,gk=E?'gifte':'gift';
@@ -1828,7 +1828,7 @@ function zAsk(n){if(zBusy){toast('Hãy chờ chiêu mộ xong');return}const c=n
 qHud();
 // ===== QUÀ (thành tựu) · mỗi mốc chỉ nhận 1 lần =====
 const GSS=()=>Object.keys(CH).filter(k=>k==ck(k)&&CH[k].rar=='SS'&&!CH[k].adm);
-const GLV=[[10,300,20000],[25,700,60000],[35,1200,120000],[45,2300,200000],[50,3300,350000]];   // [cấp, kim cương, vàng]
+const GLV=[[10,300,20000],[25,700,60000],[35,1200,120000],[45,2300,200000],[50,3300,350000],[65,4500,750000,30],[75,7200,1000000,40],[85,8500,4000000,50],[100,10000,7000000,70]];   // [cấp, kim cương, vàng, vé chiêu mộ]
 const GST=[[8,5,1200,'4★ tím'],[9,1,900,'Hạ cấp'],[9,3,3100,'Hạ cấp'],[10,1,1500,'Trung cấp'],[10,3,4500,'Trung cấp'],[11,1,2200,'Cao cấp'],[11,3,6500,'Cao cấp'],[12,1,3000,'Thượng cấp'],[12,3,9000,'Thượng cấp']];   // [phẩm, số tướng, kim cương, tên]
 function gf(){const G=SAVE.gf||(SAVE.gf={});for(const f of ['ss','top','peak','got'])G[f]||(G[f]={});return G}
 // ghi lại mốc cao nhất đã đạt, để nâng phẩm tiếp (dùng mất tướng) không bị mất mốc
@@ -1836,7 +1836,7 @@ function gfSync(){const G=gf();let ch=0;GST.forEach(([p])=>{const n=OWN.filter(i
   OWN.forEach(id=>{const k=ck(id);if(CH[k].rar=='SS'&&mg(id)>=13&&!G.top[k]){G.top[k]=1;ch=1}});if(ch)svv()}
 function gfList(t){const G=gf();
   if(t==0)return GSS().map(k=>({id:'ss_'+k,av:CH[k].av,n:CH[k].sn,s:'Chiêu mộ ra '+CH[k].sn,d:!!G.ss[k],kc:2300,v:0}));
-  if(t==1)return GLV.map(([l,kc,v])=>({id:'lv_'+l,av:gfIco('lv',l),n:'Đạt Lv '+l,s:'Hiện tại Lv '+P.lv,d:P.lv>=l,kc,v}));
+  if(t==1)return GLV.map(([l,kc,v,tk])=>({id:'lv_'+l,av:gfIco('lv',l),n:'Đạt Lv '+l,s:'Hiện tại Lv '+P.lv,d:P.lv>=l,kc,v,tk:tk|0}));
   return GST.map(([p,n,kc,nm])=>({id:'st_'+p+'_'+n,av:'',n:n+' tướng '+nm,s:'Đã đạt '+Math.min(n,G.peak[p]|0)+'/'+n,d:(G.peak[p]|0)>=n,kc,v:0}))
     .concat(GSS().map(k=>({id:'top_'+k,av:CH[k].av,n:CH[k].sn+' Đỉnh cấp',s:'Nâng 1 '+CH[k].sn+' lên Đỉnh cấp',d:!!G.top[k],kc:5000,v:0})))}
 const gfReady=t=>gfList(t).filter(x=>x.d&&!gf().got[x.id]);
@@ -1848,11 +1848,11 @@ function gfOpen(keep){gfDot();const G=gf(),L=gfList(GT),rank=x=>G.got[x.id]?2:x.
   h+='<div class="ttl">QUÀ THÀNH TỰU</div>';
   if(rd>1)h+='<button class="evgo" data-a="all" style="left:'+U(1230)+';top:'+U(172)+';width:'+U(350)+';height:'+U(54)+';font-size:'+U(22)+'">Nhận tất cả ('+rd+')</button>';
   h+='<div class="gql" id="gql">'+L.slice().sort((a,b)=>rank(a)-rank(b)).map(x=>{const got=G.got[x.id],rdy=x.d&&!got;
-    return '<div class="gqr'+(got?' got':rdy?' go':'')+'">'+(x.av?'<img src="'+x.av+'" alt="">':'')+'<div class="tt"><b>'+x.n+'</b><small>'+x.s+'</small></div><div class="rw"><span class="ch"><b>💎 '+fmt(x.kc)+'</b><small>Kim cương</small></span>'+(x.v?'<span class="ch"><b>🪙 '+fmt(x.v)+'</b><small>Vàng</small></span>':'')+'</div><button class="cb '+(got?'d':rdy?'r':'')+'"'+(rdy?' data-a="c'+x.id+'"':'')+'>'+(got?'Đã nhận':rdy?'Nhận':'Chưa đạt')+'</button></div>'}).join('')+'</div></div></div>';
+    return '<div class="gqr'+(got?' got':rdy?' go':'')+'">'+(x.av?'<img src="'+x.av+'" alt="">':'')+'<div class="tt"><b>'+x.n+'</b><small>'+x.s+'</small></div><div class="rw"><span class="ch"><b>💎 '+fmt(x.kc)+'</b><small>Kim cương</small></span>'+(x.v?'<span class="ch"><b>🪙 '+fmt(x.v)+'</b><small>Vàng</small></span>':'')+(x.tk?'<span class="ch"><b>'+TKS+' '+fmt(x.tk)+'</b><small>Vé chiêu mộ</small></span>':'')+'</div><button class="cb '+(got?'d':rdy?'r':'')+'"'+(rdy?' data-a="c'+x.id+'"':'')+'>'+(got?'Đã nhận':rdy?'Nhận':'Chưa đạt')+'</button></div>'}).join('')+'</div></div></div>';
   ovl('gq',h,gfAct,1);const l=$('gql');if(l)l.scrollTop=sc}
 function gfAct(a){if(a[0]=='t'){GT=+a.slice(1);return gfOpen()}
-  const L=gfReady(GT).filter(x=>a=='all'||a=='c'+x.id);if(!L.length)return;let kc=0,v=0;L.forEach(x=>{gf().got[x.id]=1;kc+=x.kc;v+=x.v});
-  SAVE.gems+=kc;SAVE.gold+=v;svv();curUp();hudUp();toast('Nhận '+fmt(kc)+' 💎'+(v?' · '+fmt(v)+' 🪙':''));gfOpen(1)}
+  const L=gfReady(GT).filter(x=>a=='all'||a=='c'+x.id);if(!L.length)return;let kc=0,v=0,tk=0;L.forEach(x=>{gf().got[x.id]=1;kc+=x.kc;v+=x.v;tk+=x.tk|0});
+  SAVE.gems+=kc;SAVE.gold+=v;if(tk)SAVE.rtk=rtk()+tk;svv();curUp();hudUp();toast('Nhận '+fmt(kc)+' 💎'+(v?' · '+fmt(v)+' 🪙':'')+(tk?' · '+tk+' vé chiêu mộ':''));gfOpen(1)}
 $('gqb').addEventListener('click',()=>{GT=[0,1,2].find(i=>gfReady(i).length)??GT;gfOpen()});
 gfDot();setInterval(gfDot,3000);
 // ===== Sảnh =====
