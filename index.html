@@ -814,6 +814,14 @@ const MCM={"W":111,"H":330,"ox":55.5,"oy":327,"upx":2.28},MCI=new Image();MCI.sr
 function drawMCI(c,G){
   if(!(MCI.complete&&MCI.naturalWidth))return drawSH(c,'marco','idle',0,G);
   const g=G/MCM.upx;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(MCI,-MCM.ox*g,-MCM.oy*g,MCM.W*g,MCM.H*g);c.restore()}
+// Marco chạy / lao tới chém: ảnh anime riêng (2 dáng chạy luân phiên + 1 ảnh vung móng vuốt lửa khi chém)
+const MCA={run:[{n:'marco-r1.webp',upx:2.78,...{"W": 479, "H": 346, "ox": 325.5, "oy": 345.0}},{n:'marco-r2.webp',upx:2.78,...{"W": 475, "H": 358, "ox": 328.0, "oy": 357.0}}],atk:{n:'marco-at.webp',upx:2.5,...{"W": 623, "H": 356, "ox": 291.0, "oy": 354.5}}};
+for(const o of [...MCA.run,MCA.atk]){o.im=new Image();o.im.src=A+o.n}
+function drawMCP(c,row,i,T){
+  const o=row=='dash'&&i>=4?MCA.atk:MCA.run[(row=='dash'?i+1:i)%2];
+  if(!(o.im.complete&&o.im.naturalWidth))return drawSHi(c,'marco',row,i,shG('marco'));
+  const g=shG('marco')/o.upx,dy=row=='run'?-Math.abs(Math.sin(T*14))*2.5:0;
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(o.im,-o.ox*g,-o.oy*g+dy,o.W*g,o.H*g);c.restore()}
 // ===== MIHAWK: thân đứng vẽ từ ảnh mới (1 khung, nhún thở do code ngoài lo) =====
 const MHM={"W":177,"H":345,"ox":77.5,"oy":340.3,"upx":2.065},MHI=new Image();MHI.src=A+'mihawk-idle.webp';
 function drawMHI(c,G){
@@ -1598,7 +1606,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
     if(mcA)drawMCAura(c,aT,aK,0);
     if(row=='bird')drawMCBird(c,u.act,T/1000);
     else if(mcW){drawMCWings(c,u.act&&u.act.w>0?u.act.w:.5+.04*Math.sin(aT*3),T/1000+u.t0);c.imageSmoothingEnabled=true;drawMCI(c,shG('marco'))}
-    else{c.save();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0);c.save();c.scale(sx,sy);row=='idle'&&u.k=='lucciawa'?drawLUI(c,shG(u.k)):row=='idle'&&u.k=='mihawk'?drawMHI(c,shG(u.k)):row=='idle'&&u.k=='marco'?drawMCI(c,shG(u.k)):drawSHi(c,u.k,row,i,shG(u.k));c.restore();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0,1);c.restore()}
+    else{c.save();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0);c.save();c.scale(sx,sy);row=='idle'&&u.k=='lucciawa'?drawLUI(c,shG(u.k)):row=='idle'&&u.k=='mihawk'?drawMHI(c,shG(u.k)):row=='idle'&&u.k=='marco'?drawMCI(c,shG(u.k)):u.k=='marco'&&(row=='run'||row=='dash')?drawMCP(c,row,i,aT):drawSHi(c,u.k,row,i,shG(u.k));c.restore();if(u.k=='blackbeard'&&row=='idle')bbSmoke(c,shG(u.k),T/1000+u.t0,1);c.restore()}
     if(mcA)drawMCAura(c,aT,aK,1)}
    else if(u.k=='nami'){let row='idle',i=0,by=0,sx=1,sy=1;
    if(u.act){row=u.act.row;i=u.act.i}else if(u.mv){i=((u.mp*1.3)|0)%7;by=-Math.abs(Math.sin(u.mp*Math.PI))*4}
