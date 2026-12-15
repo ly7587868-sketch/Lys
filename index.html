@@ -818,13 +818,13 @@ const L5F=[[0,996,194,328,87,312],[196,996,194,328,87,312],[392,996,194,328,87,3
 // đứng im vẽ sống: tóc và đuôi đai uốn bằng sin theo thời gian thực (không dùng frame)
 const L5C={cv:null,x:null,k:-1};
 // ghép sẵn 1 lần/khung vào canvas phụ ở độ phân giải gốc: mỗi hàng/cột 1px đặt đúng ô nguyên -> không còn khe mờ "gạch gạch"; rồi mới thu nhỏ 1 lần (lọc chất lượng cao)
-function l5Comp(t){const [x,y,w,h]=L5F[0],T=L5F[1],M=L5F[2],HY=57,R0=57,R1=107,CUT=105,END=163,PX=24,PY=10;
+function l5Comp(t){const [x,y,w,h]=L5F[0],T=L5F[1],M=L5F[2],HY=57,R0=57,R1=92,CUT=105,END=163,PX=24,PY=10;
   const key=(t*60)|0;if(L5C.cv&&L5C.k===key)return L5C.cv;
   if(!L5C.cv){L5C.cv=document.createElement('canvas');L5C.cv.width=w+2*PX;L5C.cv.height=h+2*PY;L5C.x=L5C.cv.getContext('2d')}
   const q=L5C.x;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,L5C.cv.width,L5C.cv.height);q.imageSmoothingEnabled=true;
   q.drawImage(L5I,x,y+HY,w,h-HY,PX,PY+HY,w,h-HY);
   for(let r=0;r<HY;r++){const dx=10*Math.min(1,(HY-r)/(HY*.5))*Math.sin(t*3-r*.09);q.drawImage(L5I,x,y+r,w,1,PX+dx,PY+r,w,1)}
-  for(let r=R0;r<R1;r++){const m=Math.sin(3.1416*(r-R0)/(R1-R0)),dx=10*m*Math.sin(t*3-r*.09);q.drawImage(L5I,M[0],M[1]+r,w,1,PX+dx,PY+r,w,1)}
+  for(let r=R0;r<R1;r++){const m=Math.sin(3.1416*(r-R0)/(R1-R0)),D=10*m*Math.sin(t*3-r*.09);q.drawImage(L5I,M[0]+116,M[1]+r,48,1,PX+116,PY+r,48*(1+D/36),1)}   // mép trái (x=117) dính vai: co giãn quanh mép trái, 2 đầu m=0 nên vòng không bao giờ đứt
   for(let p=CUT;p<w;p++){const m=Math.min(1,(p-CUT)/(END-CUT)),dy=7*m*Math.sin(t*3.2-p*.07);q.drawImage(L5I,T[0]+p,T[1],1,h,PX+p,PY+dy,1,h)}
   L5C.k=key;return L5C.cv}
 function l5Live(c,G){if(!(L5I.complete&&L5I.naturalWidth))return;const [x,y,w,h,ax,ay]=L5F[0],cv=l5Comp(performance.now()/1000);
