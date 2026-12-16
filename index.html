@@ -821,10 +821,10 @@ function mmFx(f){const c=bx,p=Math.min(.999,1-f.t/f.tm),e=p*p*(3-2*p),n=f.b-f.a+
   mmSpr(c,f.row,i,x,y,s,al,f.fl,f.anc);if(fr>.04&&j!=i)mmSpr(c,f.row,j,x,y,s,al*fr,f.fl,f.anc)}
 // Tia lửa từ miệng rồng: nối đuôi các khung thân (2-4), đầu tia ở khung 1; lan ra trong gt giây rồi giữ, tắt dần
 function mmBeam(f){if(!mmOk(MXI))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),g=Math.min(1,p*f.tm/f.gt),cur=f.L*(1-(1-g)*(1-g)),al=Math.min(1,p*10)*Math.min(1,(1-p)/.2),tick=(performance.now()/60)|0,B=MMX.bm,s=f.s,dir=f.ang!=null?1:f.dir,tip=B[0],tw=tip[2]*s,A=f.ang!=null,ox=A?0:f.x,oy=A?0:f.y;
-  c.save();if(A){c.translate(f.x,f.y);c.rotate(f.ang)}c.globalAlpha*=al;c.imageSmoothingEnabled=true;let d=0,q=0;
-  const draw=(fr,wx,w,sw)=>{const h=fr[3]*s;c.save();c.translate(wx+w/2,oy);c.scale(dir>0?-1:1,1);c.drawImage(MXI,fr[0],fr[1],sw,fr[3],-w/2,-h/2,w,h);c.restore()};
-  while(d<cur-tw*.6){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5,w=Math.min(full,cur-tw*.6-d);if(w<2)break;draw(fr,dir>0?ox+d:ox-d-w,w,fr[2]*w/full*(full/(fr[2]*s)));d+=full;q++}
-  const cx=dir>0?ox+cur-tw:ox-cur;draw(tip,cx,tw,tip[2]);c.restore()}
+  c.save();if(A){c.translate(f.x,f.y);c.rotate(f.ang)}c.globalAlpha*=al;c.imageSmoothingEnabled=true;let d=tw*.7,q=0;
+  const draw=(fr,wx,w,sw,k)=>{const h=fr[3]*s*k;c.save();c.translate(wx+w/2,oy);c.drawImage(MXI,fr[0],fr[1],sw,fr[3],-w/2,-h/2,w,h);c.restore()};
+  while(d<cur){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5,w=Math.min(full,cur-d);if(w<2)break;draw(fr,ox+d,w,Math.min(fr[2],w/s),.4+.8*Math.min(1,d/Math.max(1,cur)));d+=full;q++}
+  draw(tip,ox,tw,tip[2],.4);c.restore()}
 function mmBm(o){const f=Object.assign({k:'mmbm',dir:1,L:600,t:2,gt:.5,s:.72},o);f.tm=f.t;BFX.push(f)}
 // ---- tăng tốc: +3% mỗi lần, tối đa +12% ----
 function mmBuff(v){if(v.dead)return;if(v.sp0==null){v.sp0=v.sp;v.mmB=0}const full=v.mmB>=.12-1e-9;
