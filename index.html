@@ -820,11 +820,11 @@ function mmFx(f){const c=bx,p=Math.min(.999,1-f.t/f.tm),e=p*p*(3-2*p),n=f.b-f.a+
   x=f.x+(f.x2-f.x)*e+Math.sin(p*7+f.ph)*f.wb,y=f.y+(f.y2-f.y)*e-Math.sin(p*3.1416)*f.arc+Math.cos(p*5+f.ph)*f.wb*.4,s=f.s0+(f.s1-f.s0)*p;
   mmSpr(c,f.row,i,x,y,s,al,f.fl,f.anc);if(fr>.04&&j!=i)mmSpr(c,f.row,j,x,y,s,al*fr,f.fl,f.anc)}
 // Tia lửa từ miệng rồng: nối đuôi các khung thân (2-4), đầu tia ở khung 1; lan ra trong gt giây rồi giữ, tắt dần
-function mmBeam(f){if(!mmOk(MXI))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),g=Math.min(1,p*f.tm/f.gt),cur=f.L*(1-(1-g)*(1-g)),al=Math.min(1,p*10)*Math.min(1,(1-p)/.2),tick=(performance.now()/60)|0,B=MMX.bm,s=f.s,dir=f.dir,tip=B[0],tw=tip[2]*s;
-  c.save();c.globalAlpha*=al;c.imageSmoothingEnabled=true;let d=0,q=0;
-  const draw=(fr,wx,w,sw)=>{const h=fr[3]*s;c.save();c.translate(wx+w/2,f.y);c.scale(dir>0?-1:1,1);c.drawImage(MXI,fr[0],fr[1],sw,fr[3],-w/2,-h/2,w,h);c.restore()};
-  while(d<cur-tw*.6){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5,w=Math.min(full,cur-tw*.6-d);if(w<2)break;draw(fr,dir>0?f.x+d:f.x-d-w,w,fr[2]*w/full*(full/(fr[2]*s)));d+=full;q++}
-  const cx=dir>0?f.x+cur-tw:f.x-cur;draw(tip,cx,tw,tip[2]);c.restore()}
+function mmBeam(f){if(!mmOk(MXI))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),g=Math.min(1,p*f.tm/f.gt),cur=f.L*(1-(1-g)*(1-g)),al=Math.min(1,p*10)*Math.min(1,(1-p)/.2),tick=(performance.now()/60)|0,B=MMX.bm,s=f.s,dir=f.ang!=null?1:f.dir,tip=B[0],tw=tip[2]*s,A=f.ang!=null,ox=A?0:f.x,oy=A?0:f.y;
+  c.save();if(A){c.translate(f.x,f.y);c.rotate(f.ang)}c.globalAlpha*=al;c.imageSmoothingEnabled=true;let d=0,q=0;
+  const draw=(fr,wx,w,sw)=>{const h=fr[3]*s;c.save();c.translate(wx+w/2,oy);c.scale(dir>0?-1:1,1);c.drawImage(MXI,fr[0],fr[1],sw,fr[3],-w/2,-h/2,w,h);c.restore()};
+  while(d<cur-tw*.6){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5,w=Math.min(full,cur-tw*.6-d);if(w<2)break;draw(fr,dir>0?ox+d:ox-d-w,w,fr[2]*w/full*(full/(fr[2]*s)));d+=full;q++}
+  const cx=dir>0?ox+cur-tw:ox-cur;draw(tip,cx,tw,tip[2]);c.restore()}
 function mmBm(o){const f=Object.assign({k:'mmbm',dir:1,L:600,t:2,gt:.5,s:.72},o);f.tm=f.t;BFX.push(f)}
 // ---- tăng tốc: +3% mỗi lần, tối đa +12% ----
 function mmBuff(v){if(v.dead)return;if(v.sp0==null){v.sp0=v.sp;v.mmB=0}const full=v.mmB>=.12-1e-9;
@@ -859,11 +859,11 @@ async function aMMRage(u,f){u.rage-=100;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u
   await sleep(1000);if(!ok())return;
   // 4) khung 3: miệng rồng há, phun lửa quét qua cả đội địch
   mmE({row:'dr',a:2,b:2,x:cx,y:DY,anc:'b',s0:DS,s1:DS,fl:-dr,t:2.3,fi:0,fo:.1});
-  const mx=cx+dr*.34*w,my=DY-h*.83,Lm=dr>0?bW+40-mx:mx+40;bCam=Math.max(bCam,.4);
+  const mx=cx+dr*.34*w,my=DY-h*.83,tx=foes.reduce((a,v)=>a+v.x,0)/foes.length,ty=foes.reduce((a,v)=>a+v.y,0)/foes.length-38,ang=Math.atan2(ty-my,tx-mx),Lm=Math.hypot(tx-mx,ty-my)+Math.max(...foes.map(v=>Math.hypot(v.x-tx,v.y-ty)))+70;bCam=Math.max(bCam,.4);
   mmE({row:'cf',a:2,b:5,x:mx,y:my,s0:.35,s1:.6,t:.7,fo:.5});mmE({row:'fi',a:1,b:3,x:mx,y:my+6,anc:'b',s0:.2,s1:.35,t:.6,fo:.4});
   await sleep(150);if(!ok())return;
-  mmBm({x:mx,y:my,dir:dr,L:Lm,t:2.0,gt:.5,s:.72});
-  let el=0;for(const v of foes.slice().sort((a,b)=>Math.abs(a.x-mx)-Math.abs(b.x-mx))){const dl=Math.abs(v.x-mx)/Lm*500+60;await sleep(Math.max(0,dl-el));el=Math.max(el,dl);if(!ok())return;if(v.dead)continue;
+  mmBm({x:mx,y:my,dir:dr,ang,L:Lm,t:2.0,gt:.5,s:.72});
+  let el=0;for(const v of foes.slice().sort((a,b)=>Math.hypot(a.x-mx,a.y-my)-Math.hypot(b.x-mx,b.y-my))){const dl=Math.hypot(v.x-mx,v.y-38-my)/Lm*500+60;await sleep(Math.max(0,dl-el));el=Math.max(el,dl);if(!ok())return;if(v.dead)continue;
     bHit(v,u.atk*2.2,1);mmE({row:'fi',a:0,b:5,x:v.x,y:v.y+6,anc:'b',s0:.3,s1:.36,t:1.5,fi:.1,fo:.35});ring(v.x,v.y,10,110,'#ffb070',.6);
     if(!v.dead){v.burn={d:Math.round(u.atk*MMB*2),turn:bTurn+1};BFT.push({x:v.x,y:v.y-128,s:'BỊ ĐỐT CHÁY!',c:'#ff9a3a',t:1.5})}}
   await sleep(1300);if(!ok())return;
