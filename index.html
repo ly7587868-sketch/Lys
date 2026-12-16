@@ -823,7 +823,7 @@ function mmFx(f){if(f.t>f.tm)return;const c=bx,p=Math.min(.999,1-f.t/f.tm),e=p*p
 function mmBeam(f){if(!mmOk(MXI))return;const c=bx,p=Math.min(.999,1-f.t/f.tm),g=Math.min(1,p*f.tm/f.gt),cur=f.L*(1-(1-g)*(1-g)),al=Math.min(1,p*10)*Math.min(1,(1-p)/.2),tick=(performance.now()/60)|0,B=MMX.bm,s=f.s,dir=f.ang!=null?1:f.dir,tip=B[0],tw=tip[2]*s,A=f.ang!=null,ox=A?0:f.x,oy=A?0:f.y;
   c.save();if(A){c.translate(f.x,f.y);c.rotate(f.ang)}c.globalAlpha*=al;c.imageSmoothingEnabled=true;let d=tw*.7,q=0;
   const draw=(fr,wx,w,sw,k)=>{const h=fr[3]*s*k;c.save();c.translate(wx+w/2,oy);c.drawImage(MXI,fr[0],fr[1],sw,fr[3],-w/2,-h/2,w,h);c.restore()};
-  while(d<cur){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5,w=Math.min(full,cur-d);if(w<2)break;draw(fr,ox+d,w,Math.min(fr[2],w/s),.4+.8*Math.min(1,d/Math.max(1,cur)));d+=full;q++}
+  while(d<cur){const fr=B[1+((q+tick)%3)],full=fr[2]*s-5;draw(fr,ox+d,full+5,fr[2],.45+.75*Math.min(1,d/430));d+=full;q++}
   draw(tip,ox,tw,tip[2],.4);c.restore()}
 function mmBm(o){const f=Object.assign({k:'mmbm',dir:1,L:600,t:2,gt:.5,s:.72},o);f.tm=f.t;BFX.push(f)}
 // ---- tăng tốc: +3% mỗi lần, tối đa +12% ----
@@ -860,7 +860,7 @@ async function aMMRage(u,f){u.rage-=100;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u
   // 4) khung 3: miệng rồng há, phun lửa quét qua cả đội địch
   mmE({row:'dr',a:2,b:2,x:cx,y:DY,anc:'b',s0:DS,s1:DS,fl:-dr,t:2.3,fi:0,fo:.1});
   for(let k=0;k<9;k++){const fx_=cx+(k%2?1:-1)*(30+k*9),fy_=DY-8-(k*13)%70;mmE({row:'fi',a:0,b:5,lp:2,x:fx_,y:fy_,anc:'b',s0:.2+.02*(k%3),s1:.28,t:2.2,fi:.2,fo:.2,dl:k*.05,al:.9})}
-  const mx=cx+dr*.31*w,my=DY-h*.73,tx=foes.reduce((a,v)=>a+v.x,0)/foes.length,ty=foes.reduce((a,v)=>a+v.y,0)/foes.length-38,ang=Math.atan2(ty-my,tx-mx),Lm=Math.hypot(tx-mx,ty-my)+Math.max(...foes.map(v=>Math.hypot(v.x-tx,v.y-ty)))+520;bCam=Math.max(bCam,.4);
+  const mx=cx+dr*.31*w,my=DY-h*.77,tx=foes.reduce((a,v)=>a+v.x,0)/foes.length,ty=foes.reduce((a,v)=>a+v.y,0)/foes.length-38,ang=Math.atan2(ty-my,tx-mx),Lm=Math.hypot(tx-mx,ty-my)+Math.max(...foes.map(v=>Math.hypot(v.x-tx,v.y-ty)))+520;bCam=Math.max(bCam,.4);
   mmE({row:'cf',a:2,b:5,x:mx,y:my,s0:.35,s1:.6,t:.7,fo:.5});mmE({row:'fi',a:1,b:3,x:mx,y:my+6,anc:'b',s0:.2,s1:.35,t:.6,fo:.4});
   for(let k=0;k<4;k++)mmE({row:'fi',a:0,b:5,x:mx+dr*k*8,y:my+4-k*5,anc:'b',s0:.14+.03*k,s1:.3,t:.9,fo:.4,dl:k*.06});
   await sleep(150);if(!ok())return;
