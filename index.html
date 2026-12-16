@@ -1070,7 +1070,7 @@ function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
 // ===== BIGMON DEMON =====
 let BMK=0;
 function noHealWrap(u){let h=u.hp;Object.defineProperty(u,'hp',{enumerable:true,get:()=>h,set:v=>{if(v>h&&(u.noRev&&u.dead||u.nh!=null&&bTurn<=u.nh))return;h=v}});return u}
-const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png?v=2';
+const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png?v=3';
 const BMX=new Image();BMX.src=A+'bigmon-fx.png?v=2';
 function bmF(c,row,i,G){if(BMI.complete&&BMI.naturalWidth)c.drawImage(BMI,i*400,row*470,400,470,-200*G,-455*G,400*G,470*G)}
 function drawBigmonU(c,u,T){const a=u.act,G=.34;c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
@@ -1084,10 +1084,10 @@ async function aBM(u,t){u.rage=Math.min(300,u.rage+30);const id=bId,ok=()=>bOn&&
   u.act=null;await back(u)}
 // tia sét/lửa: vẽ đè trên sân, chạy từ Bigmon tới mục tiêu
 function bmBeams(c){const q=bmBeams.q;if(!q||!BMX.complete)return;const[x0,y0,x1,y1,p]=q;
-  [[0,-95],[1,-35]].forEach(([r,dy])=>{const sx=x0,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));const h=Math.min(90,L*.4);c.drawImage(BMX,580,r*300,700,285,0,-h/2,L,h);c.restore()})}
+  const d=Math.sign(x1-x0)||1;[[0,27,-119],[1,34,-34]].forEach(([r,ox,dy])=>{const sx=x0+ox*d,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));const h=Math.min(90,L*.4);c.drawImage(BMX,580,r*300,700,285,0,-h/2,L,h);c.restore()})}
 async function aBMRage(u,f){const foes=f.filter(v=>!v.dead);if(!foes.length)return;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u),t=pickFront(foes);u.rage-=200;u.face=dr;say(u,'NỘ! SONG LINH BỘC PHÁ','#d28bff');
   for(const i of[0,1]){u.act={r:2,i};await sleep(450);if(!ok())return}
-  u.act={r:2,i:2};await tween(450,p=>{bmBeams.q=[u.x+50*dr,u.y,t.x,t.y,p]});if(!ok()){bmBeams.q=null;return}
+  u.act={r:2,i:1};await tween(450,p=>{bmBeams.q=[u.x,u.y,t.x,t.y,p]});if(!ok()){bmBeams.q=null;return}
   foes.forEach(v=>{if(v!==t)bmCut(v,1)});BMK=1;bHit(t,u.atk*7.5,true);BMK=0;ring(t.x,t.y-50,10,110,'#ffb04a',.6);
   await sleep(550);bmBeams.q=null;u.act=null}
 const say=(u,s,c)=>{if(!u.side&&String(s).startsWith('NỘ'))qc().ult++;BFT.push({x:u.x,y:u.y-118,s,c,t:1.4})};
