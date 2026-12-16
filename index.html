@@ -992,8 +992,8 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   if(k=='shanks'){skStand(c,T,ht)}
    else if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
   else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
-  else if(k=='bigmon'){c.scale(-1,1);breath(c,T);bmF(c,0,0,ht/420)}
-  else if(k=='momo'){c.scale(-1,1);breath(c,T);mmIdle(c,T,ht/MMF.idle[0][3],26)}
+  else if(k=='bigmon'){c.scale(-1,1);breath(c,T*1000);bmF(c,0,0,ht/420)}
+  else if(k=='momo'){c.scale(-1,1);breath(c,T*1000);mmIdle(c,T,ht/MMF.idle[0][3],26)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);c.scale(1-.006*b,1+.012*b);l5Idle(c,T,ht/L5H)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
@@ -1070,11 +1070,11 @@ function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
 // ===== BIGMON DEMON =====
 let BMK=0;
 function noHealWrap(u){let h=u.hp;Object.defineProperty(u,'hp',{enumerable:true,get:()=>h,set:v=>{if(v>h&&(u.noRev&&u.dead||u.nh!=null&&bTurn<=u.nh))return;h=v}});return u}
-const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png';
+const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png?v=2';
 const BMX=new Image();BMX.src=A+'bigmon-fx.png?v=2';
 function bmF(c,row,i,G){if(BMI.complete&&BMI.naturalWidth)c.drawImage(BMI,i*400,row*470,400,470,-200*G,-455*G,400*G,470*G)}
 function drawBigmonU(c,u,T){const a=u.act,G=.34;c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
-  if(a&&a.r!=null)return bmF(c,a.r,a.i,G);
+  if(a&&a.r!=null){if(a.r==2)c.scale(-1,1);return bmF(c,a.r,a.i,G)}   // khung nộ vẽ quay PHẢI nên lật lại
   if(u.mv)return bmF(c,0,1+(u.mp|0)%3,G);
   breath(c,T,u.t0);bmF(c,0,0,G)}
 const breath=(c,T,t0)=>{const b=Math.sin(T/420+(t0||0));c.scale(1-.014*b,1+.028*b)};   // thở: gốc ở bàn chân
