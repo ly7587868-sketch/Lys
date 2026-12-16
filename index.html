@@ -810,6 +810,7 @@ function mmAura(c,row,T,al,G){const p=Math.sin(T*5);c.save();c.scale(1+.02*p,1+.
 function drawMomoU(c,u,T){const aT=T/1000+u.t0,a=u.act;if(a&&a.hide)return;
   c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
   if(!a&&u.mv){mmFrame(c,'run',(u.mp|0)%8,MMG);return}
+  if(!a)breath(c,T,u.t0);
   mmIdle(c,aT,MMG,a&&a.aura?32:26);
   if(a&&a.aura>0)mmAura(c,'sk',aT,Math.min(1,a.aura),MMG);
   if(a&&a.sm>0)mmAura(c,'sm',aT,Math.min(1,a.sm),MMG);
@@ -991,8 +992,8 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   if(k=='shanks'){skStand(c,T,ht)}
    else if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
   else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
-  else if(k=='bigmon'){c.scale(-1,1);bmF(c,0,0,ht/420)}
-  else if(k=='momo'){c.scale(-1,1);c.scale(1-.005*b,1+.009*b);mmIdle(c,T,ht/MMF.idle[0][3],26)}
+  else if(k=='bigmon'){c.scale(-1,1);breath(c,T);bmF(c,0,0,ht/420)}
+  else if(k=='momo'){c.scale(-1,1);breath(c,T);mmIdle(c,T,ht/MMF.idle[0][3],26)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);c.scale(1-.006*b,1+.012*b);l5Idle(c,T,ht/L5H)}
   else if(k=='chopper'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawCH(c,'idle',PP(4,T*6),ht*1.0/175)}
@@ -1070,19 +1071,20 @@ function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
 let BMK=0;
 function noHealWrap(u){let h=u.hp;Object.defineProperty(u,'hp',{enumerable:true,get:()=>h,set:v=>{if(v>h&&(u.noRev&&u.dead||u.nh!=null&&bTurn<=u.nh))return;h=v}});return u}
 const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png';
-const BMX=new Image();BMX.src=A+'bigmon-fx.png';
+const BMX=new Image();BMX.src=A+'bigmon-fx.png?v=2';
 function bmF(c,row,i,G){if(BMI.complete&&BMI.naturalWidth)c.drawImage(BMI,i*400,row*470,400,470,-200*G,-455*G,400*G,470*G)}
 function drawBigmonU(c,u,T){const a=u.act,G=.34;c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
   if(a&&a.r!=null)return bmF(c,a.r,a.i,G);
   if(u.mv)return bmF(c,0,1+(u.mp|0)%3,G);
-  const b=Math.sin(T/450+u.t0);c.scale(1-.005*b,1+.01*b);bmF(c,0,0,G)}
+  breath(c,T,u.t0);bmF(c,0,0,G)}
+const breath=(c,T,t0)=>{const b=Math.sin(T/420+(t0||0));c.scale(1-.014*b,1+.028*b)};   // thở: gốc ở bàn chân
 const bmCut=(v,n)=>{if(v.dead)return;v.nh=Math.max(v.nh||0,bTurn+n);BFT.push({x:v.x,y:v.y-128,s:'CẤM HỒI MÁU',c:'#c77bff',t:1.3})};
 async function aBM(u,t){u.rage=Math.min(300,u.rage+30);const id=bId,ok=()=>bOn&&id==bId,dr=eF(u);await moveTo(u,t.x-85*dr,t.y);if(!ok())return;u.face=dr;
   for(const i of[0,1,2,3]){u.act={r:1,i};if(i==2){bmCut(t,2);BMK=1;bHit(t,u.atk*1.3,true);BMK=0}await sleep(i?150:260);if(!ok())return}
   u.act=null;await back(u)}
 // tia sét/lửa: vẽ đè trên sân, chạy từ Bigmon tới mục tiêu
 function bmBeams(c){const q=bmBeams.q;if(!q||!BMX.complete)return;const[x0,y0,x1,y1,p]=q;
-  [[0,-95],[1,-35]].forEach(([r,dy])=>{const sx=x0,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));c.drawImage(BMX,580,r*300,700,285,0,-45,L,90);c.restore()})}
+  [[0,-95],[1,-35]].forEach(([r,dy])=>{const sx=x0,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));const h=Math.min(90,L*.4);c.drawImage(BMX,580,r*300,700,285,0,-h/2,L,h);c.restore()})}
 async function aBMRage(u,f){const foes=f.filter(v=>!v.dead);if(!foes.length)return;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u),t=pickFront(foes);u.rage-=200;u.face=dr;say(u,'NỘ! SONG LINH BỘC PHÁ','#d28bff');
   for(const i of[0,1]){u.act={r:2,i};await sleep(450);if(!ok())return}
   u.act={r:2,i:2};await tween(450,p=>{bmBeams.q=[u.x+50*dr,u.y,t.x,t.y,p]});if(!ok()){bmBeams.q=null;return}
@@ -1756,7 +1758,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
   c.restore()}
-const BH={shanks:124,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128,momo:124,bigmon:140};
+const BH={shanks:124,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128,momo:124,bigmon:168};
 function bdrawBar(u){const c=bx;if(u.k=='imu')return;
   if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(20,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
    c.fillStyle='#000a';c.fillRect(u.x-bw/2,y+7,bw,5);['#ffd35a','#ff861a','#d3220c'].forEach((col,n)=>{const v=Math.max(0,Math.min(100,u.rage-n*100));if(v){c.fillStyle=col;c.fillRect(u.x-bw/2+1,y+8,(bw-2)*v/100,3)}});
