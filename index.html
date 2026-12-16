@@ -617,6 +617,8 @@ const CH={
    sk:['Hỏa Điểu Cước: lao tới chém lửa xanh, sát thương x1,35','Nộ – Phượng Hoàng Xanh: hóa phượng hoàng lao qua cả đội địch (mục tiêu chính x3,6, còn lại x2,4), rồi hồi 12% máu cho cả đội ta','Lửa hồi sinh: mỗi lượt tự hồi 3% máu tối đa']},
   stussy:{n:'Stussy – Mật Vụ Tà Áo Cánh Dơi',sn:'Stussy',r:1,rar:'SS',hp:1650,atk:165,star:5,av:'stussy-avatar.jpg',art:'stussy-art.jpg',z:'',el:'tm',cost:80000,
    sk:['Độc Lan: lao tới hút nộ và gây sát thương x1,35, hút 30 nộ của tướng có sát thương cao nhất đội địch','Nộ – Cánh Dơi: hóa dạng cánh dơi, tăng 50 nộ cho tất cả đồng đội','Trẻ Hóa: có vẻ như là một bản sao']},
+  bigmon:{n:'Bigmon Demon – Nữ Hoàng Linh Hồn',sn:'Bigmon',r:2,rar:'SS',hp:1850,atk:170,star:5,av:'bigmon-avatar.jpg',art:'bigmon-art.jpg',ap:'50% 20%',z:'',el:'tm',cost:80000,
+    sk:['Đao Đoạt Mệnh: chém 1 địch x1,3, mục tiêu không thể hồi máu trong 2 lượt','Nộ (cần 2 thanh) – Song Linh Bộc Phá: 2 tia sét + lửa dồn vào 1 mục tiêu x7,5; địch còn lại không mất máu nhưng cấm hồi máu 1 lượt','Nội tại: tướng bị Bigmon hạ gục không thể hồi sinh']},
   momo:{n:'Kozuki Momonosuke – Rồng Hoa Anh Đào',sn:'Momo',r:2,rar:'SS',hp:1750,atk:160,star:5,av:'momo-avatar.jpg',art:'momo-art.jpg',ap:'50% 12%',z:'',el:'tm',cost:80000,
    sk:['Mây Hoa Anh Đào: đứng yên gồng khí, mây khói bay lượn quanh cả đội ta, đánh 1 địch x1,2; Momo và đồng đội +3% tốc độ mỗi lần (tối đa +12%)','Nộ – Rồng Hoa Anh Đào: chạy ra giữa sân, hóa thành rồng, phun lửa thiêu cả đội địch (x2,2); lượt sau địch bị bỏng: sát thương bằng đòn thường của Momo x2']},
   mihawk:{n:'Dracule Mihawk – Mắt Diều Hâu',sn:'Mihawk',r:2,rar:'SS',hp:1700,atk:190,star:5,av:'mihawk-avatar.jpg',art:'mihawk-art.jpg',z:'',el:'cx',cost:80000,
@@ -659,7 +661,7 @@ const CH={
    sk:['Xích Kiếm: lao vào giữa đội địch chém, tổng x1,5 chia đều số địch còn sống. Đến lượt mình: 70% đánh tiếp, tối đa 4 đòn','Nộ – Thần Tị: sóng chém Haki x2,75 lên cả đội địch (chỉ dùng ở đòn đầu lượt của Shanks)','Phối hợp: sau mỗi lượt đồng đội, 40% đánh thêm 1 đòn thường, không mất lượt của mình']},
   chopper:{n:'Tony Tony Chopper',sn:'Chopper',r:1,rar:'D',hp:700,atk:80,star:1,av:'chopper-avatar.png',art:'chopper-art.jpg',z:'',el:'sk',cost:1000,
   sk:['Đấm Hươu: sát thương x1,15','Nộ – Kung Fu Point: đấm xa x3,2 lên 1 địch + hồi 20% sinh lực cho đồng đội yếu nhất']}};
-const BS2={luffy5:[75,19],blackbeard:[95,11],hawkins:[70,14],lucciawa:[70,24],smoker:[75,16],crocodile:[70,17],lucci:[60,21],perona:[40,15],bonclay:[50,17],kid:[60,13],ace:[55,19],buggy:[50,14],kizaru:[55,21],akainu:[85,12],aokiji:[75,15],mihawk:[70,19],katakuri:[70,20],marco:[80,17],whitebeard:[85,11],zoro:[55,18],luffy:[70,16],tq:[55,14],sanji:[45,20],arlong:[75,10],nami:[40,15],chopper:[35,12],law:[65,18],stussy:[60,19],momo:[62,20]};   // [Thủ, Tốc độ] gốc
+const BS2={luffy5:[75,19],blackbeard:[95,11],hawkins:[70,14],lucciawa:[70,24],smoker:[75,16],crocodile:[70,17],lucci:[60,21],perona:[40,15],bonclay:[50,17],kid:[60,13],ace:[55,19],buggy:[50,14],kizaru:[55,21],akainu:[85,12],aokiji:[75,15],mihawk:[70,19],katakuri:[70,20],marco:[80,17],whitebeard:[85,11],zoro:[55,18],luffy:[70,16],tq:[55,14],sanji:[45,20],arlong:[75,10],nami:[40,15],chopper:[35,12],law:[65,18],stussy:[60,19],momo:[62,20],bigmon:[68,18]};   // [Thủ, Tốc độ] gốc
 Object.keys(BS2).forEach(k=>{if(CH[k]){CH[k].df=BS2[k][0];CH[k].sp=BS2[k][1]}});
 Object.values(CH).forEach(c=>c.star=c.rar=='D'?1:'CBA'.includes(c.rar)?3:5);
 const OWN=[];
@@ -989,6 +991,7 @@ function drawChar(c,k,x,y,ht,T,alpha){k=ck(k);c.save();c.translate(x,y);if(alpha
   if(k=='shanks'){skStand(c,T,ht)}
    else if(k=='law'){c.scale(-1,1+.014*b);drawLW(c,'idle',0,ht/185)}
   else if(k=='stussy'){c.scale(1-.005*b,1+.009*b);stSway(c,'idle',T,ht/STF.idle[0].h)}
+  else if(k=='bigmon'){c.scale(-1,1);bmF(c,0,0,ht/420)}
   else if(k=='momo'){c.scale(-1,1);c.scale(1-.005*b,1+.009*b);mmIdle(c,T,ht/MMF.idle[0][3],26)}
   else if(k=='luffy'){c.scale(1-.008*b,1+.014*b);c.imageSmoothingEnabled=true;drawLF(c,'punch',0,0,ht/133)}
   else if(k=='luffy5'){c.imageSmoothingEnabled=true;c.scale(-1,1);c.scale(1-.006*b,1+.012*b);l5Idle(c,T,ht/L5H)}
@@ -1062,7 +1065,29 @@ const mulb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.
 const tween=(ms,fn)=>{const id=bId;return new Promise(res=>{const t0=performance.now();(function f(){if(!bOn||id!=bId)return res();const p=Math.min(1,(performance.now()-t0)*bsp/ms);fn(p,p*ms/1000);p<1?requestAnimationFrame(f):res()})()})};
 function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
   if(side){const g=1+.2*(lv-1);const M={gorg:[1,1],luffy:[1.4,1],chopper:[.8,.9]}[k]||[1,1];hp=Math.round(600*g*M[0]);atk=Math.round(70*(1+.16*(lv-1))*M[1]);df=Math.round(atk*.5);sp=Math.round(12*(1+.04*((lv||1)-1)))}else{const s=ust(k);hp=s.hp;atk=s.atk;df=s.df;sp=s.sp}
-  return{k:ck(k),id:k,side,slot,lv:lv||1,hx:q.x,hy:q.y,x:q.x,y:q.y,hp,mhp:hp,atk,df,sp,rage:0,react:0,shake:0,face:side?-1:1,alpha:1,dead:0,act:null,mv:null,mp:0,t0:Math.random()*6,xp:70+(lv||1)*20}}
+  return noHealWrap({k:ck(k),id:k,side,slot,lv:lv||1,hx:q.x,hy:q.y,x:q.x,y:q.y,hp,mhp:hp,atk,df,sp,rage:0,react:0,shake:0,face:side?-1:1,alpha:1,dead:0,act:null,mv:null,mp:0,t0:Math.random()*6,xp:70+(lv||1)*20})}
+// ===== BIGMON DEMON =====
+let BMK=0;
+function noHealWrap(u){let h=u.hp;Object.defineProperty(u,'hp',{enumerable:true,get:()=>h,set:v=>{if(v>h&&(u.noRev&&u.dead||u.nh!=null&&bTurn<=u.nh))return;h=v}});return u}
+const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png';
+const BMX=new Image();BMX.src=A+'bigmon-fx.png';
+function bmF(c,row,i,G){if(BMI.complete&&BMI.naturalWidth)c.drawImage(BMI,i*400,row*470,400,470,-200*G,-455*G,400*G,470*G)}
+function drawBigmonU(c,u,T){const a=u.act,G=.34;c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
+  if(a&&a.r!=null)return bmF(c,a.r,a.i,G);
+  if(u.mv)return bmF(c,0,1+(u.mp|0)%3,G);
+  const b=Math.sin(T/450+u.t0);c.scale(1-.005*b,1+.01*b);bmF(c,0,0,G)}
+const bmCut=(v,n)=>{if(v.dead)return;v.nh=Math.max(v.nh||0,bTurn+n);BFT.push({x:v.x,y:v.y-128,s:'CẤM HỒI MÁU',c:'#c77bff',t:1.3})};
+async function aBM(u,t){u.rage=Math.min(300,u.rage+30);const id=bId,ok=()=>bOn&&id==bId,dr=eF(u);await moveTo(u,t.x-85*dr,t.y);if(!ok())return;u.face=dr;
+  for(const i of[0,1,2,3]){u.act={r:1,i};if(i==2){bmCut(t,2);BMK=1;bHit(t,u.atk*1.3,true);BMK=0}await sleep(i?150:260);if(!ok())return}
+  u.act=null;await back(u)}
+// tia sét/lửa: vẽ đè trên sân, chạy từ Bigmon tới mục tiêu
+function bmBeams(c){const q=bmBeams.q;if(!q||!BMX.complete)return;const[x0,y0,x1,y1,p]=q;
+  [[0,-95],[1,-35]].forEach(([r,dy])=>{const sx=x0,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));c.drawImage(BMX,580,r*300,700,285,0,-45,L,90);c.restore()})}
+async function aBMRage(u,f){const foes=f.filter(v=>!v.dead);if(!foes.length)return;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u),t=pickFront(foes);u.rage-=200;u.face=dr;say(u,'NỘ! SONG LINH BỘC PHÁ','#d28bff');
+  for(const i of[0,1]){u.act={r:2,i};await sleep(450);if(!ok())return}
+  u.act={r:2,i:2};await tween(450,p=>{bmBeams.q=[u.x+50*dr,u.y,t.x,t.y,p]});if(!ok()){bmBeams.q=null;return}
+  foes.forEach(v=>{if(v!==t)bmCut(v,1)});BMK=1;bHit(t,u.atk*7.5,true);BMK=0;ring(t.x,t.y-50,10,110,'#ffb04a',.6);
+  await sleep(550);bmBeams.q=null;u.act=null}
 const say=(u,s,c)=>{if(!u.side&&String(s).startsWith('NỘ'))qc().ult++;BFT.push({x:u.x,y:u.y-118,s,c,t:1.4})};
 const ring=(x,y,r,m,c,t)=>BFX.push({k:'ring',x,y,r,m,t:t||.6,tm:t||.6,c});
 function pet(x,y,n){const C=['#ffc4ef','#e0b8ff','#ffffff','#ff9be6'];for(let q=0;q<n;q++){const an=Math.random()*6.283,v=60+Math.random()*150;BFX.push({k:'pe',x,y,z:10,vx:Math.cos(an)*v,vy:Math.sin(an)*v*.6,vz:90+Math.random()*190,rot:Math.random()*6,vr:(Math.random()-.5)*10,t:.9+Math.random()*.7,c:C[q%4],s:4+Math.random()*4})}}
@@ -1071,10 +1096,10 @@ function bHit(t,d,big){let dg=0;   // Katakuri: 12% né. Đòn thường: trư�
    if(!bRageAct){BFT.push({x:t.x,y:t.y-118,s:'NÉ!',c:'#c9a0ff',t:1.1});return}
    dg=1;BFT.push({x:t.x,y:t.y-118,s:'NÉ! giảm 50% sát thương',c:'#c9a0ff',t:1.5})}
   d=Math.round(d*(.9+lr()*.2));d=Math.max(Math.round(d*.2),Math.round(d-(t.df||0)*.5));let tag='';if(dg)d=Math.max(1,Math.round(d*.5));   // Thủ trừ thẳng vào sát thương (tối thiểu còn 20%)
-  if(t.k=='luffy'&&!t.side){d=Math.max(1,Math.round(d*.25));t.react=.8;tag=' (x0,25)';t.rage=Math.min(300,t.rage+20)}else{t.rage=Math.min(300,t.rage+10);if(t.k=='chopper'||t.k=='whitebeard'||t.k=='zoro'||t.k=='marco'||t.k=='mihawk'||t.k=='katakuri'||t.k=='hawkins'||t.k=='stussy'||t.k=='momo'||ADM[t.k])t.react=.3}
+  if(t.k=='luffy'&&!t.side){d=Math.max(1,Math.round(d*.25));t.react=.8;tag=' (x0,25)';t.rage=Math.min(300,t.rage+20)}else{t.rage=Math.min(300,t.rage+10);if(t.k=='chopper'||t.k=='whitebeard'||t.k=='zoro'||t.k=='marco'||t.k=='mihawk'||t.k=='katakuri'||t.k=='hawkins'||t.k=='stussy'||t.k=='momo'||t.k=='bigmon'||ADM[t.k])t.react=.3}
   t.hp=Math.max(0,t.hp-d);t.shake=.25;if(big)bCam=.35;BFT.push({x:t.x,y:t.y-105,s:'-'+d+tag,c:t.k=='luffy'?'#9fe3ff':t.side?'#fff':'#ff9a9a',t:1});
-  if(!t.hp&&!t.dead&&t.k=='hawkins'&&hkSwap(t))return;
-  if(!t.hp&&!t.dead){t.dead=1;t.dt=bTurn;if(t.side&&!DUEL){const g=award(t),ex=Math.max(1,Math.round(t.xp/(P.lv<15?10:25)));RUN.xp+=ex;BFT.push({x:t.x,y:t.y-128,s:'+'+g+' vàng  +'+ex+' EXP',c:'#ffd34a',t:1.5})}}}
+  if(!t.hp&&!t.dead&&t.k=='hawkins'&&!BMK&&hkSwap(t))return;
+  if(!t.hp&&!t.dead){t.dead=1;t.dt=bTurn;if(BMK)t.noRev=1;if(t.side&&!DUEL){const g=award(t),ex=Math.max(1,Math.round(t.xp/(P.lv<15?10:25)));RUN.xp+=ex;BFT.push({x:t.x,y:t.y-128,s:'+'+g+' vàng  +'+ex+' EXP',c:'#ffd34a',t:1.5})}}}
 const moveTo=async(u,x,y)=>{const x0=u.x,y0=u.y,d=Math.hypot(x-x0,y-y0);if(d<2)return;u.face=Math.abs(x-x0)>4?Math.sign(x-x0):eF(u);u.mv=1;await tween(Math.max(280,d*1.1),p=>{u.x=x0+(x-x0)*p;u.y=y0+(y-y0)*p;u.mp=p*d/36});u.mv=null;u.face=eF(u)};
 const back=u=>moveTo(u,u.hx,u.hy);
 // --- Luffy: thường = Súng cao su; nộ = Gear 3 ---
@@ -1400,7 +1425,7 @@ async function aLawRage(u,f){u.rage-=100;say(u,'NỘ! ROOM','#7fe0ff');
   const low=mate.filter(v=>!v.dead).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp).slice(0,3);
   const rev=mate.filter(v=>v.dead&&v.dt!==undefined&&bTurn-v.dt<=1);
   low.forEach(v=>{const n=Math.round(v.mhp*.7);v.hp=Math.min(v.mhp,v.hp+n);say(v,'+'+n,'#6f6');BFX.push({k:'heal',u:v,s:.75,t:1.4,tm:1.4})});
-  rev.forEach(v=>{v.dead=0;v.dt=undefined;v.alpha=1;v.hp=v.mhp;v.x=v.hx;v.y=v.hy;v.act=v.mv=null;v.react=0;say(v,'HỒI SINH!','#ffe27a');ring(v.x,v.y-40,10,110,'#ffe27a',.8);
+  rev.filter(v=>!v.noRev).forEach(v=>{v.nh=null;v.dead=0;v.dt=undefined;v.alpha=1;v.hp=v.mhp;v.x=v.hx;v.y=v.hy;v.act=v.mv=null;v.react=0;say(v,'HỒI SINH!','#ffe27a');ring(v.x,v.y-40,10,110,'#ffe27a',.8);
     BFX.push({k:'lotus',x:v.x,y:v.y+6,s:.7,t:2.4,tm:2.4})});   // hoa sen nở dưới chân người được hồi sinh
   {const n=Math.round(u.mhp*.3);u.hp=Math.min(u.mhp,u.hp+n);say(u,'+'+n,'#6f6');BFX.push({k:'heal',u,s:.75,t:1.4,tm:1.4})}   // Law tự hồi 30% máu tối đa
   // 2) Đứng im (không phóng thêm), chỉ các làn khói tiếp tục chuyển động: chạy vòng lặp khói 20 frame
@@ -1589,6 +1614,7 @@ async function actBase(u,f){bRageAct=u.rage>=100;
   if(u.k=='law')return u.rage>=100?aLawRage(u,f):aLaw(u,pickFront(f));
   if(u.k=='stussy')return u.rage>=100?aStRage(u,f):aSt(u,stTop(f),f);
   if(u.k=='momo')return u.rage>=100?aMMRage(u,f):aMM(u,f);
+  if(u.k=='bigmon'){bRageAct=u.rage>=200;return bRageAct?aBMRage(u,f):aBM(u,pickFront(f))}
   if(MOB[u.k])return aMob(u,pickFront(f));
   if(u.k=='katakuri')return u.rage>=100?aKTRage(u,f):aKT(u,pickFront(f));
   if(u.k=='whitebeard')return u.rage>=100?aWBRage(u,f):aWB(u,pickFront(f));
@@ -1679,6 +1705,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else if(u.k=='luffy5'){const G=112/L5H;c.scale(-u.face,1);c.imageSmoothingEnabled=true;if(u.au){c.save();c.scale(-u.face,1);l5Aura(c,u.au,false);c.restore()}if(u.act)drawL5(c,u.act.i,G);else if(u.mv)drawL5(c,12+((u.mp|0)%6),G);else{const b=Math.sin(T/300+u.t0*7);c.save();c.scale(1-.006*b,1+.012*b);l5Idle(c,T/1000+u.t0,G);c.restore()}if(u.au)l5Aura(c,u.au,true)}
   else if(u.k=='stussy')drawStussyU(c,u,T);
   else if(u.k=='momo')drawMomoU(c,u,T);
+  else if(u.k=='bigmon')drawBigmonU(c,u,T);
   else if(u.k=='katakuri'){const aT=T/1000+u.t0,G=shG('katakuri');let row='idle',i=0,sx=1,sy=1,ox=0,oy=0;
    if(u.act){row=u.act.row;i=u.act.i||0}else if(u.mv){row='run';i=((u.mp*1.2)|0)%7}
    else{const b=Math.sin(T/300+u.t0*7);sy=1+.022*b;sx=1-.012*b;if(u.react>0)ox=-7}
@@ -1729,7 +1756,7 @@ function bdrawU(u){if(u.k=='imu')return drawImu(u);const c=bx,T=performance.now(
   else{const e=u.act?{st:u.act.st,at:u.act.at}:u.mv?{st:'run',at:(u.mp|0)/13+.001}:{st:'idle',at:T/1000+u.t0},im=GQ[gfr(e)],k=.62;
    c.scale(u.face*(u.act?-GFACE:GFACE),1);if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-95*k,-106*k,190*k,115*k)}
   c.restore()}
-const BH={shanks:124,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128,momo:124};
+const BH={shanks:124,luffy5:125,katakuri:141,whitebeard:128,law:124,stussy:128,momo:124,bigmon:140};
 function bdrawBar(u){const c=bx;if(u.k=='imu')return;
   if(!u.dead&&u.alpha>0){const bw=52,y=Math.max(20,u.y-(BH[u.k]||118));c.globalAlpha=u.alpha;c.fillStyle='#000a';c.fillRect(u.x-bw/2,y,bw,6);c.fillStyle=u.side?'#e04848':'#4ade80';c.fillRect(u.x-bw/2+1,y+1,(bw-2)*u.hp/u.mhp,4);
    c.fillStyle='#000a';c.fillRect(u.x-bw/2,y+7,bw,5);['#ffd35a','#ff861a','#d3220c'].forEach((col,n)=>{const v=Math.max(0,Math.min(100,u.rage-n*100));if(v){c.fillStyle=col;c.fillRect(u.x-bw/2+1,y+8,(bw-2)*v/100,3)}});
@@ -1786,7 +1813,7 @@ function bdraw(){const now=performance.now(),dt=Math.min(.05,(now-bLast)/1000);b
   const ord=BU.slice().sort((a,b)=>a.y-b.y);ord.forEach(u=>{if(u.alpha>0)bdrawU(u)});ord.forEach(u=>{if(u.burn&&!u.dead&&u.alpha>0)mmBurnDraw(u)});ord.forEach(u=>{if(u.alpha>0)bdrawBar(u)});
   for(let i=BFX.length-1;i>=0;i--){const f=BFX[i];f.t-=ds;if(f.t<=0){if(f.end){const e=f.end;f.end=null;e()}BFX.splice(i,1);continue}bfx(f,ds)}
   c.font='bold 16px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#000';
-  BFT=BFT.filter(f=>f.t>0);BFT.forEach(f=>{f.t-=ds;f.y-=30*ds;c.globalAlpha=Math.min(1,f.t*2);c.strokeText(f.s,f.x,f.y);c.fillStyle=f.c;c.fillText(f.s,f.x,f.y)});c.globalAlpha=1;
+  bmBeams(c);BFT=BFT.filter(f=>f.t>0&&!(f.c=='#6f6'&&f.s[0]=='+'&&BU.some(u=>u.nh!=null&&bTurn<=u.nh&&u.x==f.x&&f.y>u.y-135)));BFT.forEach(f=>{f.t-=ds;f.y-=30*ds;c.globalAlpha=Math.min(1,f.t*2);c.strokeText(f.s,f.x,f.y);c.fillStyle=f.c;c.fillText(f.s,f.x,f.y)});c.globalAlpha=1;
   c.font='bold 18px sans-serif';c.fillStyle='#fff';c.strokeText('Lượt '+bTurn,bW/2,28);c.fillText('Lượt '+bTurn,bW/2,28);
   c.font='bold 11px sans-serif';const m=MAPS[MAP.i],s2=BM?'Boss Imu · tối đa 10 lượt':stName()+' · Vòng '+(MAP.r+1)+'/'+(last()+1)+(bPend.length?' · Viện binh còn '+bPend.length:'');c.strokeText(s2,bW/2,44);c.fillStyle='#ffe9a8';c.fillText(s2,bW/2,44);
   if(BM){drawWave();drawBossBar()}
