@@ -852,11 +852,11 @@ async function aMMRage(u,f){u.rage-=100;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u
   ring(cx,cy,12,130,'#ffb3ec',.8);bCam=Math.max(bCam,.2);
   await tween(850,p=>{u.act={aura:1,sm:Math.min(1,p*2.5)}});if(!ok())return;
   // 3) mây nuốt Momo, rồng hiện lần lượt khung 1 → 2 → 3
-  mmE({row:'cl',a:2,b:5,x:cx,y:cy+6,anc:'b',s0:1.2,s1:1.8,t:1.1,fi:.1,fo:.5});
+  mmE({row:'cl',a:2,b:5,x:cx,y:cy+6,anc:'b',s0:.8,s1:1.15,t:.8,fi:.1,fo:.5});
   await tween(260,p=>{u.alpha=1-p;u.act={aura:1,sm:1}});u.alpha=0;u.act={hide:1};
   const DS=.95,DY=cy+14,fr=MMX.dr[2],w=fr[2]*DS,h=fr[3]*DS;
+  [[0,2,4,.8],[-48,3,5,.6],[48,2,4,.6]].forEach((o,n)=>mmE({row:'cl',a:o[1],b:o[2],lp:3+n%2,x:cx+o[0],y:DY-h*.2+30-n*3,anc:'b',s0:o[3],s1:o[3]*1.06,t:4.3,fi:.12,fo:.12,al:.9,ph:n}));   // mây nhỏ phía SAU rồng, che chân
   mmE({row:'dr',a:0,b:2,x:cx,y:DY,anc:'b',s0:DS*.8,s1:DS,fl:-dr,t:1.05,fi:.3,fo:0});
-  [[0,2,4,1.25],[-58,3,5,1.0],[58,2,4,1.0],[-28,3,5,.9],[30,2,4,.9]].forEach((o,n)=>mmE({row:'cl',a:o[1],b:o[2],lp:3+n%2,x:cx+o[0],y:DY-h*.2+24-n*4,anc:'b',s0:o[3],s1:o[3]*1.08,t:4.3,fi:.12,fo:.12,al:.95,ph:n}));   // mây lửa che phần thân dưới
   await sleep(1000);if(!ok())return;
   // 4) khung 3: miệng rồng há, phun lửa quét qua cả đội địch
   mmE({row:'dr',a:2,b:2,x:cx,y:DY,anc:'b',s0:DS,s1:DS,fl:-dr,t:2.3,fi:0,fo:.1});
@@ -873,7 +873,7 @@ async function aMMRage(u,f){u.rage-=100;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u
   await sleep(1300);if(!ok())return;
   // 5) rồng tan vào mây, Momo hiện lại rồi chạy về
   mmE({row:'dr',a:3,b:5,x:cx,y:DY,anc:'b',s0:DS,s1:DS*.9,fl:-dr,t:.9,fi:0,fo:.6});
-  mmE({row:'cl',a:2,b:5,x:cx,y:cy+6,anc:'b',s0:1.1,s1:1.7,t:1.0,fi:.1,fo:.5});
+  mmE({row:'cl',a:2,b:5,x:cx,y:cy+6,anc:'b',s0:.8,s1:1.2,t:.9,fi:.1,fo:.5});
   await sleep(500);if(!ok())return;
   await tween(320,p=>{u.alpha=p;u.act={aura:.8*(1-p),sm:1-p}});u.alpha=1;u.act=null;await back(u)}
 // Lửa bỏng: đầu mỗi lượt sau, địch dính lửa nhận sát thương = đòn thường của Momo x2
