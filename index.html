@@ -1084,7 +1084,7 @@ async function aBM(u,t){u.rage=Math.min(300,u.rage+30);const id=bId,ok=()=>bOn&&
   u.act=null;await back(u)}
 // tia sét/lửa: vẽ đè trên sân, chạy từ Bigmon tới mục tiêu
 function bmBeams(c){const q=bmBeams.q;if(!q||!BMX.complete)return;const[x0,y0,x1,y1,p]=q;
-  const d=Math.sign(x1-x0)||1;[[0,27,-119],[1,34,-34]].forEach(([r,ox,dy])=>{const sx=x0+ox*d,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));const h=Math.min(90,L*.4);c.drawImage(BMX,580,r*300,700,285,0,-h/2,L,h);c.restore()})}
+  const d=Math.sign(x1-x0)||1;[[0,27,-117],[1,38,-37]].forEach(([r,ox,dy])=>{const sx=x0+ox*d,sy=y0+dy,dx=x1-sx,ey=y1-55-sy,L=Math.hypot(dx,ey)*Math.min(1,p);c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey,dx));const h=Math.min(90,L*.4);c.drawImage(BMX,580,r*300,700,285,-L*.05,-h/2,L*1.05,h);c.restore()})}
 async function aBMRage(u,f){const foes=f.filter(v=>!v.dead);if(!foes.length)return;const id=bId,ok=()=>bOn&&id==bId,dr=eF(u),t=pickFront(foes);u.rage-=200;u.face=dr;say(u,'NỘ! SONG LINH BỘC PHÁ','#d28bff');
   for(const i of[0,1]){u.act={r:2,i};await sleep(450);if(!ok())return}
   u.act={r:2,i:1};await tween(450,p=>{bmBeams.q=[u.x,u.y,t.x,t.y,p]});if(!ok()){bmBeams.q=null;return}
