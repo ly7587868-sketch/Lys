@@ -1070,7 +1070,7 @@ function mkU(k,side,slot,lv){const q=slotPos(side,slot);let hp,atk,df,sp;
 // ===== BIGMON DEMON =====
 let BMK=0;
 function noHealWrap(u){let h=u.hp;Object.defineProperty(u,'hp',{enumerable:true,get:()=>h,set:v=>{if(v>h&&(u.noRev&&u.dead||u.nh!=null&&bTurn<=u.nh))return;h=v}});return u}
-const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png?v=3';
+const BMI=new Image();BMI.onerror=()=>setTimeout(()=>toast('Thiếu file bigmon-sheet.png, hãy tải lên cùng thư mục với index.html'),900);BMI.src=A+'bigmon-sheet.png?v=4';
 const BMX=new Image();BMX.src=A+'bigmon-fx.png?v=2';
 function bmF(c,row,i,G){if(BMI.complete&&BMI.naturalWidth)c.drawImage(BMI,i*400,row*470,400,470,-200*G,-455*G,400*G,470*G)}
 function drawBigmonU(c,u,T){const a=u.act,G=.34;c.translate((u.react>0?-7:0)*u.face,0);c.scale(-u.face,1);   // ảnh gốc quay TRÁI
