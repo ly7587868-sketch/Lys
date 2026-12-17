@@ -2104,10 +2104,22 @@ function sceneFx(c,img,kind,x,y,w,h){
   const [IW,IH]={lobby:[1600,900],stage:[1600,720],form:[1792,784]}[kind],T=performance.now()/1000,
     rnd=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
   c.save();c.translate(x,y);c.scale(w/IW,h/IH);
-  // sóng nhấp nhô: vẽ lại từng dải nước, lệch nhẹ
-  const sea={stage:[340,202,1060,44],form:[95,214,1590,80]}[kind];
-  if(sea){const [a,b,sw,sh]=sea,kx=img.naturalWidth/IW,ky=img.naturalHeight/IH;
-    for(let j=0;j<sh;j+=4){const d=Math.sin(T*1.6+j*.35)*2.2;c.drawImage(img,a*kx,(b+j)*ky,sw*kx,4*ky,a+d,b+j,sw,4.5)}}
+  // sóng chuyển động: chỉ trong vùng nước (tọa độ theo ảnh gốc)
+  const sea={lobby:[[[900,440],[1150,450],[1150,515],[960,515],[945,475],[900,465]],[[790,435],[865,435],[865,476],[790,464]],[[190,478],[320,478],[340,515],[190,515]]],
+    stage:[[[340,203],[1400,203],[1400,247],[340,247]]],form:[[[95,214],[1690,214],[1690,294],[95,294]]]}[kind];
+  const kx=img.naturalWidth/IW,ky=img.naturalHeight/IH;
+  sea.forEach((P,n)=>{
+    const X=P.map(q=>q[0]),Y=P.map(q=>q[1]),a=Math.min(...X),b=Math.min(...Y),sw=Math.max(...X)-a,sh=Math.max(...Y)-b;
+    c.save();c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.clip();
+    for(let j=0;j<sh;j+=3){const near=.4+j/sh,dx=Math.sin(T*1.8-j*.28)*5*near,dy=Math.sin(T*2.2-j*.4)*1.6*near;
+      c.drawImage(img,a*kx,Math.max(0,b+j+dy)*ky,sw*kx,3*ky,a+dx,b+j,sw,3.6)}
+    // bọt sóng trôi, nhô lên rồi tan
+    c.lineCap='round';
+    for(let i=0,m=Math.ceil(sw*sh/2600);i<m;i++){const k=n*97+i,p=(T*(.22+rnd(k)*.15)+rnd(k+1))%1,al=Math.sin(p*Math.PI),
+        py=b+rnd(k+2)*sh+p*5,near=.5+(py-b)/sh,len=(10+rnd(k+3)*14)*near,px=a+rnd(k+4)*sw+p*30,up=al*4*near;
+      c.strokeStyle='rgba(225,245,255,'+al*.8+')';c.lineWidth=1.2+near;
+      c.beginPath();c.moveTo(px-len,py);c.quadraticCurveTo(px,py-up*2,px+len,py);c.stroke()}
+    c.restore()});
   c.globalCompositeOperation='lighter';
   const glow=(px,py,r,col,al)=>{const g=c.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba('+col+','+al+')');g.addColorStop(1,'rgba('+col+',0)');c.fillStyle=g;c.fillRect(px-r,py-r,r*2,r*2)};
   // nắng lấp lánh trên mặt biển
